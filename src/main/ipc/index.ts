@@ -28,6 +28,7 @@ import { registerFeedbackIpc } from './feedback'
 import { registerGraphicsIpc } from './graphics'
 import { registerKnowledgeIpc } from './knowledge'
 import { registerMapsIpc } from './maps'
+import { registerMissionsIpc } from './missions'
 import { registerOutputsIpc } from './outputs'
 import { registerPerfIpc } from './perf'
 import { registerPlannerIpc } from './planner'
@@ -91,6 +92,7 @@ export function registerIpc(): void {
   registerKnowledgeIpc()
   registerPlannerIpc()
   registerMapsIpc()
+  registerMissionsIpc()
   registerPresenceIpc()
   registerWindowIpc()
   registerToastIpc()

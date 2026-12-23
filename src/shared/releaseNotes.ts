@@ -136,6 +136,16 @@ export interface ReleaseNote {
  */
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    version: '2.5.0',
+    date: '2026-12-23',
+    entries: [
+      {
+        kind: 'new',
+        text: 'Added the top-level Missions tab in the left sidebar. Build live Dungeon Crawl & Mote Farms (with real-time Crawls Completed, Motes Earned, Motes/hr, Instance Refunds, and an End Mission history log), turn-by-turn combined Epic punch-lists from bundled eqlwiki walkthroughs, and clickable Zone Upgrade Mob Decks.'
+      }
+    ]
+  },
+  {
     version: '2.4.0',
     date: '2026-12-23',
     entries: [

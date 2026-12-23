@@ -1,0 +1,1784 @@
+{
+  "scrapedAt": "2026-12-23T10:31:22.213Z",
+  "walkthroughs": [
+    {
+      "id": "epic:brd",
+      "name": "Bard Epic Quest",
+      "cls": "BRD",
+      "kind": "epic",
+      "source": "eqlwiki",
+      "sourceUrl": "https://eqlwiki.com/wiki/Bard_Epic_Quest",
+      "reward": "Singing Short Sword",
+      "startZone": "Dreadlands",
+      "giver": "Baldric Slezaf",
+      "steps": [
+        {
+          "zone": "Konia Swiftfoot in Western Karana",
+          "summary": "Talk to Konia Swiftfoot in Western Karana (guard tower #4), receive a Torch of Misty"
+        },
+        {
+          "zone": "Fajio Knejo in Misty Thicket",
+          "summary": "Give the torch to Fajio Knejo in Misty Thicket, receive Torch of Ro"
+        },
+        {
+          "zone": "Andad Filla in South Ro",
+          "summary": "Give the torch to Andad Filla in South Ro, receive Torch of Rathe"
+        },
+        {
+          "zone": "Misty Tekcihta in Lake Rathetear",
+          "summary": "Give the torch to Misty Tekcihta in Lake Rathetear, receive ring Proof of Speed"
+        },
+        {
+          "zone": "Konia Swiftfoot",
+          "summary": "Give the ring to Konia Swiftfoot in W Karana, receive Maestro's Symphony Page 24 Top"
+        },
+        {
+          "zone": "South Karana",
+          "summary": "Ask Baenar Swiftsong in South Karana, “what doll,” receive Solusek Mining Company Invoice"
+        },
+        {
+          "zone": "Marfen Binkdirple in Solusek's Eye",
+          "summary": "Take the invoice to Marfen Binkdirple in Solusek's Eye, receive Mechanical Doll"
+        },
+        {
+          "zone": "Serra in Unrest",
+          "summary": "Give the doll to Serra in Unrest, receive Note for Baenar"
+        },
+        {
+          "zone": "Baenar Swiftsong in South Karana",
+          "summary": "Give the note to Baenar Swiftsong in South Karana, receive a Note to Maligar"
+        },
+        {
+          "zone": "Maligar in Western Plains of Karana",
+          "summary": "Give the note to Maligar in Western Plains of Karana"
+        },
+        {
+          "zone": "Maestro's Symphony Page 24 Bottom",
+          "summary": "Kill [45]Maligar's Enraged Doppleganger, loot his head"
+        },
+        {
+          "zone": "Baenar Swiftsong",
+          "summary": "Give Maligar's Head to Baenar Swiftsong, receive Mahlin's Mystical Bongos."
+        },
+        {
+          "zone": "Konia Swiftfoot in Western Karana",
+          "summary": "Give Mahlin's Mystical Bongos to Konia Swiftfoot in Western Karana (guard tower #4), receive Maestro's Symphony Page 24 Bottom"
+        },
+        {
+          "zone": "Rathe Mountains",
+          "summary": "Kill [36]Blackwing in Rathe Mountains, loot Onyx Drake Gut"
+        },
+        {
+          "zone": "Burning Woods",
+          "summary": "Kill [51]Nezekezena or [47]Phurzikon in Burning Woods, loot Red Wurm Gut"
+        },
+        {
+          "zone": "Skyfire Mountains",
+          "summary": "Kill [51]Eldrig the Old in Skyfire Mountains, loot Chromodrac Gut. Eldrig has been found already spawned upon creating a personal instance of Skyfire Mountains in EverQuest Legends."
+        },
+        {
+          "zone": "Kelkim Menkia in South Karana",
+          "summary": "Give all the guts to Kelkim Menkia in South Karana, receive Maestro's Symphony Page 25"
+        },
+        {
+          "zone": "Kedge Keep",
+          "summary": "Kill [53]Phinigel Autropos in Kedge Keep, loot Kedge Backbone"
+        },
+        {
+          "zone": "Plane of Fear",
+          "summary": "Kill an [48]Amygdalan warrior in Plane of Fear, loot Amygdalan Tendril"
+        },
+        {
+          "zone": "Karnor's Castle",
+          "summary": "Kill [52]Drolvarg Warlord in Karnor's Castle, loot Petrified Werewolf Skull"
+        }
+      ],
+      "excerpt": "Talk to Konia Swiftfoot in Western Karana (guard tower #4), receive a Torch of Misty\nGive the torch to Fajio Knejo in Misty Thicket, receive Torch of Ro\nGive the torch to Andad Filla in South Ro, receive Torch of Rathe\nGive the torch to Misty Tekcihta in Lake Rathetear, receive ring Proof of Speed\nGive the ring to Konia Swiftfoot in W Karana, receive Maestro's Symphony Page 24 Top\nAsk Baenar Swiftsong in South Karana, “what doll,” receive Solusek Mining Company Invoice\nTake the invoice to Marfen Binkdirple in Solusek's Eye, receive Mechanical Doll\nGive the doll to Serra in Unrest, receive Note for Baenar\nGive the note to Baenar Swiftsong in South Karana, receive a Note to Maligar\nGive the note to Maligar in Western Plains of Karana\nKill [45]Maligar's Enraged Doppleganger, loot his head\nGive Maligar's Head to Baenar Swiftsong, receive Mahlin's Mystical Bongos.\nGive Mahlin's Mystical Bongos to Konia Swiftfoot in Western Karana (guard tower #4), receive Maestro's Symphony Page 24 Bottom\nKill [36]Blackwing in Rathe Mountains, loot Onyx Drake Gut\nKill [51]Nezekezena or [47]Phurzikon in Burning Woods, loot Red Wurm Gut\nKill [51]Eldrig the Old in Skyfire Mountains, loot Chromodrac Gut. Eldrig has been found already spawned upon creating a personal instance of Skyfire Mountains in EverQuest Legends.\nGive all the guts to Kelkim Menkia in South Karana, receive Maestro's Symphony Page 25\nKill [53]Phinigel Autropos in Kedge Keep, loot Kedge Backbone\nKill an [48]Amygdalan warrior in Plane of Fear, loot Amygdalan Tendril\nKill [52]Drolvarg Warlord in Karnor's Castle, loot Petrified Werewolf Skull\nKill [45]Quag Maelstrom in Ocean of Tears, loot Alluring Horn. Quag has been found already spawned upon creating a personal instance of Ocean of Tears in EverQuest Legends.\nGive Alluring Horn to Vedico Windwisper in Butcherblock Mountains, receive a Note to Forpar Fizfla.\nGive Note to Forpar Fizfla to Forpar Fizfla in Steamfont Mountains, Receive Forpar's Note to Himself.\nGive Forpar's Note to Himself, Kedge Backbone, Amygdalan Tendril, Petrified Werewolf Skull to Forpar and receive Mystical Lute Head\nKill a red dragon (Lord Nagafen, Zordakalicus Ragefire, Talendor) or Nortlav the Scalekeeper and loot Red Dragon Scales\nKill a white dragon (Lady Vox, Gorenaire), loot White Dragon Scales\nGive 1 metal bits (smithed), Red Dragon Scales and White Dragon Scales to Forpar, receive Mystical Lute Body\nKill Trakanon in a raid instance and loot Undead Dragongut Strings.\nGive Mystical Lute Head, Mystical Lute Body and Undead Dragongut Strings to Forpar, receive the Mystical Lute\nGive Maestro's Symphony Page 24 top, Maestro's Symphony Page 24 bottom, Maestro's Symphony Page 25 and Mystical Lute to Baldric Slezaf, receive Singing Short Sword\nThe Quest starts in the Dreadlands where you must find Baldric Slezaf. He is located in the Undead pyramid city near the teleport areas. He was inside the far west pyramid, location was positive 770, positive 9700. (Thanks Talespin Spellwind for location.) Baldric Slezaf will ask you for four items. They are the top part of page 24, the bottom part of page 24, page 25, and a Lute made by Forpar Fizfla.\nThe quest for the top part of page 24 s"
+    },
+    {
+      "id": "epic:bst",
+      "name": "Beastlord Epic Quest",
+      "cls": "BST",
+      "kind": "epic",
+      "source": "eqlwiki",
+      "sourceUrl": "https://eqlwiki.com/wiki/Beastlord_Epic_Quest",
+      "reward": "Claw of the Savage Spirit",
+      "steps": [
+        {
+          "zone": "Field of Bone",
+          "summary": "Obtain the Official Seal of the Khati Sha"
+        },
+        {
+          "zone": "Field of Bone",
+          "summary": "Find Elder Animist Dumu on the small island north of Field of Bone."
+        },
+        {
+          "zone": "Field of Bone",
+          "summary": "Hand him Ancient War Commendation From Karnor's Castle"
+        },
+        {
+          "zone": "Field of Bone",
+          "summary": "Receive the Official Seal of the Khati Sha. and Carved Wooden Chest"
+        },
+        {
+          "zone": "Karnor's Castle",
+          "summary": "Find and kill Skeletal Warlord."
+        },
+        {
+          "zone": "Elder Animist Dumu in Field",
+          "summary": "Return the drop to Elder Animist Dumu in Field of Bone."
+        },
+        {
+          "zone": "Karnor's Castle",
+          "summary": "Receive another quest seal."
+        },
+        {
+          "zone": "Stage 3 — Complete the Six Spirit Encounters",
+          "summary": "Use the quest seal to trigger each spirit encounter. Kill the spirit in each zone and collect its quest seal."
+        },
+        {
+          "zone": "Emerald Jungle",
+          "loc": "248, 4204, 32",
+          "summary": "Scout Vyrak (248, 4204, 32)"
+        },
+        {
+          "zone": "Emerald Jungle",
+          "summary": "Find Scout Vyrak on the west side of the zone."
+        },
+        {
+          "zone": "Emerald Jungle",
+          "summary": "Give him the quest seal to trigger the encounter."
+        },
+        {
+          "zone": "Emerald Jungle",
+          "loc": "-568, 4053, -53",
+          "summary": "Kill the spirit just South of Vyrak. (-568, 4053, -53)"
+        },
+        {
+          "zone": "Collect the Wrapped Gorilla Totem",
+          "summary": "Hand him Totem of Gorilla to Collect the Wrapped Gorilla Totem."
+        },
+        {
+          "zone": "Permafrost",
+          "summary": "Find Scout Saoirse just inside the zone."
+        },
+        {
+          "zone": "Permafrost",
+          "summary": "Give her the quest seal to trigger the encounter."
+        },
+        {
+          "zone": "Permafrost",
+          "summary": "Kill The Icebound Spirit near the area where the raid Voidling is found, in the ice giant fortress."
+        },
+        {
+          "zone": "Scout Saoirse",
+          "summary": "Return the Totem of the Ice Bear to Scout Saoirse for the Wrapped Ice Bear Totem and Official Seal of the Khati Sha. Note that you may need to zone out and back in for her to accept the totem."
+        },
+        {
+          "zone": "Feerrott",
+          "summary": "Find Scout Noglak on the east side of the zone."
+        },
+        {
+          "zone": "Feerrott",
+          "summary": "Give him the quest seal to trigger the encounter."
+        },
+        {
+          "zone": "Feerrott",
+          "loc": "1104, -2828, -10",
+          "summary": "Kill the spirit north of Noglak. (1104, -2828, -10)"
+        }
+      ],
+      "excerpt": "thumb|Claws of the Savage Spirit\nthumb|Claws of the Savage Spirit\nThis checklist follows the EQLegends version of the Beastlord Epic 1.0 quest.\nComplete the stages in order. Keep all quest seals, claws and containers until the final turn-in.\nObtain the Official Seal of the Khati Sha\nFind Elder Animist Dumu on the small island north of Field of Bone.\nHand him Ancient War Commendation From Karnor's Castle\nReceive the Official Seal of the Khati Sha. and Carved Wooden Chest\nFind and kill Skeletal Warlord.\nReturn the drop to Elder Animist Dumu in Field of Bone.\nReceive another quest seal.\nUse the quest seal to trigger each spirit encounter. Kill the spirit in each zone and collect its quest seal.\nScout Vyrak (248, 4204, 32)\nFind Scout Vyrak on the west side of the zone.\nGive him the quest seal to trigger the encounter.\nKill the spirit just South of Vyrak. (-568, 4053, -53)\nHand him Totem of Gorilla to Collect the Wrapped Gorilla Totem.\nFind Scout Saoirse just inside the zone.\nGive her the quest seal to trigger the encounter.\nKill The Icebound Spirit near the area where the raid Voidling is found, in the ice giant fortress.\nReturn the Totem of the Ice Bear to Scout Saoirse for the Wrapped Ice Bear Totem and Official Seal of the Khati Sha. Note that you may need to zone out and back in for her to accept the totem.\nFind Scout Noglak on the east side of the zone.\nGive him the quest seal to trigger the encounter.\nKill the spirit north of Noglak. (1104, -2828, -10)\nLoot Totem of the Spider hand him to receive Wrapped Spider Totem\nFind Scout Rauntiq on the east side of the zone.\nGive him the quest seal to trigger the encounter.\nKill the spirit to the south of Rauntiq. (-267, -1649, 4)\nTotem of the Wolf for Wrapped Wolf Totem\nYOU WILL NEED LEVITATION FOR THIS. HAVE A BAT WING BEFORE TURNING THE SEAL IN TO SPAWN THE SPIRIT\nFind Scout Skogsra in the northeast corner of the zone.\nGive Skogsra the quest seal to trigger the encounter.\nKill the spirit at the top of the waterfall. Levitate and run on top of waterfall.\nWrapped Watcher totem Collect\nFind Scout ODyer near the Tomar's Terrorfields zone entrance.\nGive ODyer the quest seal to trigger the encounter.\nKill the spirit northeast of ODyer. (-2900, 2187, -11)\n- Try to have magic resist 150+ as the Death Roll ability is a pain\nHand him Totem for Wrapped Alligator Totem\nCombine the Six Spirit Seals\nAfter completing all six spirit encounters, combine the six collected seals.\nGive the combined result to Elder Animist Dumu.\nContinue to the Timorous Deep stage.\nScout Shmoj — Six Images\nFind Scout Shmoj on one of the two small islands southwest of the zone.\nGive Shmoj the combined spirit seal of Dumu.\nReceive a six-slot quest bag.\nThe encounter spawns six images inside a nearby building.\nLoot the required quest items from the images.\nPlace the six items inside the quest bag.\nCombine the filled bag.\nReturn the combined bag to Shmoj.\nGive the completed quest bag to Elder Animist Dumu.\nReceive a note for the next stage.\nFind Librarian Zimor near the Shadowknight guild temple building.\nGive him the note received from Dumu.\nFind Weapons Master Paqas near the Greater Faydark zone entrance Location (-1153,-1946).\nGive him"
+    },
+    {
+      "id": "epic:ber",
+      "name": "Berserker Epic Quest",
+      "cls": "BER",
+      "kind": "epic",
+      "source": "eqlwiki",
+      "sourceUrl": "https://eqlwiki.com/wiki/Berserker_Epic_Quest",
+      "reward": "Kerasian Axe of Ire",
+      "startZone": "Lake of Ill Omen",
+      "giver": "Keras McArik",
+      "steps": [
+        {
+          "zone": "Lake of Ill Omen",
+          "dialog": "Hail, Keras McArik",
+          "summary": "You say, 'Hail, Keras McArik'"
+        },
+        {
+          "zone": "Lake of Ill Omen",
+          "dialog": "I wish to master the fires.",
+          "summary": "You say, 'I wish to master the fires.'"
+        },
+        {
+          "zone": "Lake of Ill Omen",
+          "dialog": "I wish to take this great stride.",
+          "summary": "You say, 'I wish to take this great stride.'"
+        },
+        {
+          "zone": "Lake of Ill Omen",
+          "summary": "Keras McArik says 'Ye do understand there is no turning back? I hope so. This is a journey -- and sometimes a long one -- depending on what ye've leared so far. Yer skills and wisdom in battle will be tested. Go talk to an old, fallen friend of mine, Lingering"
+        },
+        {
+          "zone": "Lake of Ill Omen",
+          "summary": "Lingering Axefall may be found at +65, +2490, +210. He does not respond to hails. Give him the Throwing Axe of the Spirit."
+        },
+        {
+          "zone": "Lake of Ill Omen",
+          "dialog": "What were you sent to defeat?",
+          "summary": "You say, 'What were you sent to defeat?'"
+        },
+        {
+          "zone": "Lake of Ill Omen",
+          "summary": "He begins to follow you around as though he were a pet. An Impervious Bloodbeast, a large chokidai-looking mob, spawns near +635, +2455, +260. Your best bet is to stay out of melee range and throw Bore Axes of the Spirit at it. When you've depleted your three "
+        },
+        {
+          "zone": "Keras McArik",
+          "summary": "Loot a Bloodbeast Tooth from the corpse and head back to Keras McArik. Give him the tooth and the Medal of Blood."
+        },
+        {
+          "zone": "Lake of Ill Omen",
+          "dialog": "Aye, ye have done well, ______. However, that was a simple task and I",
+          "summary": "Keras McArik says 'Aye, ye have done well, ______. However, that was a simple task and I'm sure ye had much help with it. Now ye must go alone. Ye may want to take some bandages with ye and be sure yer skill with them is top-notch. Ye'll likely need 'em. Here,"
+        },
+        {
+          "zone": "Lake of Ill Omen",
+          "dialog": "I am ready for this challenge.",
+          "summary": "You say, 'I am ready for this challenge.'"
+        },
+        {
+          "zone": "Mardic",
+          "dialog": "s yer turn to face it... alone. Take this sealed note to Mardic. It will give him instructions for yer test.",
+          "summary": "Keras McArik says 'The challange is for ye, and ye alone. If you have anyone try to assist ye, ye will fail. Do not attempt to cheat yerself of yer own development. Ye must seek out Mardic Crimsonsteel and get his guidance. He will prepare ye to fight a mirage"
+        },
+        {
+          "zone": "Lake of Ill Omen",
+          "summary": "You receive A Sealed Note for Mardic. You can find Mardic in the Field of Bone at +2115, +3625, -145."
+        },
+        {
+          "zone": "Lake of Ill Omen",
+          "dialog": "Hail, Mardic Crimsonsteel",
+          "summary": "You say, 'Hail, Mardic Crimsonsteel'"
+        },
+        {
+          "zone": "Lake of Ill Omen",
+          "dialog": "Hail to you, feared one. I see the glint of rage in them eyes of yours there. One day you",
+          "summary": "Mardic Crimsonsteel says 'Hail to you, feared one. I see the glint of rage in them eyes of yours there. One day you'll be able to recognize the same in others. I suppose now is the time to talk to you about the mirage around here. Tell you the truth, I wasn't "
+        },
+        {
+          "zone": "Lake of Ill Omen",
+          "dialog": "Berserker's Image",
+          "summary": "Give him the note. You get teleported to a sealed room by yourself. You will have a vah shir female called \"Berserker's Image\" spawn. The image cons dark blue at 46. You have to fight it one-on-one. At certain health percentage intervals, the Image stops fight"
+        },
+        {
+          "zone": "Lake of Ill Omen",
+          "dialog": "Speak return and you shall be back.",
+          "summary": "Berserker's Image's corpse nods and grins at you as you release its essence and falls. As its hands rest on the ground, one unfurls, revealing an essence vial. A notion enters your mind. It says, 'Speak return and you shall be back.'"
+        },
+        {
+          "zone": "Lake of Ill Omen",
+          "summary": "Loot Axe of Lost Souls from Berserker Image's corpse."
+        },
+        {
+          "zone": "Lake of Ill Omen",
+          "dialog": "Hail, Mardic Crimsonsteel",
+          "summary": "You say, 'Hail, Mardic Crimsonsteel'"
+        },
+        {
+          "zone": "Lake of Ill Omen",
+          "dialog": "Hail, ______. Run along and give McArik the items he requested.",
+          "summary": "Mardic Crimsonsteel says 'Hail, ______. Run along and give McArik the items he requested.'"
+        },
+        {
+          "zone": "Lake of Ill Omen",
+          "dialog": "Hail, Keras McArik",
+          "summary": "You say, 'Hail, Keras McArik'"
+        }
+      ],
+      "excerpt": "Keras McArik is located at -110, -3400, +235 in the Lake of Ill Omen.\nYou say, 'Hail, Keras McArik'\nKeras McArik says 'Aye, I see a familiar look in yer eye. Ye are much like me, friend. If ye truly wish to [master the fires] within ye and become a true berserker, ye must learn many lessons.'\nYou say, 'I wish to master the fires.'\nKeras McArik says 'Much as ye are now, I was once saddled with unbridled rage, and now with age and experience, I have learned to master the power that comes with my anger. Once ye have mastered yer abilities, ye will be rewarded with a gift that only a true berserker can control. It is a gift that will harness yer rage and use it to yer advantage. This is why ye must walk the same path I did in me youth. Do ye wish to take this [great stride]?'\nYou say, 'I wish to take this great stride.'\nKeras McArik says 'Ye do understand there is no turning back? I hope so. This is a journey -- and sometimes a long one -- depending on what ye've leared so far. Yer skills and wisdom in battle will be tested. Go talk to an old, fallen friend of mine, Lingering Axefall. We call him that because he reguses to let his spirit rest. He failed his task and remains bound here to lead others into the trial he lost. Be wary, though. He is elusive. The foe he stood against and lost to still wishes to extinguish his spirit. Take this axe and give it to him so he will know that ye are ready for the test and that I sent ye. Also, take this medal with you. It will help me keep track of your progress. Best of luck, friend.'\nYou receive Throwing Axe of the Spirit and Medal of Blood.\nLingering Axefall may be found at +65, +2490, +210. He does not respond to hails. Give him the Throwing Axe of the Spirit.\nLingering Axefall says 'Ah, yes. The signature axe of my good friend, McArik. Here to test your control, hm? I hope you have better luck than I did. As you can see, I didn't fare so well against the enemy I was sent to [defeat]. Here, take these. I fashioned them for you from McArik's throwing axe. You will need them.'\nYou receive 3 TEMPORARY Bore Axes of the Spirit.\nYou say, 'What were you sent to defeat?'\nLingering Axefall turns and begins to shiver. 'Argh, it has sensed my presence. It is near! You must protect me and save me from this beast. If you do, you will pass this test. You must yourself take a tooth from its mouth as evidence to show to McArik that you've passed this trial.'\nHe begins to follow you around as though he were a pet. An Impervious Bloodbeast, a large chokidai-looking mob, spawns near +635, +2455, +260. Your best bet is to stay out of melee range and throw Bore Axes of the Spirit at it. When you've depleted your three axes, hail Lingering Axefall for three more. The Bloodbeast does not aggro or summon. Upon killing the beast:\nImpervious Bloodbeast's corpse roars in pain as its fixed gaze on the spirit begins to dim.\nLingering Axefall says, 'You have indeed proven your worth, my friend. McArik will be very pleased. Now I can rest and set my spirit free. I am all too pleased to have played a part on your glorious path of becoming a true berserker.'\nLoot a Bloodbeast Tooth from the corpse and head back to Keras McArik. Give hi"
+    },
+    {
+      "id": "epic:clr",
+      "name": "Cleric Epic Quest",
+      "cls": "CLR",
+      "kind": "epic",
+      "source": "eqlwiki",
+      "sourceUrl": "https://eqlwiki.com/wiki/Cleric_Epic_Quest",
+      "reward": "Water Sprinkler of Nem Ankh",
+      "startZone": "Lake Rathetear",
+      "giver": "Shmendrik Lavawalker",
+      "steps": [
+        {
+          "zone": "Lake Rathetear",
+          "summary": "Loot Lord Bergurgle's Crown from Lord Bergurgle in Lake Rathetear"
+        },
+        {
+          "zone": "Shmendrik Lavawalker in Lake Rathetear",
+          "summary": "Give Lord Bergurgle's Crown to Shmendrik Lavawalker in Lake Rathetear to spawn Natasha Whitewater nearby - receive Oil of Fennin Ro (Natasha Whitewater will despawn 5 minutes after spawning in Lake Rathetear unless engaged in combat and after turning in the Da"
+        },
+        {
+          "zone": "Lake Rathetear",
+          "summary": "Kill Shmendrik Lavawalker to spawn A Spirit of Flame"
+        },
+        {
+          "zone": "Crown",
+          "summary": "Loot Damaged Goblin Crown from A Spirit of Flame (Do not let Natasha Whitewater get the last hit or the corpse will disappear)"
+        },
+        {
+          "zone": "Crown",
+          "summary": "Give Damaged Goblin Crown to Natasha Whitewater -- receive Ornate Sea Shell (Natasha Whitewater will despawn 5 minutes after spawning in Lake Rathetear unless engaged in combat and after turning in the Damaged Goblin Crown.)"
+        },
+        {
+          "zone": "Omat Vastsea in Timorous Deep",
+          "summary": "Give Ornate Sea Shell to Omat Vastsea in Timorous Deep -- receive Coral Statue of Tarew"
+        },
+        {
+          "zone": "The Temple of Solusek Ro",
+          "summary": "Give the Coral Statue of Tarew to a Seeker in The Temple of Solusek Ro causing them to become A Plasmatic Priest"
+        },
+        {
+          "zone": "The Temple of Solusek Ro",
+          "summary": "Kill A Plasmatic Priest in The Temple of Solusek Ro and loot Blood Soaked Plasmatic Priest Robe"
+        },
+        {
+          "zone": "Omat Vastsea",
+          "summary": "Give the Blood Soaked Plasmatic Priest Robe to Omat Vastsea –- receive Orb of Frozen Water (This step is required to turn in the Signet Ring and may be time sensitive so have the Signet Ring before turning it in)"
+        },
+        {
+          "zone": "Solusek's Eye",
+          "summary": "Loot Lord Gimblox's Signet Ring from Lord Gimblox in Solusek's Eye"
+        },
+        {
+          "zone": "Natasha Whitewater in Timorous Deep",
+          "summary": "Give Lord Gimblox's Signet Ring to Natasha Whitewater in Timorous Deep –- receive Ornate Sea Shell(v2) (Must be done after the Robe is turned in possibly directly after)"
+        },
+        {
+          "zone": "Naxot Deepwater in Burning Woods",
+          "summary": "Give Ornate Sea Shell(v2) to Naxot Deepwater in Burning Woods - receive Message to Natasha (This spawns Ixiblat Fer)"
+        },
+        {
+          "zone": "Burning Woods",
+          "summary": "Loot Sceptre of Ixiblat Fer from Ixiblat Fer in Burning Woods"
+        },
+        {
+          "zone": "Chardok",
+          "summary": "Loot Singed Scroll from Overking Bathezid in Chardok"
+        },
+        {
+          "zone": "Omat Vastsea",
+          "summary": "Give Sceptre of Ixiblat Fer and Singed Scroll to Omat Vastsea -– receive Orb of Clear Water"
+        },
+        {
+          "zone": "Natasha",
+          "summary": "Give Message to Natasha (Received when spawning Ixiblat Fer) to Natasha Whitewater in Timorous Deep –- receive Shimmering Pearl* (This does not despawn Natasha)"
+        },
+        {
+          "zone": "Zordak Ragefire",
+          "loc": "-1370, -331",
+          "summary": "Give Shimmering Pearl to Zordak Ragefire at (-1370, -331) in Nagafen's Lair -- he will poof and give you Swirling Pearl and Zordak's Box of Bindings."
+        },
+        {
+          "zone": "Skyfire Mountains",
+          "summary": "Kill Mobs in Skyfire Mountains to get 4 Pearlescent Fragments"
+        },
+        {
+          "zone": "Lake Rathetear",
+          "summary": "Combine 4 Pearlescent Fragments in the Zordak's Box of Bindings to create Assembled Pearlescent Shard"
+        },
+        {
+          "zone": "Warder Cecilia",
+          "loc": "3033, -3230",
+          "summary": "Turn in the Assembled Pearlescent Shard to Warder Cecilia at (3033, -3230) NE Skyfire Mountains giving you Pearlescent Seal and spawning Zordak Ragefire"
+        }
+      ],
+      "excerpt": "Loot Lord Bergurgle's Crown from Lord Bergurgle in Lake Rathetear\nGive Lord Bergurgle's Crown to Shmendrik Lavawalker in Lake Rathetear to spawn Natasha Whitewater nearby - receive Oil of Fennin Ro (Natasha Whitewater will despawn 5 minutes after spawning in Lake Rathetear unless engaged in combat and after turning in the Damaged Goblin Crown.)\nKill Shmendrik Lavawalker to spawn A Spirit of Flame\nLoot Damaged Goblin Crown from A Spirit of Flame (Do not let Natasha Whitewater get the last hit or the corpse will disappear)\nGive Damaged Goblin Crown to Natasha Whitewater -- receive Ornate Sea Shell (Natasha Whitewater will despawn 5 minutes after spawning in Lake Rathetear unless engaged in combat and after turning in the Damaged Goblin Crown.)\nGive Ornate Sea Shell to Omat Vastsea in Timorous Deep -- receive Coral Statue of Tarew\nGive the Coral Statue of Tarew to a Seeker in The Temple of Solusek Ro causing them to become A Plasmatic Priest\nKill A Plasmatic Priest in The Temple of Solusek Ro and loot Blood Soaked Plasmatic Priest Robe\nGive the Blood Soaked Plasmatic Priest Robe to Omat Vastsea –- receive Orb of Frozen Water (This step is required to turn in the Signet Ring and may be time sensitive so have the Signet Ring before turning it in)\nLoot Lord Gimblox's Signet Ring from Lord Gimblox in Solusek's Eye\nGive Lord Gimblox's Signet Ring to Natasha Whitewater in Timorous Deep –- receive Ornate Sea Shell(v2) (Must be done after the Robe is turned in possibly directly after)\nGive Ornate Sea Shell(v2) to Naxot Deepwater in Burning Woods - receive Message to Natasha (This spawns Ixiblat Fer)\nLoot Sceptre of Ixiblat Fer from Ixiblat Fer in Burning Woods\nLoot Singed Scroll from Overking Bathezid in Chardok\nGive Sceptre of Ixiblat Fer and Singed Scroll to Omat Vastsea -– receive Orb of Clear Water\nOrb of Vapor (Classic)\nGive Message to Natasha (Received when spawning Ixiblat Fer) to Natasha Whitewater in Timorous Deep –- receive Shimmering Pearl* (This does not despawn Natasha)\nGive Shimmering Pearl to Zordak Ragefire at (-1370, -331) in Nagafen's Lair -- he will poof and give you Swirling Pearl and Zordak's Box of Bindings.\nKill Mobs in Skyfire Mountains to get 4 Pearlescent Fragments\nCombine 4 Pearlescent Fragments in the Zordak's Box of Bindings to create Assembled Pearlescent Shard\nTurn in the Assembled Pearlescent Shard to Warder Cecilia at (3033, -3230) NE Skyfire Mountains giving you Pearlescent Seal and spawning Zordak Ragefire\nKill Zordak Ragefire which spawns Zordakalicus Ragefire.\nKill Zordakalicus Ragefire and loot the container Impure Heart of Zordak Ragefire\nUsing Impure Heart of Zordak Ragefire, combine the Swirling Pearl and Pearlescent Seal into the Heart of Zordak Ragefire.\nGive Heart of Zordak Ragefire to Omat Vastsea – receive Orb of Vapor (Do NOT do this until ready to turn all orbs into Jhassad, as this step spawns Jhassad for the final turn in)\nWater Sprinkler of Nem Ankh\nGive all three orbs (Frozen Water / Clear Water / Vapor) to Jhassad Oceanson in Timorous Deep -- receive Orb of the Triumvirate (This spawns the Avatar of Water in the lake)\nGive Orb of the Triumvirate to Avatar of Water –- receive Water Sprinkler of Nem Ank"
+    },
+    {
+      "id": "epic:dru",
+      "name": "Druid Epic Quest",
+      "cls": "DRU",
+      "kind": "epic",
+      "source": "eqlwiki",
+      "sourceUrl": "https://eqlwiki.com/wiki/Druid_Epic_Quest",
+      "reward": "Nature Walkers Scimitar",
+      "startZone": "Burning Woods",
+      "giver": "Telin Darkforest",
+      "steps": [
+        {
+          "zone": "Bowl",
+          "summary": "Acquire a Shiny Tin Bowl ( Warning : You must be ready to face Dark Elfs, by starting East Karana part, Nuien trigger Teloa, who trigger Dark Elfs )"
+        },
+        {
+          "zone": "Darkforest in Burning Wood",
+          "dialog": "I will take action",
+          "summary": "Speak with Telin Darkforest in Burning Wood and say \"I will take action\" to receive a Worn note."
+        },
+        {
+          "zone": "Bloodbriar in Greater Faydark",
+          "summary": "Spawn Faelin Bloodbriar in Greater Faydark and give her the Worn Note to receive Faelin`s Ring."
+        },
+        {
+          "zone": "Kithicor Forest Faelin`s Ring",
+          "summary": "Give Giz X`Tin in Kithicor Forest Faelin`s Ring to receive a Dark Metal Coin."
+        },
+        {
+          "zone": "Darkforest in Burning Wood the Dark",
+          "summary": "Give Telin Darkforest in Burning Wood the Dark Metal Coin to receive Worn Dark Metal Coin."
+        },
+        {
+          "zone": "East Karana the Worn Dark",
+          "summary": "Give Althele in East Karana the Worn Dark Metal Coin to receive Braided Grass Amulet."
+        },
+        {
+          "zone": "East Karana",
+          "summary": "Give Sionae (-2300, -930 in East Karana) the Braided Grass Amulet. (Amulet is returned) Note: it may take a minute or 2 for her to spawn. She and other people in quest have an * in fornt of name and will appear top of trakcing window sorted by alpha"
+        },
+        {
+          "zone": "East Karana",
+          "summary": "Give Nuien (-3650, 300 in East Karana) the Braided Grass Amulet. (Amulet is returned)"
+        },
+        {
+          "zone": "East Karana",
+          "loc": "-700, -1450",
+          "summary": "CAUTION, THIS STEP SPAWNS AN ENEMY YOU MUST INTERCEPT: Give Teloa (-3800, -2860 in East Karana) the Braided Grass Amulet, spawning the Dark Elf Corruptor and two Dark Elf Reaver at (-700, -1450) Note: They run really fast when spawned, almost SoW fast"
+        },
+        {
+          "zone": "Burning Woods",
+          "summary": "Kill the Dark Elf Corruptor, loot Fleshbound Tome."
+        },
+        {
+          "zone": "East Karana the Fleshbound Tome",
+          "summary": "Give Althele in East Karana the Fleshbound Tome to receive Earth Stained Note."
+        },
+        {
+          "zone": "Misty Thicket the Earth Stained",
+          "summary": "Give Ella Foodcrafter in Misty Thicket the Earth Stained Note to receive a Shiny Tin Bowl."
+        },
+        {
+          "zone": "Burning Woods",
+          "summary": "Forage the Hardened Mixture"
+        },
+        {
+          "zone": "Bowl",
+          "summary": "Combine all four items in the Shiny Tin Bowl to make a Hardened Mixture."
+        },
+        {
+          "zone": "Burning Woods",
+          "summary": "Make a Runecrested Bowl"
+        },
+        {
+          "zone": "Timorous Deep",
+          "dialog": "I will take the artifact",
+          "summary": "Speak with Alrik Farsight in Timorous Deep and say \"I will take the artifact\" to receive a Crushed Pot."
+        },
+        {
+          "zone": "Felwithe South the Crushed Pot",
+          "summary": "Give Farios Elianos in Felwithe South the Crushed Pot to receive a Grocery List."
+        },
+        {
+          "zone": "Northern Felwithe the Grocery List",
+          "summary": "Give Merchant Nora in Northern Felwithe the Grocery List to receive a Bag of Provisions."
+        },
+        {
+          "zone": "Burning Woods",
+          "summary": "Give Farios Elianos the Bag of Provisions to receive a Receipt."
+        },
+        {
+          "zone": "Timorous Deep the Receipt",
+          "summary": "Give Alrik Farsight in Timorous Deep the Receipt to receive an Ancient Pattern."
+        }
+      ],
+      "excerpt": "Acquire a Shiny Tin Bowl ( Warning : You must be ready to face Dark Elfs, by starting East Karana part, Nuien trigger Teloa, who trigger Dark Elfs )\nSpeak with Telin Darkforest in Burning Wood and say \"I will take action\" to receive a Worn note.\nSpawn Faelin Bloodbriar in Greater Faydark and give her the Worn Note to receive Faelin`s Ring.\nGive Giz X`Tin in Kithicor Forest Faelin`s Ring to receive a Dark Metal Coin.\nGive Telin Darkforest in Burning Wood the Dark Metal Coin to receive Worn Dark Metal Coin.\nGive Althele in East Karana the Worn Dark Metal Coin to receive Braided Grass Amulet.\nGive Sionae (-2300, -930 in East Karana) the Braided Grass Amulet. (Amulet is returned) Note: it may take a minute or 2 for her to spawn. She and other people in quest have an * in fornt of name and will appear top of trakcing window sorted by alpha\nGive Nuien (-3650, 300 in East Karana) the Braided Grass Amulet. (Amulet is returned)\nCAUTION, THIS STEP SPAWNS AN ENEMY YOU MUST INTERCEPT: Give Teloa (-3800, -2860 in East Karana) the Braided Grass Amulet, spawning the Dark Elf Corruptor and two Dark Elf Reaver at (-700, -1450) Note: They run really fast when spawned, almost SoW fast\nKill the Dark Elf Corruptor, loot Fleshbound Tome.\nGive Althele in East Karana the Fleshbound Tome to receive Earth Stained Note.\nGive Ella Foodcrafter in Misty Thicket the Earth Stained Note to receive a Shiny Tin Bowl.\nForage the Hardened Mixture\nForage the following four items:\nChilled Tundra Root from Everfrost.\nRipened Heartfruit from Greater Faydark.\nSpeckled Molded Mushroom from Innothule Swamp.\nSweetened Mudroot from Misty Thicket.\nCombine all four items in the Shiny Tin Bowl to make a Hardened Mixture.\nMake a Runecrested Bowl\nAcquire an Ancient Pattern\nSpeak with Alrik Farsight in Timorous Deep and say \"I will take the artifact\" to receive a Crushed Pot.\nGive Farios Elianos in Felwithe South the Crushed Pot to receive a Grocery List.\nGive Merchant Nora in Northern Felwithe the Grocery List to receive a Bag of Provisions.\nGive Farios Elianos the Bag of Provisions to receive a Receipt.\nGive Alrik Farsight in Timorous Deep the Receipt to receive an Ancient Pattern.\nAcquire some Platinum Speckled Powder\nForage a Rose of Firiona from Firiona Vie.\nHail Merdan Fleetfoot in Surefall Glade, ask him \"Who is Niera?\", then hand him the Rose of Firiona to receive a Wood Painting.\nGive a human skeleton (-814, -899) in Frontier Mountains (next to the giant fort) the Wood Painting to receive a Silver Chained Locket.\nGive Niera Farbreeze in Surefall Glade the Silver Chained Locket to receive Platinum Speckled Powder.\nAcquire some Enchanted Clay\nKill a black reaver in City of Mist, loot a Jade Reaver.\nGive Kinlo Strongarm in North Kaladim the Jade Reaver to receive Enchanted Clay.\nCombine the Ancient Pattern, Platinum Speckled Powder, and Enchanted Clay in a Pottery Wheel to create a Runecrested Bowl.\nTrade Stones for an Elaborate Scimitar\nGive the Hardened Mixture and Runecrested Bowl to Ella Foodcrafter in Misty Thicket to receive a Softly Glowing Stone.\nSlay Drusella Sathir in Karnor's Castle and loot a Pulsing Green Stone.\nGive Foloal Stormforest in Tomar's Terrorfields (277, 5768) the"
+    },
+    {
+      "id": "epic:enc",
+      "name": "Enchanter Epic Quest",
+      "cls": "ENC",
+      "kind": "epic",
+      "source": "eqlwiki",
+      "sourceUrl": "https://eqlwiki.com/wiki/Enchanter_Epic_Quest",
+      "reward": "Staff of the Serpent",
+      "startZone": "Erudin",
+      "giver": "Stofo Olan",
+      "steps": [
+        {
+          "zone": "Enchanters Sack",
+          "dialog": "I need a sack",
+          "summary": "Note: It is possible to obtain Enchanters Sack from any of the four masters AND perform ANY of the combines. For example, a sack obtained from Nadia Starfeast CAN COMBINE the items requested by Polzin Mrid. Hand a master Jeb's Seal. They will return it. Then, "
+        },
+        {
+          "zone": "Erudin",
+          "summary": "Hail Stofo Olan in Erudin (Must be level 50)"
+        },
+        {
+          "zone": "Lower Guk",
+          "summary": "Charm the a ghoul scribe in Lower Guk. Give him the Empty Ink Vial to get the Ink of the Dark."
+        },
+        {
+          "zone": "Lower Guk",
+          "summary": "Kill the ghoul arch magus in Lower Guk and loot the Shining Metallic Robes."
+        },
+        {
+          "zone": "Rilgor Plegnog in Ak'Anon",
+          "summary": "Give the Shining Metallic Robes to Rilgor Plegnog in Ak'Anon to get the Mechanical Pen."
+        },
+        {
+          "zone": "Chrislin Baker in Western Karana",
+          "summary": "Give the Quill and the Piece of Parchment to Chrislin Baker in Western Karana to spawn Thrackin Griften. Kill Thrackin Griften and loot a White Paper."
+        },
+        {
+          "zone": "Stofo Olan in Erudin",
+          "summary": "Give the Ink of the Dark, the Mechanical Pen, and the White Paper to Stofo Olan in Erudin to get a Copy of Notes."
+        },
+        {
+          "zone": "Jeb Lumsed",
+          "summary": "Give the Copy of Notes to Jeb Lumsed (a sarnak imitator) in Burning Woods to get Jeb's Seal."
+        },
+        {
+          "zone": "Cabilis East",
+          "summary": "Kill Vessel Drozlin in Cabilis East and loot the Xolion Rod."
+        },
+        {
+          "zone": "Neriak",
+          "summary": "Kill Verina Tomb in Neriak and loot Innoruuk's Word."
+        },
+        {
+          "zone": "1st Piece of Staff -- Test of Illusion",
+          "summary": "Obtain the Chalice of Kings."
+        },
+        {
+          "zone": "Chardok",
+          "summary": "Kill Prince Selrach Di'zok in Chardok and loot the Head of a Prince."
+        },
+        {
+          "zone": "Joren Nobleheart in Southern Felwithe",
+          "summary": "Give the Head of a Prince to Joren Nobleheart in Southern Felwithe to get the Chalice of Kings."
+        },
+        {
+          "zone": "Snow Blossoms in Oggok",
+          "summary": "Obtain Snow Blossoms in Oggok."
+        },
+        {
+          "zone": "Bozlum Blossom",
+          "summary": "Give Large Muddy Sandals to Bozlum Blossom to get Scribbled Parchment."
+        },
+        {
+          "zone": "Brokk Boxtripper",
+          "summary": "Give Scribbled Parchment to Brokk Boxtripper to get a Gift to Bozlum."
+        },
+        {
+          "zone": "Bozlum Blossom",
+          "summary": "Give the gift to Bozlum Blossom to get Snow Blossoms."
+        },
+        {
+          "zone": "1st Piece of Staff -- Test of Illusion",
+          "summary": "Combine the Chalice of Kings, Xolion Rod, Snow Blossoms and Innoruuk's Word in an Enchanters Sack."
+        },
+        {
+          "zone": "Modani Qu`Loni in The Overthere",
+          "summary": "Give the combined sack to Modani Qu`Loni in The Overthere to get the 1st Piece of Staff."
+        },
+        {
+          "zone": "Oasis",
+          "summary": "Kill Cazel in Oasis to get a Spoon"
+        }
+      ],
+      "excerpt": "Note: It is possible to obtain Enchanters Sack from any of the four masters AND perform ANY of the combines. For example, a sack obtained from Nadia Starfeast CAN COMBINE the items requested by Polzin Mrid. Hand a master Jeb's Seal. They will return it. Then, say, \"I need a sack\"\nHail Stofo Olan in Erudin (Must be level 50)\nGet Empty Ink Vial from Reania Jukle in Qeynos Catacombs\nCharm the a ghoul scribe in Lower Guk. Give him the Empty Ink Vial to get the Ink of the Dark.\nKill the ghoul arch magus in Lower Guk and loot the Shining Metallic Robes.\nGive the Shining Metallic Robes to Rilgor Plegnog in Ak'Anon to get the Mechanical Pen.\nPurchase a Quill and a Piece of Parchment.\nGive the Quill and the Piece of Parchment to Chrislin Baker in Western Karana to spawn Thrackin Griften. Kill Thrackin Griften and loot a White Paper.\nGive the Ink of the Dark, the Mechanical Pen, and the White Paper to Stofo Olan in Erudin to get a Copy of Notes.\nGive the Copy of Notes to Jeb Lumsed (a sarnak imitator) in Burning Woods to get Jeb's Seal.\nKill Vessel Drozlin in Cabilis East and loot the Xolion Rod.\nKill Verina Tomb in Neriak and loot Innoruuk's Word.\nObtain the Chalice of Kings.\nKill Prince Selrach Di'zok in Chardok and loot the Head of a Prince.\nGive the Head of a Prince to Joren Nobleheart in Southern Felwithe to get the Chalice of Kings.\nObtain Snow Blossoms in Oggok.\nPick up Large Muddy Sandals.\nGive Large Muddy Sandals to Bozlum Blossom to get Scribbled Parchment.\nGive Scribbled Parchment to Brokk Boxtripper to get a Gift to Bozlum.\nGive the gift to Bozlum Blossom to get Snow Blossoms.\nCombine the Chalice of Kings, Xolion Rod, Snow Blossoms and Innoruuk's Word in an Enchanters Sack.\nGive the combined sack to Modani Qu`Loni in The Overthere to get the 1st Piece of Staff.\nKill Cazel in Oasis to get a Spoon\nPick up the The One Key in the Overthere.\nPick up the Lost Scroll in Dalnir.\nPick up the Book of Charm and Sacrifice in Plane of Sky.\nCombine the Spoon, the One Key, the Lost Scroll and the Book of Charm and Sacrifice in an Enchanters Sack.\nGive the combined sack to Mizzle Gepple (Clockwork VIIX) in Ak'Anon to get the 2nd Piece of Staff.\nObtain the four dull gems from Nadia Starfeast in Firiona Vie.\nCharm a Spectral librarian in Kaesora. Give him the Dull Diamond to get the Enchanted Diamond.\nUpon turn in an aggro Enraged spectral librarian will spawn. It is strongly recommended not to kill this see page for details.\nCharm Felia Goldenwing in Skyfire. Give her the Dull Sapphire to get the Enchanted Sapphire.\nCharm the Wraith of Jaxion in the City of Mist. Give him the Dull Ruby to get the Enchanted Ruby.\nCharm Impaler Tzilug in the Overthere. Give him the Dull Emerald to get the Enchanted Emerald.\nCombine the Enchanted Diamond, Enchanted Sapphire, Enchanted Ruby and Enchanted Emerald in an Enchanters Sack.\nGive the combined sack to Nadia Starfeast in Firiona Vie to get the 3rd Piece of Staff.\nKill the Wraith of a Shissir in the Plane of Fear (public zone only?) and loot Head of the Serpent.\nKill the Ghost of Kindle in The Hole and loot the Essence of a Ghost.\nKill a forsaken revenant in the Plane of Hate and loot the Essence of a Vampire.\nKill The T"
+    },
+    {
+      "id": "epic:mag",
+      "name": "Magician Epic Quest",
+      "cls": "MAG",
+      "kind": "epic",
+      "source": "eqlwiki",
+      "sourceUrl": "https://eqlwiki.com/wiki/Magician_Epic_Quest",
+      "reward": "Orb of Mastery",
+      "startZone": "Lake Rathetear",
+      "giver": "Rykas",
+      "steps": [
+        {
+          "zone": "Lake Rathetear",
+          "summary": "Go find Rykas in Lake Rathetear. Receive Token of Mastery."
+        },
+        {
+          "zone": "Jahsohn Aksot in West Commonlands",
+          "summary": "Take the Token to Jahsohn Aksot in West Commonlands."
+        },
+        {
+          "zone": "Kithicor Forest",
+          "summary": "Kill an enraged dread wolf in Kithicor Forest. Loot Torn Page of Magi`kot pg. 1."
+        },
+        {
+          "zone": "Words of Magi'Kot",
+          "summary": "Kill Tentacle Terrors in the Estate of Unrest. Loot Torn Page of Magi`kot pg. 2."
+        },
+        {
+          "zone": "Lower Guk",
+          "summary": "Kill a bloodthirsty ghoul in Lower Guk. Loot Torn Page of Magi`kot pg. 3."
+        },
+        {
+          "zone": "Jahsohn Aksotin West Commonlands",
+          "summary": "Take them to Jahsohn Aksotin West Commonlands. Receive Words of Magi`kot."
+        },
+        {
+          "zone": "Mistmoore",
+          "summary": "Kill a gypsy dancer in Mistmoore. Loot the Power of Wind."
+        },
+        {
+          "zone": "Solusek's Eye",
+          "summary": "Kill Lava elemental or Blazing Elemental in Solusek's Eye. Loot the Power of Fire."
+        },
+        {
+          "zone": "Kaesora",
+          "summary": "Kill famished ravener/Hungered Ravener/Gorged Ravener or an enraged ravener in Kaesora. Loot the Power of Water. (Dropped by an enraged ravener on 2026-12-08, after the Rulers of Kunark launch.)"
+        },
+        {
+          "zone": "Lesser Faydark",
+          "summary": "Kill A Fairy Guard/a faerie guard in Lesser Faydark. Loot Power of Earth."
+        },
+        {
+          "zone": "Walnan",
+          "summary": "Give these to Walnan in the Butcherblock Mountains. (You can MQ this step). Receive the Power of the Elements."
+        },
+        {
+          "zone": "Magician in Najena",
+          "summary": "Kill A Magician and A Goblin Magician in Najena or an alligator in Cazic Thule until you have the:"
+        },
+        {
+          "zone": "Words of Mastery",
+          "summary": "Torn Page of Mastery Earth"
+        },
+        {
+          "zone": "Words of Mastery",
+          "summary": "Torn Page of Mastery Fire"
+        },
+        {
+          "zone": "Words of Mastery",
+          "summary": "Torn Page of Mastery Water"
+        },
+        {
+          "zone": "Words of Mastery",
+          "summary": "Torn Page of Mastery Wind."
+        },
+        {
+          "zone": "Akksstaff in Najena",
+          "summary": "Give the torn pages to Akksstaff in Najena. Receive the Words of Mastery."
+        },
+        {
+          "zone": "Rykas in Lake Rathetear",
+          "summary": "Go back to Rykas in Lake Rathetear. Give him the Words of Magi`kot, the Power of the Elements, and the Words of Mastery. Receive the Power of the Orb."
+        },
+        {
+          "zone": "Element of Fire",
+          "summary": "Kill Neh'Ashiir in the City of Mist. Loot the Torch of the Elements."
+        },
+        {
+          "zone": "Element of Fire",
+          "summary": "Kill Gylton, Phurzikon, or Nezekezena in the Burning Woods until one drops a Burning Embers. Phurzikon/Nezekezena share a spawn and are the easiest to camp."
+        }
+      ],
+      "excerpt": "Go find Rykas in Lake Rathetear. Receive Token of Mastery.\nTake the Token to Jahsohn Aksot in West Commonlands.\nKill an enraged dread wolf in Kithicor Forest. Loot Torn Page of Magi`kot pg. 1.\nKill Tentacle Terrors in the Estate of Unrest. Loot Torn Page of Magi`kot pg. 2.\nKill a bloodthirsty ghoul in Lower Guk. Loot Torn Page of Magi`kot pg. 3.\nTake them to Jahsohn Aksotin West Commonlands. Receive Words of Magi`kot.\nKill a gypsy dancer in Mistmoore. Loot the Power of Wind.\nKill Lava elemental or Blazing Elemental in Solusek's Eye. Loot the Power of Fire.\nKill famished ravener/Hungered Ravener/Gorged Ravener or an enraged ravener in Kaesora. Loot the Power of Water. (Dropped by an enraged ravener on 2026-12-08, after the Rulers of Kunark launch.)\nKill A Fairy Guard/a faerie guard in Lesser Faydark. Loot Power of Earth.\nGive these to Walnan in the Butcherblock Mountains. (You can MQ this step). Receive the Power of the Elements.\nKill A Magician and A Goblin Magician in Najena or an alligator in Cazic Thule until you have the:\nTorn Page of Mastery Earth\nTorn Page of Mastery Fire\nTorn Page of Mastery Water\nTorn Page of Mastery Wind.\nGive the torn pages to Akksstaff in Najena. Receive the Words of Mastery.\nGo back to Rykas in Lake Rathetear. Give him the Words of Magi`kot, the Power of the Elements, and the Words of Mastery. Receive the Power of the Orb.\nKill Neh'Ashiir in the City of Mist. Loot the Torch of the Elements.\nKill Gylton, Phurzikon, or Nezekezena in the Burning Woods until one drops a Burning Embers. Phurzikon/Nezekezena share a spawn and are the easiest to camp.\nKill Undertow in Kedge Keep. Loot the Blazing Wand.\nTake Power of the Orb and these items to Jennus Lyklobar in Skyfire Mountains. Receive the Element of Fire.\nKill Magi P`Tasa in the Plane of Hate. Loot the Staff of Elemental Mastery: Earth.\nKill Slixin Klex in the Burning Wood. Loot Dirt of Underfoot.\nQuest for Shovel of Ponz.\nQuest for Broom of Trilon.\nBring these all to Tiblner Milnik in The Overthere. Receive Element of Earth.\nKill Phinigel Autropos in Kedge Keep. Loot Staff of Elemental Mastery: Water.\nKill Captain Rottgrime in Karnor's Castle. Loot Tears of Erollisi.\nKill Tarbul Earthstrider in East Karana. Loot Rain of Karana.\nTakes the three items to Jinalis Andir in Dagnor's Cauldron and receive the Element of Water.\nKill mobs on the 7th island on the Plane of Sky. Loot the Crown of Elemental Mastery.\nKill mobs in the Hole. Loot the Elemental Binder.\nCollect a Pegasus Feather Cloak from either Quillmane in South Karana or Keeper of Souls in Plane of Sky.\nGive these items to Kihun Solstin in the Plane of Sky and receive the Element of Wind.\nGo to the Master of Elements and give him the four Elements. Receive Orb of Mastery and the spell Manifest Elements will be automatically added to your spellbook.\n(If Master of Elements isn't spawned, Hail Kihun Solstin and say \"I want to see the master.\")\nThe quest starts out in Lake Rathetear. Go to Rykas .\nRykas says, 'Greetings, Sarion, I am Rykas, chronicler of knowledge. I have journeyed all throughout the lands of Norrath, and I have learned many tales of adventure from people I have encountered during my travels. I have "
+    },
+    {
+      "id": "epic:mnk",
+      "name": "Monk Epic Quest",
+      "cls": "MNK",
+      "kind": "epic",
+      "source": "eqlwiki",
+      "sourceUrl": "https://eqlwiki.com/wiki/Monk_Epic_Quest",
+      "reward": "Celestial Fists",
+      "startZone": "Erudin",
+      "giver": "Tomekeeper Danl",
+      "steps": [
+        {
+          "zone": "Erudin",
+          "summary": "Kill Brother Zephyl or Brother Qwinn and loot Robe of the Lost Circle OR perform the following sub-quest."
+        },
+        {
+          "zone": "Nagafen's Lair King",
+          "summary": "Kill Targin the Rock in Nagafen's Lair King room to get Code of Zan Fi."
+        },
+        {
+          "zone": "Lower Guk",
+          "summary": "Kill Raster of Guk in Lower Guk to get The Idol. It should be noted you CANNOT MQ the idol and sash to Brother Zephyl."
+        },
+        {
+          "zone": "Purple Headband",
+          "summary": "Turn in Purple Headband and Code of Zan Fi to Brother Qwinn in Southern Karana to get Needle of the Void. This turn-in was successfully multiquested (MQ'd) as of 2024-09-14."
+        },
+        {
+          "zone": "Red Sash of Order",
+          "summary": "Turn in Red Sash of Order and The Idol to Brother Zephyl in Rathe Mountains to get Rare Robe Pattern."
+        },
+        {
+          "zone": "Erudin",
+          "summary": "Combine Shadow Wolf Pelt, Silk Swatch, and Spell: Gather Shadows in sewing kit to make Shadow Silk (Tailoring 36)."
+        },
+        {
+          "zone": "Erudin",
+          "summary": "Combine Shadow Silk, Needle of the Void, Rare Robe Pattern, and Song: Jonthan's Whistling Warsong in a sewing kit to make Robe of the Lost Circle (no skill check)"
+        },
+        {
+          "zone": "Erudin",
+          "summary": "Robe of the Whistling Fists sub-quest"
+        },
+        {
+          "zone": "Chardok",
+          "summary": "Kill an iksar betrayer in Chardok and loot A Metal Pipe (Fi)."
+        },
+        {
+          "zone": "Karnor's Castle",
+          "summary": "Kill a drolvarg pawbuster in Karnor's Castle and loot A Metal Pipe (Zan)."
+        },
+        {
+          "zone": "Brother Balatin",
+          "summary": "Turn in the two pipes and Robe of the Lost Circle to Brother Balatin (must not be aggro'd. Charm and sneak both work, pacify does NOT work.) in Dreadlands to receive Robe of the Whistling Fists."
+        },
+        {
+          "zone": "Immortals",
+          "summary": "Turn in Immortals to Tomekeeper Danl in the Erudin library for Danl's Reference. Do not turn in while Feigned Death. Danl will eat your turn in."
+        },
+        {
+          "zone": "Erudin",
+          "summary": "Save this until the final turn in so you may keep your robe longer."
+        },
+        {
+          "zone": "Timorous Deep",
+          "summary": "Find Lheao in the hidden cove in Timorous Deep. Turn in Danl's Reference and Robe of the Whistling Fists to get Celestial Fists (book)."
+        },
+        {
+          "zone": "Lavastorm Mountains",
+          "dialog": "I challenge Eejag",
+          "summary": "Find a fire sprite in Lavastorm Mountains and say \"I challenge Eejag\" to spawn Eejag. Kill Eejag and loot Charred Scale."
+        },
+        {
+          "zone": "Dojorn's Island",
+          "summary": "Go to Dojorn's Island (Isle 1.5) in Plane of Sky. Hand Scale to a presence to spawn Gwan. Kill Gwan and loot Breath of Gwan."
+        },
+        {
+          "zone": "Mines of Nurga",
+          "summary": "Hand Breath of Gwan in to a sleeping ogre in Mines of Nurga to spawn Trunt. Kill Trunt and loot Trunt's Head (Note: a sleeping ogre must con indifferently, use sneak from behind to turn in)."
+        },
+        {
+          "zone": "Erudin",
+          "summary": "OPTIONAL Find dark elf named Deep in underwater caverns of Lake Rathetear and turn in the Head. She will give it back then despawn."
+        },
+        {
+          "zone": "Overthere",
+          "summary": "Go to Overthere and locate a monk named Astral Projection (Overthere). Hand him Trunt's Head and receive Eye of Kaiaren."
+        },
+        {
+          "zone": "Erudin",
+          "summary": "In Lake of Ill Omen (It's on the platform), give an Astral Projection (LOIO) the Eye of Kaiaren to spawn Vorash and Deep. Once Vorash dies, Xenevorash will spawn. Kill Xenevorash and loot Demon Fangs."
+        }
+      ],
+      "excerpt": "Require level 46 to equip, level 50 to click, and change the Damage / Delay of both of your fists to 9/16.\nKill Brother Zephyl or Brother Qwinn and loot Robe of the Lost Circle OR perform the following sub-quest.\nRobe of the Lost Circle sub-quest\nObtain Purple Headband via quests.\nObtain Red Sash of Order via quests.\nKill Targin the Rock in Nagafen's Lair King room to get Code of Zan Fi.\nKill Raster of Guk in Lower Guk to get The Idol. It should be noted you CANNOT MQ the idol and sash to Brother Zephyl.\nTurn in Purple Headband and Code of Zan Fi to Brother Qwinn in Southern Karana to get Needle of the Void. This turn-in was successfully multiquested (MQ'd) as of 2024-09-14.\nTurn in Red Sash of Order and The Idol to Brother Zephyl in Rathe Mountains to get Rare Robe Pattern.\nCombine Shadow Wolf Pelt, Silk Swatch, and Spell: Gather Shadows in sewing kit to make Shadow Silk (Tailoring 36).\nCombine Shadow Silk, Needle of the Void, Rare Robe Pattern, and Song: Jonthan's Whistling Warsong in a sewing kit to make Robe of the Lost Circle (no skill check)\nRobe of the Whistling Fists sub-quest\nKill an iksar betrayer in Chardok and loot A Metal Pipe (Fi).\nKill a drolvarg pawbuster in Karnor's Castle and loot A Metal Pipe (Zan).\nTurn in the two pipes and Robe of the Lost Circle to Brother Balatin (must not be aggro'd. Charm and sneak both work, pacify does NOT work.) in Dreadlands to receive Robe of the Whistling Fists.\nGet an Immortals book from any named mob in Skyfire.\nTurn in Immortals to Tomekeeper Danl in the Erudin library for Danl's Reference. Do not turn in while Feigned Death. Danl will eat your turn in.\nSave this until the final turn in so you may keep your robe longer.\nFind Lheao in the hidden cove in Timorous Deep. Turn in Danl's Reference and Robe of the Whistling Fists to get Celestial Fists (book).\nFind a fire sprite in Lavastorm Mountains and say \"I challenge Eejag\" to spawn Eejag. Kill Eejag and loot Charred Scale.\nGo to Dojorn's Island (Isle 1.5) in Plane of Sky. Hand Scale to a presence to spawn Gwan. Kill Gwan and loot Breath of Gwan.\nHand Breath of Gwan in to a sleeping ogre in Mines of Nurga to spawn Trunt. Kill Trunt and loot Trunt's Head (Note: a sleeping ogre must con indifferently, use sneak from behind to turn in).\nOPTIONAL Find dark elf named Deep in underwater caverns of Lake Rathetear and turn in the Head. She will give it back then despawn.\nGo to Overthere and locate a monk named Astral Projection (Overthere). Hand him Trunt's Head and receive Eye of Kaiaren.\nIn Lake of Ill Omen (It's on the platform), give an Astral Projection (LOIO) the Eye of Kaiaren to spawn Vorash and Deep. Once Vorash dies, Xenevorash will spawn. Kill Xenevorash and loot Demon Fangs.\nBook Conversion (Dealing with Kaiaren):\nSUPER DUPER IMPORTANT: If you are doing/receiving an MQ or you do not have your Demon Fangs in hand and ready, do NOT turn in Celestial Fists (book) to Sane Kaiaran and receive Book of Celestial Fists because Sane Kaiaren will despawn within 30 minutes. If you lose Celestial Fists (book) you can no longer spawn Sane Kaiaren for the final epic turn in and will have to either 1) wait for another monk to spawn Sane Kaiaren or 2) peti"
+    },
+    {
+      "id": "epic:nec",
+      "name": "Necromancer Epic Quest",
+      "cls": "NEC",
+      "kind": "epic",
+      "source": "eqlwiki",
+      "sourceUrl": "https://eqlwiki.com/wiki/Necromancer_Epic_Quest",
+      "reward": "Scythe of the Shadowed Soul",
+      "startZone": "Nektulos Forest",
+      "giver": "Venenzi Oberzendi",
+      "steps": [
+        {
+          "zone": "Nektulos Forest",
+          "summary": "(optional) Hail Venenzi Oberzendi in Nektulos Forest"
+        },
+        {
+          "zone": "Lake Rathetear",
+          "summary": "(optional) Hail Kazen Fecae in Lake Rathetear"
+        },
+        {
+          "zone": "Motte",
+          "summary": "Kill Sir Edwin Motte and loot his Head"
+        },
+        {
+          "zone": "Kazen Fecae in Lake Rathetear",
+          "summary": "Give the Head to Kazen Fecae in Lake Rathetear for the Symbol of the Apprentice"
+        },
+        {
+          "zone": "Venenzi Oberzendi in Nektulos Forest",
+          "summary": "Give the Symbol to Venenzi Oberzendi in Nektulos Forest for the Twisted Symbol of the Apprentice"
+        },
+        {
+          "zone": "Symbol of the Serpent",
+          "summary": "Kill Najena and loot the Flowing Black Robe"
+        },
+        {
+          "zone": "Venenzi Oberzendi",
+          "summary": "Give the Flowing Black Robe to Venenzi Oberzendi for Rolling Stone Moss"
+        },
+        {
+          "zone": "Lake Rathetear",
+          "summary": "Head to Lake Rathetear, Give the Rolling Stone Moss and the Twisted Symbol of the Apprentice to Emkel Kabae."
+        },
+        {
+          "zone": "Swamp of No Hope",
+          "summary": "Hail Ssessthrass in Swamp of No Hope and give him the Symbol of the Serpent for the Scaled Symbol of the Serpent"
+        },
+        {
+          "zone": "Chardok",
+          "summary": "Kill Grand Herbalist Mak`ha/Royal Sarnak Herbalist in Chardok and loot the Manisi Herb"
+        },
+        {
+          "zone": "Ssessthrass",
+          "summary": "Give the Manisi Herb and the Scaled Symbol of the Serpent to Ssessthrass for a Refined Mainsi Herb"
+        },
+        {
+          "zone": "Emkel Kabae",
+          "summary": "Give the Refined Mainsi Herb to Emkel Kabae for the Symbol of Testing"
+        },
+        {
+          "zone": "Kazen Fecae",
+          "summary": "Give the Symbol of Testing to Kazen Fecae"
+        },
+        {
+          "zone": "Symbol of Insanity",
+          "summary": "Go to the small inlet east of Emkel Kabae and kill a bone golem"
+        },
+        {
+          "zone": "Symbol of Insanity",
+          "summary": "Kill a failed apprentice"
+        },
+        {
+          "zone": "Symbol of Insanity",
+          "summary": "Kill A tortured soul and loot the Symbol of Insanity"
+        },
+        {
+          "zone": "Drendico Metalbones in Timorous Deep",
+          "summary": "Give the Symbol of Insanity to Drendico Metalbones in Timorous Deep and receive the Journal."
+        },
+        {
+          "zone": "Gzallk in a Box",
+          "summary": "Collect Cloak of Spiroc Feathers from the Necromancer Test of Power."
+        },
+        {
+          "zone": "Gzallk in a Box",
+          "summary": "Kill Keeper of Souls for the Black Silk Cape"
+        },
+        {
+          "zone": "Gzallk in a Box",
+          "summary": "Kill Mini-Bosses or Innoruuk from Plane of Hate for the Eye of Innoruuk"
+        }
+      ],
+      "excerpt": "(optional) Hail Venenzi Oberzendi in Nektulos Forest\n(optional) Hail Kazen Fecae in Lake Rathetear\nKill Sir Edwin Motte and loot his Head\nGive the Head to Kazen Fecae in Lake Rathetear for the Symbol of the Apprentice\nGive the Symbol to Venenzi Oberzendi in Nektulos Forest for the Twisted Symbol of the Apprentice\nKill Najena and loot the Flowing Black Robe\nGive the Flowing Black Robe to Venenzi Oberzendi for Rolling Stone Moss\nHead to Lake Rathetear, Give the Rolling Stone Moss and the Twisted Symbol of the Apprentice to Emkel Kabae.\nReceive Symbol of the Serpent\nHail Ssessthrass in Swamp of No Hope and give him the Symbol of the Serpent for the Scaled Symbol of the Serpent\nKill Grand Herbalist Mak`ha/Royal Sarnak Herbalist in Chardok and loot the Manisi Herb\nGive the Manisi Herb and the Scaled Symbol of the Serpent to Ssessthrass for a Refined Mainsi Herb\nGive the Refined Mainsi Herb to Emkel Kabae for the Symbol of Testing\nGive the Symbol of Testing to Kazen Fecae\nGo to the small inlet east of Emkel Kabae and kill a bone golem\nKill a failed apprentice\nKill A tortured soul and loot the Symbol of Insanity\nGive the Symbol of Insanity to Drendico Metalbones in Timorous Deep and receive the Journal.\nCollect Cloak of Spiroc Feathers from the Necromancer Test of Power.\nKill Keeper of Souls for the Black Silk Cape\nCollect Wind Rune Neza from Plane of Sky kills.\nTurn Black Silk Cape and 1 Wind Rune Neza in to Drakis Bloodcaster.\nKill Mini-Bosses or Innoruuk from Plane of Hate for the Eye of Innoruuk\nKill Cazic Thule or the golems from Plane of Fear for the Slime Blood of Cazic Thule\nGive the Cloak of Spiroc Feathers, Eye of Innoruuk, Slime Blood of Cazic Thule, and Journal to Drendico Metalbones and receive the Prepared Regents Box\nGive the Prepared Regents Box to Kazen Fecae for the Tome of Instruction\nGive the Tome of Instruction to Gkzzallk for Gkzzallk in a Box\nGive Gkzzallk in a Box to Kazen Fecae for Scythe of the Shadowed Soul\nGo to Lake Rathetear and find Kazen Facae at location 340 -1600.\nSay, 'I wish to study the dark arts'\nKazen Fecae looks you up and down, his eyes glowing with a soft red light. After a moment he begins to speak though his lips do not move. 'You wish to study under me? Perhaps, if you prove yourself to follow the twisted path. If you prove to be as coldhearted as I then I will let you become my servant.'\nAsk, 'how can I prove myself'\nKazen Fecae says 'The wandering 'knight' Sir Edwin Motte recently slew one of my lesser servants. This foolish knave travels from town to town pretending to be 'good.' Separate his head from his body and return it to me so I may work my magics upon it. This fool will become another plaything for me, even in death.\nSymbol of the Apprentice\nSir Edwin Motte is a level 33 paladin. He is found in 4 places throughout Norrath. The first place is at the Docks in East Freeport. He spawns fairly frequently in the inn. He is easiest to catch here. He is part of a rotation with Tumpy, Groflah, and a barbarian in leather. Just kill these guys if they are there and wait for Edwin to spawn. Once he has spawned, kill him too. He is only level 33 and should be easy to dispose of.\nBring the head back to Kazen"
+    },
+    {
+      "id": "epic:pal",
+      "name": "Paladin Epic Quest",
+      "cls": "PAL",
+      "kind": "epic",
+      "source": "eqlwiki",
+      "sourceUrl": "https://eqlwiki.com/wiki/Paladin_Epic_Quest",
+      "reward": "Fiery Defender",
+      "startZone": "Plane of Fear",
+      "giver": "Irak Altil",
+      "steps": [
+        {
+          "zone": "Plane of Fear",
+          "summary": "Complete quest for The Fiery Avenger, which includes the quest for SoulFire and camping (or questing) Ghoulbane"
+        },
+        {
+          "zone": "Plane of Hate",
+          "summary": "Tainted Darksteel Breastplate - thought destroyer in Plane of Hate."
+        },
+        {
+          "zone": "North Kaladim",
+          "dialog": "I will get your dinner",
+          "summary": "Do the Pure Crystal Quest or in other words Find Jark in North Kaladim. Tell him \"I will get your dinner\". Nella Stonebraids will spawn in the temple area, tell her \"Do you have Jark's Dinner?\" Receive: Cold Plate of Beef and Bread"
+        },
+        {
+          "zone": "Jark Receive",
+          "summary": "Give Cold Plate of Beef and Bread to Jark Receive: Pure Crystal."
+        },
+        {
+          "zone": "Reklon Gnallen in Quellious Temple",
+          "summary": "Give Tainted Darksteel Breastplate and Pure Crystal to Reklon Gnallen in Quellious Temple in Erudin for Gleaming Crested Breastplate."
+        },
+        {
+          "zone": "Plane of Fear",
+          "summary": "Tainted Darksteel Sword - Keeper of the Tombs, the Hole."
+        },
+        {
+          "zone": "West Freeport",
+          "dialog": "I will take it to him.",
+          "summary": "Tell peasant woman in West Freeport at -190, -725 \"I will take it to him.\" Receive: Bucket of Water"
+        },
+        {
+          "zone": "Joshua in West Freeport",
+          "summary": "Give the Bucket of Water to Joshua in West Freeport at -245, -710 in the back of the bakery. Receive: Bucket of Pure Water"
+        },
+        {
+          "zone": "Reklon Gnallen in Quellious Temple",
+          "summary": "Give the Tainted Darksteel Sword and Bucket of Pure Water to Reklon Gnallen in Quellious Temple in Erudin Recieve: Gleaming Crested Sword."
+        },
+        {
+          "zone": "Plane of Fear",
+          "dialog": "I am a Paladin",
+          "summary": "Tainted Darksteel Shield - Kirak Vil (56th level), Nektulous Forest. Say \"I am a Paladin\" to get him to agro"
+        },
+        {
+          "zone": "Elia the Pure",
+          "summary": "Give to Elia the Pure, in Felwithe, for Gleaming Crested Shield."
+        },
+        {
+          "zone": "Reklon Gnallen",
+          "summary": "Turn in the three purified items (Gleaming Crested Shield, Gleaming Crested Breastplate, and Gleaming Crested Sword) to Reklon Gnallen for the Mark of Atonement."
+        },
+        {
+          "zone": "Mark of Atonement",
+          "summary": "Turn in Mark of Atonement and Fiery Avenger to Irak Altil, a wandering skeleton in Plane of Fear to receive your Fiery Defender."
+        },
+        {
+          "zone": "Resources",
+          "summary": "[https://web.archive.org/web/20120317075733/http://www.red3.com/twc/Quest/Defender.htm The White Cross - Fiery Defender Walkthrough (with pictures)]"
+        },
+        {
+          "zone": "Epic",
+          "summary": "The Paladin Epic is a little more complicated than other classes because it was the first Epic to be put in game. In some ways it is easier than other classes, but it is fairly lengthy. You must first acquire a Soulfire, convert it into a Fiery Avenger, and th"
+        },
+        {
+          "zone": "The Beginning",
+          "dialog": "what are you mumbling about?",
+          "summary": "You say, \"what are you mumbling about?\""
+        },
+        {
+          "zone": "The Beginning",
+          "dialog": "some.",
+          "summary": "Locate Jark in the mines of Kaladim. Hail him and say \"some.\""
+        },
+        {
+          "zone": "The Beginning",
+          "dialog": "I will get you your dinner.",
+          "summary": "You say, \"I will get you your dinner.\""
+        },
+        {
+          "zone": "Nella Stonebraids",
+          "dialog": "dinner.",
+          "summary": "Go to Nella Stonebraids in front of the temple next to the Pond of Crystal Water. Hail her and say \"dinner.\""
+        },
+        {
+          "zone": "Jark",
+          "summary": "Take the dinner that Nella gave you back to Jark. He will thank you and hand you the gem that he just dug up."
+        }
+      ],
+      "excerpt": "Complete quest for The Fiery Avenger, which includes the quest for SoulFire and camping (or questing) Ghoulbane\nGleaming Crested Breastplate\nTainted Darksteel Breastplate - thought destroyer in Plane of Hate.\nDo the Pure Crystal Quest or in other words Find Jark in North Kaladim. Tell him \"I will get your dinner\". Nella Stonebraids will spawn in the temple area, tell her \"Do you have Jark's Dinner?\" Receive: Cold Plate of Beef and Bread\nGive Cold Plate of Beef and Bread to Jark Receive: Pure Crystal.\nGive Tainted Darksteel Breastplate and Pure Crystal to Reklon Gnallen in Quellious Temple in Erudin for Gleaming Crested Breastplate.\nGleaming Crested Sword\nTainted Darksteel Sword - Keeper of the Tombs, the Hole.\nTell peasant woman in West Freeport at -190, -725 \"I will take it to him.\" Receive: Bucket of Water\nGive the Bucket of Water to Joshua in West Freeport at -245, -710 in the back of the bakery. Receive: Bucket of Pure Water\nGive the Tainted Darksteel Sword and Bucket of Pure Water to Reklon Gnallen in Quellious Temple in Erudin Recieve: Gleaming Crested Sword.\nGleaming Crested Shield\nTainted Darksteel Shield - Kirak Vil (56th level), Nektulous Forest. Say \"I am a Paladin\" to get him to agro\nGive to Elia the Pure, in Felwithe, for Gleaming Crested Shield.\nTurn in the three purified items (Gleaming Crested Shield, Gleaming Crested Breastplate, and Gleaming Crested Sword) to Reklon Gnallen for the Mark of Atonement.\nTurn in Mark of Atonement and Fiery Avenger to Irak Altil, a wandering skeleton in Plane of Fear to receive your Fiery Defender.\n[https://web.archive.org/web/20120317075733/http://www.red3.com/twc/Quest/Defender.htm The White Cross - Fiery Defender Walkthrough (with pictures)]\nThe Paladin Epic is a little more complicated than other classes because it was the first Epic to be put in game. In some ways it is easier than other classes, but it is fairly lengthy. You must first acquire a Soulfire, convert it into a Fiery Avenger, and then hand that in to receive the Fiery Defender.\nThe Paladin Epic Quest starts out in Erudin where you talk to Reklon Gnallen for the basic quest information. The quest giver is the skeleton (once Fetid Fiend) Irak Altil, found in Plane of Fear.\nYou say, \"what are you mumbling about?\"\nIrak will explain that he was betrayed by a Corruptor of Thought and that he was stripped of his armor. You must return his breastplate, sword, and shield to him after cleansing them.\nThe breastplate can be found off of the Thought Destroyer in Plane of Hate. This is a level 55 hag who randomly spawns out of the corpse of A scorn banshee in Plane of Hate. The item is called the Tainted Dark Steel Breastplate. To cleanse this item you must complete a small sub-quest in Kaladim.\nLocate Jark in the mines of Kaladim. Hail him and say \"some.\"\nHuh? Oh, I struck me some silver. Aint gonna make me rich but it'll sure pay for me minin costs. Speakin of, that wife o` mine was supposed ta bring me food already. Hey, you, wanna go get me my dinner? I aint got nothing ta pay ya with but I sure would appreciate it.\nYou say, \"I will get you your dinner.\"\nJark says 'Har, I know you were a good sort. Nella has it. Shes out there somewhere "
+    },
+    {
+      "id": "epic:rng",
+      "name": "Ranger Epic Quest",
+      "cls": "RNG",
+      "kind": "epic",
+      "source": "eqlwiki",
+      "sourceUrl": "https://eqlwiki.com/wiki/Ranger_Epic_Quest",
+      "reward": "Swiftwind",
+      "startZone": "Burning Woods",
+      "giver": "Telin Darkforest",
+      "steps": [
+        {
+          "zone": "Bowl",
+          "summary": "Acquiring the Shiny Tin Bowl"
+        },
+        {
+          "zone": "Darkforest in Burning Wood",
+          "dialog": "what action",
+          "summary": "Ask Telin Darkforest in Burning Wood \"what action\" and receive a Worn Note."
+        },
+        {
+          "zone": "Bloodbriar in Greater Faydark",
+          "summary": "Spawn Faelin Bloodbriar in Greater Faydark and give her the Worn Note, receiving Faelin`s Ring."
+        },
+        {
+          "zone": "Kithicor Forest",
+          "summary": "Find Giz X`Tin in Kithicor Forest and give him Faelin`s Ring, receiving a Dark Metal Coin."
+        },
+        {
+          "zone": "Telin Darkforest",
+          "summary": "Give coin to Telin Darkforest, receive Worn Dark Metal Coin"
+        },
+        {
+          "zone": "East Karana",
+          "summary": "Find Althele in East Karana and give her the Worn Dark Metal Coin. The druid will tell you to find Sionae who will show up on track and give you a Braided Grass Amulet."
+        },
+        {
+          "zone": "Making the Hardened Mixture",
+          "summary": "Give Sionae the Braided Grass Amulet, Frayed Braided Grass Amulet is returned."
+        },
+        {
+          "zone": "Making the Hardened Mixture",
+          "summary": "Give Nuien the Frayed Braided Grass Amulet, Frayed Braided Grass Amulet is returned."
+        },
+        {
+          "zone": "Making the Hardened Mixture",
+          "summary": "Give Teloa the Frayed Braided Grass Amulet, spawning a Dark Elf Corruptor and two Dark Elf Reavers and they run really fast when spawned, almost SOW fast."
+        },
+        {
+          "zone": "Althele",
+          "summary": "Kill the Dark Elf Corruptor, loot Fleshbound Tome, give to Althele, receive a Earth Stained Note."
+        },
+        {
+          "zone": "Misty Thicket the Earth Stained",
+          "summary": "Give Ella Foodcrafter in Misty Thicket the Earth Stained Note and receive a Shiny Tin Bowl."
+        },
+        {
+          "zone": "Bowl",
+          "summary": "Shiny Tin Bowl + 4x Foraged Items = Hardened Mixture"
+        },
+        {
+          "zone": "Making the Hardened Mixture",
+          "summary": "Forage the following four items:"
+        },
+        {
+          "zone": "Merdan Fleetfoot",
+          "summary": "Chilled Tundra Root from Everfrost. NOTE: If you forage a Rose of Firiona before coming here, you can stop by Surefall Glade while you're in this neck of the woods and give the rose to Merdan Fleetfoot for a later step"
+        },
+        {
+          "zone": "Making the Hardened Mixture",
+          "summary": "Ripened Heartfruit from Greater Faydark."
+        },
+        {
+          "zone": "Making the Hardened Mixture",
+          "summary": "Speckled Molded Mushroom from Innothule Swamp."
+        },
+        {
+          "zone": "Making the Hardened Mixture",
+          "summary": "Sweetened Mudroot from Misty Thicket."
+        },
+        {
+          "zone": "Bowl",
+          "summary": "Combine all four items in the Shiny Tin Bowl to make a Hardened Mixture. Don't destroy the Shiny Tin Bowl you'll need it later in the quest."
+        },
+        {
+          "zone": "Making the Runecrested Bowl",
+          "summary": "Ancient Pattern + Platinum Speckled Powder + Enchanted Clay = Runecrested Bowl"
+        },
+        {
+          "zone": "Alrik Farsight in Timorous Deep",
+          "summary": "Talk to Alrik Farsight in Timorous Deep and receive a Crushed Pot."
+        }
+      ],
+      "excerpt": "Acquiring the Shiny Tin Bowl\nAsk Telin Darkforest in Burning Wood \"what action\" and receive a Worn Note.\nSpawn Faelin Bloodbriar in Greater Faydark and give her the Worn Note, receiving Faelin`s Ring.\nFind Giz X`Tin in Kithicor Forest and give him Faelin`s Ring, receiving a Dark Metal Coin.\nGive coin to Telin Darkforest, receive Worn Dark Metal Coin\nFind Althele in East Karana and give her the Worn Dark Metal Coin. The druid will tell you to find Sionae who will show up on track and give you a Braided Grass Amulet.\nGive Sionae the Braided Grass Amulet, Frayed Braided Grass Amulet is returned.\nGive Nuien the Frayed Braided Grass Amulet, Frayed Braided Grass Amulet is returned.\nGive Teloa the Frayed Braided Grass Amulet, spawning a Dark Elf Corruptor and two Dark Elf Reavers and they run really fast when spawned, almost SOW fast.\nKill the Dark Elf Corruptor, loot Fleshbound Tome, give to Althele, receive a Earth Stained Note.\nGive Ella Foodcrafter in Misty Thicket the Earth Stained Note and receive a Shiny Tin Bowl.\nShiny Tin Bowl + 4x Foraged Items = Hardened Mixture\nForage the following four items:\nChilled Tundra Root from Everfrost. NOTE: If you forage a Rose of Firiona before coming here, you can stop by Surefall Glade while you're in this neck of the woods and give the rose to Merdan Fleetfoot for a later step\nRipened Heartfruit from Greater Faydark.\nSpeckled Molded Mushroom from Innothule Swamp.\nSweetened Mudroot from Misty Thicket.\nCombine all four items in the Shiny Tin Bowl to make a Hardened Mixture. Don't destroy the Shiny Tin Bowl you'll need it later in the quest.\nThis section does not require completing the earlier section.\nAncient Pattern + Platinum Speckled Powder + Enchanted Clay = Runecrested Bowl\nTalk to Alrik Farsight in Timorous Deep and receive a Crushed Pot.\nGive Farios Elianos in Felwithe the Crushed Pot and receive a Grocery List.\nGive Merchant Nora in Northern Felwithe the Grocery List and receive a Bag of Provisions.\nGive the Bag of Provisions to Farios Elianos and receive a Receipt.\nGive the Receipt to Alrik Farsight and receive an Ancient Pattern.\nThe Platinum Speckled Powder\nForage a Rose of Firiona from Tomar's Terrorfields.\nHail Merdan Fleetfoot, ask him \"Who is Niera?\", then hand him the Rose of Firiona receiving a Wood Painting.\nTrack down a human skeleton in Frontier Mountains (-814, -899), give it the Wood Painting receiving a Silver Chained Locket.\nGive Niera Farbreeze in Surefall Glade the Silver Chained Locket receiving Platinum Speckled Powder.\nSlay black reavers in City of Mist and loot a Jade Reaver.\nSpeak to Kinlo Strongarm in North Kaladim and give him the Jade Reaver receiving Enchanted Clay.\nCombine the Ancient Pattern, Platinum Speckled Powder, and Enchanted Clay in a pottery wheel creating a Runecrested Bowl.\nHardened Mixture + Runecrested Bowl + Venril Sathir Stone = Ancient Longsword = Swiftwind\nGive the Hardened Mixture and Runecrested Bowl to Ella Foodcrafter, receiving a Softly glowing stone.\nSlay Drusella Sathir in Karnor's Castle raid and loot a Pulsing Green Stone.\nGive Foloal Stormforest in Tomar's Terrorfields (in Dreadlands zone tunnel) the Pulsing Green Stone and Softly Glowing Stone, "
+    },
+    {
+      "id": "epic:rog",
+      "name": "Rogue Epic Quest",
+      "cls": "ROG",
+      "kind": "epic",
+      "source": "eqlwiki",
+      "sourceUrl": "https://eqlwiki.com/wiki/Rogue_Epic_Quest",
+      "reward": "Ragebringer",
+      "startZone": "Qeynos Aqueducts",
+      "giver": "Malka Rale",
+      "steps": [
+        {
+          "zone": "Qeynos Aqueducts",
+          "summary": "Rohane's Rogue Epic Guide"
+        },
+        {
+          "zone": "Qeynos Aqueducts",
+          "summary": "Kezzek's Fight Strategies for Rogue Epic Quest"
+        },
+        {
+          "zone": "The Jagged Diamond Dagger",
+          "dialog": "I can help",
+          "summary": "The quest starts out in the Qeynos Aqueducts. You must find Malka Rale at +380, -210 (In the 'Smuggler' area of the sewer). If she is not there, her placeholder is 'a courier'. This courier does not need to be killed. It will despawn at 8 pm and then Malka wil"
+        },
+        {
+          "zone": "North Kaladim",
+          "summary": "Now travel to North Kaladim and find Founy Jestands at about +520, +307. He is a Rogue guildmaster at the bank (or close to). If he is not there wait until 10 am for him to respawn. Then pickpocket from him stained parchment top. He does not always have the pi"
+        },
+        {
+          "zone": "Highpass Hold",
+          "summary": "Now go to Highpass Hold. Go to the secret smugglers cave. To get there, jump into the water close to the inn with the deck. swim to +10, +325 and walk up the narrow passage. Find Stanos in the camp. If he is not there then you must make him spawn. You can do t"
+        },
+        {
+          "zone": "The Jagged Diamond Dagger",
+          "summary": "Give Anson McBale Stanos' Pouch. Stand behind Anson so that you will not be standing on Stanos' spawn point. This is the easiest way to do it."
+        },
+        {
+          "zone": "The Jagged Diamond Dagger",
+          "dialog": "I need to see Stanos.",
+          "summary": "If you have high faction with Anson then you can tell him \"I need to see Stanos.\" If you are able to do this then you do not need to find Malka Rale in the Qeynos Aqueducts."
+        },
+        {
+          "zone": "The Jagged Diamond Dagger",
+          "summary": "If Anson isn't in the camp, then you must kill his placeholder which is a smuggler. Get a group of level 50+ and kill all the smugglers. They are fairly high and backstab very hard. This should cause Anson to spawn. Once Stanos has spawned, give him the two pi"
+        },
+        {
+          "zone": "Lake Rathe",
+          "summary": "Travel to Lake Rathe and locate Eldreth at +2600, -550. He is a random spawn. He may be there, it may take a couple hours, or it may take a couple real life days. Once you have found him. Turn in the Combined Parchment, 100 platinum, and 2 un-stacked bottles o"
+        },
+        {
+          "zone": "Plane of Hate",
+          "summary": "This next part is very tedious and somewhat difficult. You have to go to Plane of Hate and find the Book of Souls. This books spawn time is 10 hours and is located -60, +325, 56. This is on the night stand on the top floor of Maestro of Rancor's house. There a"
+        },
+        {
+          "zone": "Steamfont Mountains",
+          "dialog": "book",
+          "summary": "Next, go to Steamfont Mountains and find Yendar Starpyre (respawn time is a few hours). He runs across the zone and is easily spotted because he is wearing an SMR. Yendar's path is a shortish loop that goes north from the druid ring, past the kobold tents, eas"
+        },
+        {
+          "zone": "The Jagged Diamond Dagger",
+          "summary": "He will despawn and in his place will be Renux, a level 50 human rogue. She quad hits for 200 and can backstab for 200+. She casts clockwork poison which is a spinning stun spell. She does not attack pets. She can be feared and snared. Do not melee her if she "
+        },
+        {
+          "zone": "The Jagged Diamond Dagger",
+          "summary": "Loot from her the Jagged Diamond Dagger and Translated Parchment."
+        },
+        {
+          "zone": "Highpass Hold",
+          "summary": "Go back to Highpass Hold and find Stanos. If he is not there use the method above. Give Stanos the Translated Parchment for a sealed box."
+        },
+        {
+          "zone": "Kithicor",
+          "summary": "Go to Kithicor, which is one zone off of Highpass. Find the Dark Elf House at +800, +2400. Ensure that you are not hiding or invisible (including invisibility to undead or animals), but that you are sneaking, and give the box to any of the night spawns causing"
+        },
+        {
+          "zone": "Western Karanas",
+          "summary": "Find Vilnius the Small. He can be located in Western Karanas in the bandit camp (+340, -6700). Making him spawn will take some work. First, be sure all bandits are in the camp. You must kill and continue to kill the bandit which runs from the camp to the top o"
+        },
+        {
+          "zone": "Kedge Keep",
+          "summary": "The first robe is Robe of the Kedge. This is dropped off of the Phinigel Autropos in Kedge Keep. The Robe of the Kedge is a very rare drop. You might have to do more than one raid to get it. A few of the Dark Elves in Kithichor can drop this. The usual price o"
+        },
+        {
+          "zone": "Splitpaw Lair",
+          "summary": "The second robe is Robe of the Ishva. This is dropped from the Ishva Mal in Splitpaw Lair. He is a 28 minute spawn with placeholders. Note that the Robe of the Ishva is not no drop and can be purchased for approximately 300-500pp. A few of the Dark Elves in Ki"
+        },
+        {
+          "zone": "Cazic Quill Sub Quest",
+          "summary": "The third robe is Shining Metallic Robes. These robes are dropped off of the Ghoul Archmagus. He spawns in the Magi Room. The magus is a 30 minutes spawn and has a placeholder which is usually a Kor Ghoul Wizard or a Dar Ghoul Knight. The rare drop is a Shinin"
+        },
+        {
+          "zone": "Ocean of Tears",
+          "summary": "The fourth and final robe is the Robe of the Oracle. This is easily bought for 150-200 platinum from players but can also be found off of the Oracle who is directily straight forward from the docks on the Sister Isle in Ocean of Tears. He is a level 40 wizard,"
+        }
+      ],
+      "excerpt": "Rohane's Rogue Epic Guide\nKezzek's Fight Strategies for Rogue Epic Quest\nThe quest starts out in the Qeynos Aqueducts. You must find Malka Rale at +380, -210 (In the 'Smuggler' area of the sewer). If she is not there, her placeholder is 'a courier'. This courier does not need to be killed. It will despawn at 8 pm and then Malka will spawn at 10pm, game time. Talk to her and say \"I can help\". She will get you Stanos' Pouch. Level 50 is optional: a rogue under 50 needs help from a level 50+ rogue (see the Checklist).\nNow travel to North Kaladim and find Founy Jestands at about +520, +307. He is a Rogue guildmaster at the bank (or close to). If he is not there wait until 10 am for him to respawn. Then pickpocket from him stained parchment top. He does not always have the piece so just wait another full day for him to despawn and then respawn again. If you are caught and he attacks you just run to the zone.\nNow you need to get the bottom of the stained parchment. This is pickpocketed from Tani N'Mar in Neriak 3rd Gate at +650, -1300. Like Founy, he does not always have the piece. He depops at 7pm and respawns at 8pm, 3 minutes after despawning.\nNow go to Highpass Hold. Go to the secret smugglers cave. To get there, jump into the water close to the inn with the deck. swim to +10, +325 and walk up the narrow passage. Find Stanos in the camp. If he is not there then you must make him spawn. You can do this two ways.\nGive Anson McBale Stanos' Pouch. Stand behind Anson so that you will not be standing on Stanos' spawn point. This is the easiest way to do it.\nIf you have high faction with Anson then you can tell him \"I need to see Stanos.\" If you are able to do this then you do not need to find Malka Rale in the Qeynos Aqueducts.\nIf Anson isn't in the camp, then you must kill his placeholder which is a smuggler. Get a group of level 50+ and kill all the smugglers. They are fairly high and backstab very hard. This should cause Anson to spawn. Once Stanos has spawned, give him the two pieces of parchment and he will give you the combined parchment. If you have screwed up your faction with Stanos, you can sneak to turn in. Just be careful because Anson and Stanos are facing slightly different directions.\nTravel to Lake Rathe and locate Eldreth at +2600, -550. He is a random spawn. He may be there, it may take a couple hours, or it may take a couple real life days. Once you have found him. Turn in the Combined Parchment, 100 platinum, and 2 un-stacked bottles of milk. He will reward you with a scribbled note. You must have atleast indifferent faction when turning in the items. If your faction is lower than that then use the sneak technique when turning in the items.\nThis next part is very tedious and somewhat difficult. You have to go to Plane of Hate and find the Book of Souls. This books spawn time is 10 hours and is located -60, +325, 56. This is on the night stand on the top floor of Maestro of Rancor's house. There are wandering mobs. You will want to do this with a bunch of friends because there are wandering mobs. If the book spawns and no one picks it up, wandering creatures will. To get people to come along and wait with you for 10 hours, try havi"
+    },
+    {
+      "id": "epic:shd",
+      "name": "Shadow Knight Epic Quest",
+      "cls": "SHD",
+      "kind": "epic",
+      "source": "eqlwiki",
+      "sourceUrl": "https://eqlwiki.com/wiki/Shadow_Knight_Epic_Quest",
+      "reward": "Innoruuk's Curse",
+      "startZone": "The Overthere",
+      "giver": "Kurron Ni",
+      "steps": [
+        {
+          "zone": "The Overthere",
+          "summary": "NOTE::When doing any sort of turn in/hand in for this epic quest, whether it be spawning Kyrenna or turning in the Dark Shroud etc... MAKE 100% CERTAIN that you are indifferent to the NPC you are doing the hand in with. You can do this by putting the item(s) i"
+        },
+        {
+          "zone": "Overthere Outpost",
+          "summary": "Hail Kurron Ni in Overthere Outpost"
+        },
+        {
+          "zone": "The Letter to Duriek",
+          "summary": "Give Kurron Ni Darkforge Breastplate, Darkforge Greaves, Darkforge Helm and 900 Platinum. You can get the armor through the Darkforge Armor Quests."
+        },
+        {
+          "zone": "Duriek",
+          "summary": "Kill Kurron Ni and Loot the Letter to Duriek"
+        },
+        {
+          "zone": "Duriek Bloodpool in Paineel",
+          "summary": "Give the letter to Duriek Bloodpool in Paineel"
+        },
+        {
+          "zone": "Neriak Foreign Quarter",
+          "summary": "Hail Smaka in Neriak Foreign Quarter"
+        },
+        {
+          "zone": "Dusty Tome",
+          "summary": "Give Smaka 1000 Platinum for a Cough Elixir"
+        },
+        {
+          "zone": "Duriek",
+          "summary": "Give the Cough Elixir to Duriek"
+        },
+        {
+          "zone": "The Hole",
+          "summary": "Kill a ratman guard in The Hole and loot a Dusty Tome"
+        },
+        {
+          "zone": "Duriek",
+          "summary": "Give the Dusty Tome to Duriek"
+        },
+        {
+          "zone": "Duriek",
+          "summary": "The Letter to Duriek and The Dusty Tome are NOT required portions of the quest. As noted above, ensure you hand your item(s) to the quest mob, hide, invis, or invis undead, verify an indifferent con, then give the quest items."
+        },
+        {
+          "zone": "Ruins of Upper Guk",
+          "summary": "Kill the The froglok shin lord in Ruins of Upper Guk and loot The Ghoulbane"
+        },
+        {
+          "zone": "The Corrupted Ghoulbane",
+          "summary": "Kill Cazic-Thule and Loot The Soul Leech, Dark Sword of Blood"
+        },
+        {
+          "zone": "Plane of Sky",
+          "summary": "Kill monsters in Plane of Sky for the Blade of Abrogation"
+        },
+        {
+          "zone": "Rathe Mountains",
+          "summary": "Kill Rharzar in Rathe Mountains for a Drake Spine"
+        },
+        {
+          "zone": "Plane of Hate",
+          "summary": "Kill An ashenbone drakes in Plane of Hate for a Decrepit Hide"
+        },
+        {
+          "zone": "The Corrupted Ghoulbane",
+          "summary": "Buy a Platinum Bar and find an enchanter to make an Enchanted Platinum Bar"
+        },
+        {
+          "zone": "The Corrupted Ghoulbane",
+          "summary": "Open trade window, click Hide and make sure you con INDIFFERENT STATUS (Hiding is not needed if you have better faction). SUPER IMPORTANT! DO NOT HAND IN ITEMS W/O indifferent status or better. Teydar in the evil guild area of the Qeynos Aqueducts"
+        },
+        {
+          "zone": "Teydar",
+          "summary": "Give the Drake Spine, Decrepit Hide and Enchanted Platinum Bar to Teydar for a Decrepit Sheath"
+        },
+        {
+          "zone": "Duriek",
+          "summary": "Go to Duriek. Open trade window, click Hide and make sure you con INDIFFERENT STATUS (Hiding is not needed if you have better faction). SUPER IMPORTANT! DO NOT HAND IN ITEMS W/O indifferent status or better. Give the Ghoulbane, the Soul Leech, Dark Sword of Bl"
+        }
+      ],
+      "excerpt": "NOTE::When doing any sort of turn in/hand in for this epic quest, whether it be spawning Kyrenna or turning in the Dark Shroud etc... MAKE 100% CERTAIN that you are indifferent to the NPC you are doing the hand in with. You can do this by putting the item(s) in the trade window, and then using the Hide skill or have someone cast invis (or IVU for Glohnor). Again, make absolutely certain that the npc cons indifferent to you before you click trade or the item(s) will be gobbled up. If for some reason you are already indifferent to the npc, best bet is to use hide/invis/ivu and consider another npc (or better still, a mob) to be sure.\nHail Kurron Ni in Overthere Outpost\nGive Kurron Ni Darkforge Breastplate, Darkforge Greaves, Darkforge Helm and 900 Platinum. You can get the armor through the Darkforge Armor Quests.\nKill Kurron Ni and Loot the Letter to Duriek\nGive the letter to Duriek Bloodpool in Paineel\nHail Smaka in Neriak Foreign Quarter\nGive Smaka 1000 Platinum for a Cough Elixir\nGive the Cough Elixir to Duriek\nKill a ratman guard in The Hole and loot a Dusty Tome\nGive the Dusty Tome to Duriek\nThe Letter to Duriek and The Dusty Tome are NOT required portions of the quest. As noted above, ensure you hand your item(s) to the quest mob, hide, invis, or invis undead, verify an indifferent con, then give the quest items.\nKill the The froglok shin lord in Ruins of Upper Guk and loot The Ghoulbane\nKill Cazic-Thule and Loot The Soul Leech, Dark Sword of Blood\nKill monsters in Plane of Sky for the Blade of Abrogation\nKill Rharzar in Rathe Mountains for a Drake Spine\nKill An ashenbone drakes in Plane of Hate for a Decrepit Hide\nBuy a Platinum Bar and find an enchanter to make an Enchanted Platinum Bar\nOpen trade window, click Hide and make sure you con INDIFFERENT STATUS (Hiding is not needed if you have better faction). SUPER IMPORTANT! DO NOT HAND IN ITEMS W/O indifferent status or better. Teydar in the evil guild area of the Qeynos Aqueducts\nGive the Drake Spine, Decrepit Hide and Enchanted Platinum Bar to Teydar for a Decrepit Sheath\nGo to Duriek. Open trade window, click Hide and make sure you con INDIFFERENT STATUS (Hiding is not needed if you have better faction). SUPER IMPORTANT! DO NOT HAND IN ITEMS W/O indifferent status or better. Give the Ghoulbane, the Soul Leech, Dark Sword of Blood, the Blade of Abrogation and the Decrepit Sheath to Duriek for the Corrupted Ghoulbane.\nQuick way to raise your TrueSpirit faction\nYou can quickly raise your TrueSpirit faction by completing the Dark Shroud step of the Shadow Knight epic quest, described further down this page.\nGo to Kerra Isle and speak to Marl Kastane. He’s inside a small hut in the village, around (565, 63). Ask him “What prophecy?” to receive a Seal of Kastane. You can repeat this dialogue to obtain multiple seals before leaving Kerra Isle — you don’t have to make the trip to Paineel after each one.\nGive the seals to his brother, Gerot Kastane, in Paineel. Each turn-in gives +5 TrueSpirit faction.\n(Optional) Hail Lhranc in the City of Mist\n(Optional) Hail Marl Kastane in Kerra Isle and say 'I have the will of innoruuk' and 'What prophecy?' to get a Seal of Kastane\n(Optional) Hail Gerot K"
+    },
+    {
+      "id": "epic:shm",
+      "name": "Shaman Epic Quest",
+      "cls": "SHM",
+      "kind": "epic",
+      "source": "eqlwiki",
+      "sourceUrl": "https://eqlwiki.com/wiki/Shaman_Epic_Quest",
+      "reward": "Spear of Fate",
+      "startZone": "Various",
+      "giver": "a lesser spirit",
+      "steps": [
+        {
+          "zone": "RM",
+          "dialog": "I see. Farewell to you, wasichu.",
+          "summary": "Begin quest by talking to a lesser spirit after killing one of the mobs in RM, OoT, BBM, or FoB, receive Tiny Gem from a Lesser Spirit (do not kill him). Say, in order: Hail, a lesser spirit, Yes, He threatened my life, Who are you?, I wish to know more. On Ev"
+        },
+        {
+          "zone": "North Freeport",
+          "summary": "Take gem to North Freeport and give the gem to Bondl Felligan who will lead you to the Jade Tiger and spawn Greater Spirits."
+        },
+        {
+          "zone": "Various",
+          "summary": "Talk to the proper Greater Spirit for your god until you get an Opaque Gem."
+        },
+        {
+          "zone": "Erud",
+          "summary": "Test of Patience in Erud’s Crossing, receive a small gem from a Greater Spirit."
+        },
+        {
+          "zone": "West Karana",
+          "summary": "Turn gem into a wandering spirit in West Karana."
+        },
+        {
+          "zone": "Rathe Mountains",
+          "summary": "Kill Glaron the Wicked (drops Envy & Woe) and Tabien the Goodly (drops Marr's Promise) in Rathe Mountains."
+        },
+        {
+          "zone": "West Karana",
+          "summary": "Take Envy, Woe, and Marr’s Promise to the Wandering Spirit in West Karana (generally between Qeynos hills and bandit camp in the mountains,) receive Shield of Falsehood and gem in return."
+        },
+        {
+          "zone": "Spirit Sentinel in Emerald Jungle",
+          "summary": "Take gem to Spirit Sentinel in Emerald Jungle."
+        },
+        {
+          "zone": "Mistmoore",
+          "summary": "Kill Black Dire in Mistmoore (minimum level 5 to zone into Mistmoore), loot Black Dire Pelt."
+        },
+        {
+          "zone": "Spirit Sentinel in Emerald Jungle",
+          "summary": "Turn in pelt to Spirit Sentinel in Emerald Jungle (you need faction for this turn in) Receive Black Fur Boots! Get 6 slot booklet from the spirit."
+        },
+        {
+          "zone": "Various",
+          "summary": "Collect 6 reports from the City of Mist for booklet. (turn in is KINDLY or better)"
+        },
+        {
+          "zone": "Spirit Sentinel in Emerald Jungle",
+          "summary": "Combine and turn in completed booklet to Spirit Sentinel in Emerald Jungle."
+        },
+        {
+          "zone": "Various",
+          "summary": "Kill Lord Ghiosk in the City of Mist and loot the 3 books."
+        },
+        {
+          "zone": "Spirit",
+          "summary": "Turn in books to Spirit (in lake) in Emerald Jungle."
+        },
+        {
+          "zone": "Icon",
+          "summary": "Obtain Icon of the High Scale from the City of Mist (ground spawn in the temple)."
+        },
+        {
+          "zone": "High Scale Kirn",
+          "summary": "Give Icon to High Scale Kirn in the Hole, kill him and loot his ring."
+        },
+        {
+          "zone": "Neh`Ashiir",
+          "summary": "Give the ring to Neh`Ashiir in the City of Mist, kill her, loot her diary."
+        },
+        {
+          "zone": "Spirit Sentinel",
+          "summary": "Turn in the diary to Spirit Sentinel in the Emerald Jungle pond. (EQL: This step gives +1000 faction moving it toward maximum)"
+        },
+        {
+          "zone": "Fear",
+          "summary": "Go to Fear to kill the Iksar Broodling, loot Child's Tear (random spawn from killing Golems, slay either Dread, Fright, or Terror)."
+        },
+        {
+          "zone": "Lord Rak`Ashiir in City of Mist",
+          "summary": "Give the tear to Lord Rak`Ashiir in City of Mist, kill him and loot his Iksar Scale. YOU NEED ALLY FACTION FOR THIS TURN IN -- JUST NOT MAXED ALLY [EQL: Faction was sufficient before the +900 hit for turning in Neh's Diary, after having done all the previous s"
+        }
+      ],
+      "excerpt": "Begin quest by talking to a lesser spirit after killing one of the mobs in RM, OoT, BBM, or FoB, receive Tiny Gem from a Lesser Spirit (do not kill him). Say, in order: Hail, a lesser spirit, Yes, He threatened my life, Who are you?, I wish to know more. On EverQuest Legends a wrong answer (for example dislike) ends the talk with \"I see. Farewell to you, wasichu.\" and you need a new spirit.\nTake gem to North Freeport and give the gem to Bondl Felligan who will lead you to the Jade Tiger and spawn Greater Spirits.\nTalk to the proper Greater Spirit for your god until you get an Opaque Gem.\nTest of Patience in Erud’s Crossing, receive a small gem from a Greater Spirit.\nTurn gem into a wandering spirit in West Karana.\nKill Glaron the Wicked (drops Envy & Woe) and Tabien the Goodly (drops Marr's Promise) in Rathe Mountains.\nTake Envy, Woe, and Marr’s Promise to the Wandering Spirit in West Karana (generally between Qeynos hills and bandit camp in the mountains,) receive Shield of Falsehood and gem in return.\nTake gem to Spirit Sentinel in Emerald Jungle.\nKill Black Dire in Mistmoore (minimum level 5 to zone into Mistmoore), loot Black Dire Pelt.\nTurn in pelt to Spirit Sentinel in Emerald Jungle (you need faction for this turn in) Receive Black Fur Boots! Get 6 slot booklet from the spirit.\nCollect 6 reports from the City of Mist for booklet. (turn in is KINDLY or better)\nCombine and turn in completed booklet to Spirit Sentinel in Emerald Jungle.\nKill Lord Ghiosk in the City of Mist and loot the 3 books.\nTurn in books to Spirit (in lake) in Emerald Jungle.\nObtain Icon of the High Scale from the City of Mist (ground spawn in the temple).\nGive Icon to High Scale Kirn in the Hole, kill him and loot his ring.\nGive the ring to Neh`Ashiir in the City of Mist, kill her, loot her diary.\nTurn in the diary to Spirit Sentinel in the Emerald Jungle pond. (EQL: This step gives +1000 faction moving it toward maximum)\nGo to Fear to kill the Iksar Broodling, loot Child's Tear (random spawn from killing Golems, slay either Dread, Fright, or Terror).\nGive the tear to Lord Rak`Ashiir in City of Mist, kill him and loot his Iksar Scale. YOU NEED ALLY FACTION FOR THIS TURN IN -- JUST NOT MAXED ALLY [EQL: Faction was sufficient before the +900 hit for turning in Neh's Diary, after having done all the previous steps)\nTake Scale to Spirit Sentinel wolf in Emerald Jungle IN THE POND to receive your epic! YOU NEED MAX ALLY, NOT JUST ALLY (No faction farming needed if you just do the quest)\nFaction grinding may no longer be possible. Tiny gem turn in caps at +100 (Amiable) on EQL. Following all the quests steps gives max ally faction then receiving the Spear gives a -2000 faction penalty.\nYou can fast track the faction grind by using a gate + resurrection trick near any of the mobs that spawn the lesser spirit for the gem turn in. The method requires three players, the shaman, a cleric, and someone random to hail lock Bondl. Here is how I did it:\nHave anyone hail lock Bondl Felligan in the Jade Tiger Den in North Freeport. He may spawn in the sewers, or he may spawn at +30, +480 and path to the inn. The person hail locking can keep him there forever.\nHave the shaman doing the"
+    },
+    {
+      "id": "epic:war",
+      "name": "Warrior Epic Quest",
+      "cls": "WAR",
+      "kind": "epic",
+      "source": "eqlwiki",
+      "sourceUrl": "https://eqlwiki.com/wiki/Warrior_Epic_Quest",
+      "reward": "Jagged Blade of War",
+      "startZone": "East Freeport",
+      "giver": "Kargek Redblade, Wenden Blackhammer",
+      "steps": [
+        {
+          "zone": "East Freeport",
+          "summary": "Jeweled Dragon Head Hilt"
+        },
+        {
+          "zone": "East Freeport",
+          "summary": "Hail Kargek Redblade and Wenden Blackhammer in East Freeport"
+        },
+        {
+          "zone": "East Freeport",
+          "summary": "Retrieve Unjeweled Dragon Head Hilt from the bottom of Lake Rathetear"
+        },
+        {
+          "zone": "Wenden Blackhammer",
+          "summary": "Give the Unjeweled Dragon Head Hilt, a Diamond, a Jacinth, and a Black Sapphire to Wenden Blackhammer"
+        },
+        {
+          "zone": "East Freeport",
+          "summary": "Receive the Jeweled Dragon Head Hilt"
+        },
+        {
+          "zone": "East Freeport",
+          "summary": "Finely Crafted Dragon Head Hilt"
+        },
+        {
+          "zone": "Timorous Deep",
+          "summary": "Retrieve Severely Damaged Dragon Head Hilt from the chessboard in Timorous Deep"
+        },
+        {
+          "zone": "Dreadlands",
+          "summary": "Get a Giant Sized Monocle from A mountain giant patriarch in Dreadlands"
+        },
+        {
+          "zone": "Mentrax Mountainbone in Frontier Mountains",
+          "summary": "Give the Giant Sized Monocle to Mentrax Mountainbone in Frontier Mountains and receive Rejesiam Ore."
+        },
+        {
+          "zone": "Plane of Fear",
+          "summary": "Kill Fright, Dread, or Terror and loot Ball of Everliving Golem in Plane of Fear"
+        },
+        {
+          "zone": "Wenden Blackhammer",
+          "summary": "Give Severely Damaged Dragon Head Hilt, Rejesiam Ore, and Ball of Everliving Golem to Wenden Blackhammer"
+        },
+        {
+          "zone": "East Freeport",
+          "summary": "Receive Finely Crafted Dragon Head Hilt"
+        },
+        {
+          "zone": "East Freeport",
+          "summary": "Option 1 (Recommended)"
+        },
+        {
+          "zone": "Ocean of Tears",
+          "summary": "Kill Denken Strongpick in Ocean of Tears. Loot Ancient Sword Blade. Always drops. Confirmed to drop in EQL"
+        },
+        {
+          "zone": "East Freeport",
+          "summary": "Option 2 (Not recommended due to being time consuming and is expensive due to rebreathers)"
+        },
+        {
+          "zone": "East Freeport",
+          "summary": "Purchase A Keg of Vox Tail Ale from various merchants across Norrath."
+        },
+        {
+          "zone": "East Freeport",
+          "summary": "Purchase two(2) Rebreathers from other players, or craft as a Gnome with Tinkering Skill, Trivial 175."
+        },
+        {
+          "zone": "Permafrost",
+          "summary": "Kill Ice Giants and Loot Block of Permafrost in Permafrost"
+        },
+        {
+          "zone": "Denken Strongpick in Ocean of Tears",
+          "summary": "Give Block of Permafrost, A Keg of Vox Tail Ale, and the two(2) Rebreathers to Denken Strongpick in Ocean of Tears."
+        },
+        {
+          "zone": "East Freeport",
+          "summary": "Receive Ancient Sword Blade"
+        }
+      ],
+      "excerpt": "Jeweled Dragon Head Hilt\nHail Kargek Redblade and Wenden Blackhammer in East Freeport\nRetrieve Unjeweled Dragon Head Hilt from the bottom of Lake Rathetear\nGive the Unjeweled Dragon Head Hilt, a Diamond, a Jacinth, and a Black Sapphire to Wenden Blackhammer\nReceive the Jeweled Dragon Head Hilt\nFinely Crafted Dragon Head Hilt\nRetrieve Severely Damaged Dragon Head Hilt from the chessboard in Timorous Deep\nGet a Giant Sized Monocle from A mountain giant patriarch in Dreadlands\nGive the Giant Sized Monocle to Mentrax Mountainbone in Frontier Mountains and receive Rejesiam Ore.\nKill Fright, Dread, or Terror and loot Ball of Everliving Golem in Plane of Fear\nGive Severely Damaged Dragon Head Hilt, Rejesiam Ore, and Ball of Everliving Golem to Wenden Blackhammer\nReceive Finely Crafted Dragon Head Hilt\nOption 1 (Recommended)\nKill Denken Strongpick in Ocean of Tears. Loot Ancient Sword Blade. Always drops. Confirmed to drop in EQL\nOption 2 (Not recommended due to being time consuming and is expensive due to rebreathers)\nPurchase A Keg of Vox Tail Ale from various merchants across Norrath.\nPurchase two(2) Rebreathers from other players, or craft as a Gnome with Tinkering Skill, Trivial 175.\nKill Ice Giants and Loot Block of Permafrost in Permafrost\nGive Block of Permafrost, A Keg of Vox Tail Ale, and the two(2) Rebreathers to Denken Strongpick in Ocean of Tears.\nReceive Ancient Sword Blade\nKill Queen Velazul Di`zok in Chardok and loot Ancient Blade\nHail Kargek Redblade and get Wax Sealed Note by saying \"what favor\"\nGive Wax Sealed Note to Oknoggin Stonesmacker in Feerrott and receive Tiny Lute\nGive Tiny Lute to Kargek Redblade and receive the book Redblade's Legacy\nGive book to Tenal Redblade in East Karana and receive Totem of the Freezing War\nKill goblin wizards in Permafrost, loot Heart of Frost\nGive Totem of the Freezing War and Heart of Frost to Tenal Redblade and receive Totem of Fiery War\nKill Lord Nagafen or Ragefire in Nagafen's Lair, Nortlav the Scalekeeper in The Hole or Talendor in Skyfire Mountains and loot Red Dragon Scales\nKill Severilous in Emerald Jungle or Hoshkar in Veeshan's Peak and loot Green Dragon Scales\nGive Totem of Fiery War, Red Dragon Scales, and Green Dragon Scales to Tenal Redblade and receive Mark of the Sword\nKill Maestro in Plane of Hate and loot Hand of the Maestro\nGive Mark of the Sword and Hand of the Maestro to Tenal Redblade and receive Tenal`s note to Kargek\nKill Spiroc Lord in Plane of Air and Loot Spiroc Wingblade\nGive Tenal`s note to Kargek and Spiroc Wingblade to Kargek Redblade and receive Red Scabbard\nJagged Blade of War/Blades of Strategy and Tactics\nCombine both hilts and both blades in Red Scabbard to receive the Jagged Blade of War.\nNote: Combine Jagged Blade of War in the Red Scabbard to receive the Blade of Strategy and the Blade of Tactics.\nNote: Combine Blade of Strategy and Blade of Tactics in the Red Scabbard to receive Jagged Blade of War again.\nKargak Redblade is standing next to a Dwarf named Wenden Blackhammer in East Freeport (/loc?). To get to them, head in the gate from North Ro and follow the left wall. They both start the quest.\nHilt #1 - Jeweled Dragon Head Hilt\nHead to Lake Rathe and pi"
+    },
+    {
+      "id": "epic:wiz",
+      "name": "Wizard Epic Quest",
+      "cls": "WIZ",
+      "kind": "epic",
+      "source": "eqlwiki",
+      "sourceUrl": "https://eqlwiki.com/wiki/Wizard_Epic_Quest",
+      "reward": "Staff of the Four",
+      "startZone": "Temple of Solusek Ro",
+      "giver": "Solomen",
+      "steps": [
+        {
+          "zone": "Temple of Solusek Ro",
+          "summary": "(IMPORTANT NOTE: With Ornate Velium Pendant, you can skip straight to receiving the Golem Sprocket - IF YOU DO THIS, you MUST use the OVP on ALL turn in mobs thereafter, lest your turn ins be eaten)."
+        },
+        {
+          "zone": "Solomen",
+          "dialog": "agree",
+          "summary": "Talk to Solomen in the Temple of Solusek Ro, say \"agree\" to receive a note."
+        },
+        {
+          "zone": "Halas",
+          "summary": "Buy the potion called Ro's Breath from Dargon in Halas, outside the shaman guild (900-1100pp)."
+        },
+        {
+          "zone": "Camin",
+          "summary": "Hand the note to Camin at the Vasty Deep Inn in Erudin."
+        },
+        {
+          "zone": "Temple of Solusek Ro",
+          "summary": "Hail him, then hand him 1000pp. [NOTE: Doing this part twice is NOT enough faction to get you to indifferent.]"
+        },
+        {
+          "zone": "Camin",
+          "summary": "Take the potion to Camin, receive potion back with the charge missing."
+        },
+        {
+          "zone": "Dargon in Halas",
+          "summary": "Hand the used potion to Dargon in Halas, who turns into Arantir Karondor."
+        },
+        {
+          "zone": "Temple of Solusek Ro",
+          "summary": "Hail Arantir and receive the ring (note more than one wizard can hail Arantir after he has been triggered and each receive a ring)."
+        },
+        {
+          "zone": "Guild in Felwithe",
+          "summary": "Hand Challice the ring in the basement of the Paladin Guild in Felwithe, receive another ring back."
+        },
+        {
+          "zone": "Dargon",
+          "dialog": "Who is the gnome?",
+          "summary": "Hand the ring to Dargon/Arantir Karondor. Talk to him of the other wizards and receive Note from Arantir. (Say 'Who is the gnome?' to skip to the end of the conversation)"
+        },
+        {
+          "zone": "Kandin Firepot in Butcherblock",
+          "dialog": "what oil?",
+          "summary": "Talk to Kandin Firepot in Butcherblock. Hand him Note from Arantir, say \"what oil?\" to receive Golem Sprocket."
+        },
+        {
+          "zone": "Kedge Keep",
+          "summary": "Kill Phinigel Autropos in Kedge Keep. Loot the Blue Crystal Staff."
+        },
+        {
+          "zone": "Temple of Solusek Ro",
+          "summary": "Kill Drusella Sathir in the Karnor's Castle raid, loot Gnarled Staff."
+        },
+        {
+          "zone": "Fear",
+          "summary": "Give the Golem Sprocket to a broken golem in Fear."
+        },
+        {
+          "zone": "Temple of Solusek Ro",
+          "summary": "This spawns an enraged golem. Kill him and loot Green Oil."
+        },
+        {
+          "zone": "Kandin Firepot",
+          "summary": "Give the oil to Kandin Firepot. Receive the Staff of Gabstik and Note to Arantir."
+        },
+        {
+          "zone": "Arantir",
+          "summary": "Give Note to Arantir to Dargon to spawn Arantir Karondor, then hail him."
+        },
+        {
+          "zone": "Temple of Solusek Ro",
+          "summary": "Give him the Blue Crystal Staff, Gnarled Staff, and Staff of Gabstik. Receive a bag."
+        },
+        {
+          "zone": "Solomen",
+          "summary": "Give the bag to Solomen, receive the Staff of the Four"
+        },
+        {
+          "zone": "The Beginning",
+          "summary": "[this exact step is not absolutely required; the Wizard epic quest is based on TrueSpirit faction. If you increase that faction in another way, the later quest NPC's will give you the items you need]"
+        }
+      ],
+      "excerpt": "(IMPORTANT NOTE: With Ornate Velium Pendant, you can skip straight to receiving the Golem Sprocket - IF YOU DO THIS, you MUST use the OVP on ALL turn in mobs thereafter, lest your turn ins be eaten).\n(IMPORTANT NOTE for evil wizards and Dark Elves: you have 3 options:\n1. wolf form and avoid guards. The Halas guards are KOS to wolf form, however, the shaman guild masters are not. If you do the turn-in in wolf form, be wary of patrolling guards (perhaps your druid friend can harmony these but its not necessary).\n2. harmony. Just harmony the NPCs around Dargon.\n3. Having someone pull Dargon to the zone in area of Halas, snare, then they zone.\nConsider binding at the zone line as well. Unfortunately, succor/abscond will drop you at the main guard post which can make for a grisly death.\nTalk to Solomen in the Temple of Solusek Ro, say \"agree\" to receive a note.\nBuy the potion called Ro's Breath from Dargon in Halas, outside the shaman guild (900-1100pp).\nHand the note to Camin at the Vasty Deep Inn in Erudin.\nHail him, then hand him 1000pp. [NOTE: Doing this part twice is NOT enough faction to get you to indifferent.]\nTake the potion to Camin, receive potion back with the charge missing.\nHand the used potion to Dargon in Halas, who turns into Arantir Karondor.\nHail Arantir and receive the ring (note more than one wizard can hail Arantir after he has been triggered and each receive a ring).\nHand Challice the ring in the basement of the Paladin Guild in Felwithe, receive another ring back.\nHand the ring to Dargon/Arantir Karondor. Talk to him of the other wizards and receive Note from Arantir. (Say 'Who is the gnome?' to skip to the end of the conversation)\nTalk to Kandin Firepot in Butcherblock. Hand him Note from Arantir, say \"what oil?\" to receive Golem Sprocket.\nKill Phinigel Autropos in Kedge Keep. Loot the Blue Crystal Staff.\nKill Drusella Sathir in the Karnor's Castle raid, loot Gnarled Staff.\nGive the Golem Sprocket to a broken golem in Fear.\nThis spawns an enraged golem. Kill him and loot Green Oil.\nGive the oil to Kandin Firepot. Receive the Staff of Gabstik and Note to Arantir.\nGive Note to Arantir to Dargon to spawn Arantir Karondor, then hail him.\nGive him the Blue Crystal Staff, Gnarled Staff, and Staff of Gabstik. Receive a bag.\nGive the bag to Solomen, receive the Staff of the Four\n[this exact step is not absolutely required; the Wizard epic quest is based on TrueSpirit faction. If you increase that faction in another way, the later quest NPC's will give you the items you need]\nThe Wizard Epic Quest is started by talking to Solomen (Level 40) within the Temple of Solusek Ro. Entrance is in Lavastorm location (+800, +228). Solomen is a human wizard located on the left portion of the temple, third floorm between the two undead knights, one room away from Lord Seafire. Here is what you say:\nStart by saying \"Hail Solomen.\"\nHe will respond, \"Ah, I see you have found my study. This is where I study and scribe the history of magic in Norrath.\"\nSolomen says, \"I have worked to chronicle everything from the beginnings of magic to what we consider the modern day of magic. Solusek Ro has been very generous to those who wield magic in Norrath. Bu"
+    },
+    {
+      "id": "key:sebilis",
+      "name": "Key to Old Sebilis",
+      "kind": "key",
+      "source": "eqlwiki",
+      "sourceUrl": "https://eqlwiki.com/wiki/Sebilis_and_Veeshan's_Peak_Key_Quest",
+      "reward": "Trakanon Idol",
+      "startZone": "Trakanon's Teeth",
+      "giver": "Emperor Ganak",
+      "steps": [
+        {
+          "zone": "Key to Old Sebilis",
+          "dialog": "Hail, Emperor Ganak",
+          "summary": "You say, 'Hail, Emperor Ganak'"
+        },
+        {
+          "zone": "Key to Old Sebilis",
+          "dialog": "Old Sebilis",
+          "summary": "You say, 'Old Sebilis'"
+        },
+        {
+          "zone": "Key to Old Sebilis",
+          "summary": "Emperor Ganak says, 'An adventurer who wishes to enter the inner city of Sebilis, you say? There are only two ways in, either the [glowing orb] in the heart of the ruins in the outer city, or via one of the tortured souls who wander the jungles nearby.'"
+        },
+        {
+          "zone": "Key to Old Sebilis",
+          "dialog": "glowing orb",
+          "summary": "You say, 'glowing orb'"
+        },
+        {
+          "zone": "Key to Old Sebilis",
+          "summary": "Emperor Ganak says, 'The glowing orb is activated by a special key, an idol crafted in the likeness of the dread Trakanon, Reaver of Sebilis. I have this idol and will give it to you, but only if you give me two [medallions] representing the Iksar tribes of ol"
+        },
+        {
+          "zone": "Key to Old Sebilis",
+          "summary": "Emperor Ganak says, 'There were five different tribes of my people. The Kunzar, Kylong, Nathsar, Obulus, and Jarsath. Each of the tribes had a medallion that represented it, but the tribes were crushed long ago by the warriors of the Kunzar and their remains l"
+        },
+        {
+          "zone": "Trakanon's Teeth",
+          "summary": "The Medallion of the Kunzar drops from the froglok forager in Trakanon's Teeth."
+        },
+        {
+          "zone": "Trakanon's Teeth",
+          "summary": "The Medallion of the Nathsar drops from the froglok hunter in Trakanon's Teeth."
+        },
+        {
+          "zone": "Emperor Ganak",
+          "summary": "Turn in these two medallions to Emperor Ganak and you should get the Trakanon Idol, which will get you into Old Sebilis, where you can find Trakanon."
+        },
+        {
+          "zone": "Drolvarg Disguise",
+          "summary": "Obtain Drolvarg Disguise"
+        },
+        {
+          "zone": "Troveg",
+          "summary": "Collect Head of Troveg from Watch Captain Troveg in the raid instance of Karnor's Castle."
+        },
+        {
+          "zone": "Key to Veeshan's Peak",
+          "summary": "Collect Runic Golem Core from the Chest after killing the Protector golems in the raid instance of Karnor's Castle."
+        },
+        {
+          "zone": "Packleader Tomar",
+          "summary": "Trade Head of Troveg and Runic Golem Core to Packleader Tomar for Drolvarg Disguise. Iksar will need a sneak class in your trio [ BRD, MNK, RNG, ROG ] (Packleader is in old FV city area on south side)"
+        },
+        {
+          "zone": "Defiled Key",
+          "summary": "Obtain Defiled Key to the Peak"
+        },
+        {
+          "zone": "Key to Veeshan's Peak",
+          "summary": "Collect Blackened Crystal Heart from Drusella Sathir in the raid instance of Karnor's Castle."
+        },
+        {
+          "zone": "Key to Veeshan's Peak",
+          "summary": "Collect Trakanon's Tooth from Trakanon in his raid instance."
+        },
+        {
+          "zone": "Key to Veeshan's Peak",
+          "summary": "Trade Trakanon's Tooth with Emperor Ganak for the Key to the Peak."
+        },
+        {
+          "zone": "Key",
+          "summary": "Combine Drolvarg Disguise and Blackened Crystal Heart within Key to the Peak to receive Defiled Key to the Peak and Drolvarg Disguise."
+        },
+        {
+          "zone": "Karnor's Castle",
+          "summary": "Once you've done this step, you need to go to Karnor's Castle and do the full raid. The first, fourth, and last bosses all drop components you need to finish the key. Take the Head of Troveg and Runic Golem Core to Packleader Tomar in Tomar's Terrorfields; he'"
+        }
+      ],
+      "excerpt": "These are the quests to get the keys to enter Old Sebilis and Veeshan's Peak. Not far south (just keep the wall on your right) from the Swamp of No Hope zone, there's a passage going into the wall. At the end of the passage, there's a huge room with a red throne, and the ghost-looking Iksar floating on top of it is Emperor Ganak. He is indifferent.\nFor the Trakanon Idol (key to Old Sebilis):\nYou say, 'Hail, Emperor Ganak'\nEmperor Ganak says, 'Greetings. It has been long since I was aware on this plane. Who are you and what do you want of me, Ganak, wyrm scourge and slayer of Jaled-Dar?'\nYou say, 'Old Sebilis'\nEmperor Ganak says, 'An adventurer who wishes to enter the inner city of Sebilis, you say? There are only two ways in, either the [glowing orb] in the heart of the ruins in the outer city, or via one of the tortured souls who wander the jungles nearby.'\nYou say, 'glowing orb'\nEmperor Ganak says, 'The glowing orb is activated by a special key, an idol crafted in the likeness of the dread Trakanon, Reaver of Sebilis. I have this idol and will give it to you, but only if you give me two [medallions] representing the Iksar tribes of old.'\nEmperor Ganak says, 'There were five different tribes of my people. The Kunzar, Kylong, Nathsar, Obulus, and Jarsath. Each of the tribes had a medallion that represented it, but the tribes were crushed long ago by the warriors of the Kunzar and their remains lie buried beneath the rubble of ages. If you can return to me the medallions of the Kunzar and Nathsar, I will give you the idol of Trakanon.'\nThe Medallion of the Kunzar drops from the froglok forager in Trakanon's Teeth.\nThe Medallion of the Nathsar drops from the froglok hunter in Trakanon's Teeth.\nThere is usually multiple of each spawned and running around the zone.\nTurn in these two medallions to Emperor Ganak and you should get the Trakanon Idol, which will get you into Old Sebilis, where you can find Trakanon.\nObtain Drolvarg Disguise\nCollect Head of Troveg from Watch Captain Troveg in the raid instance of Karnor's Castle.\nCollect Runic Golem Core from the Chest after killing the Protector golems in the raid instance of Karnor's Castle.\nTrade Head of Troveg and Runic Golem Core to Packleader Tomar for Drolvarg Disguise. Iksar will need a sneak class in your trio [ BRD, MNK, RNG, ROG ] (Packleader is in old FV city area on south side)\nObtain Defiled Key to the Peak\nCollect Blackened Crystal Heart from Drusella Sathir in the raid instance of Karnor's Castle.\nCollect Trakanon's Tooth from Trakanon in his raid instance.\nTrade Trakanon's Tooth with Emperor Ganak for the Key to the Peak.\nCombine Drolvarg Disguise and Blackened Crystal Heart within Key to the Peak to receive Defiled Key to the Peak and Drolvarg Disguise.\nNOTE: (Dec 22nd 2026) This is actually the end, the Defiled Key to the Peak obtained from the previous step is all you need to enter VP.\nYou need to obtain and turn it in to Emperor Ganak in Trakanon's Teeth and you will get you the Uncorrupted Key to Veeshan's Peak.\nOnce you've done this step, you need to go to Karnor's Castle and do the full raid. The first, fourth, and last bosses all drop components you need to finish the key. Tak"
+    },
+    {
+      "id": "key:vp",
+      "name": "Key to Veeshan's Peak",
+      "kind": "key",
+      "source": "eqlwiki",
+      "sourceUrl": "https://eqlwiki.com/wiki/Sebilis_and_Veeshan's_Peak_Key_Quest",
+      "reward": "Defiled Key to the Peak",
+      "startZone": "Trakanon's Teeth",
+      "giver": "Emperor Ganak",
+      "steps": [
+        {
+          "zone": "Key to Old Sebilis",
+          "dialog": "Hail, Emperor Ganak",
+          "summary": "You say, 'Hail, Emperor Ganak'"
+        },
+        {
+          "zone": "Key to Old Sebilis",
+          "dialog": "Old Sebilis",
+          "summary": "You say, 'Old Sebilis'"
+        },
+        {
+          "zone": "Key to Old Sebilis",
+          "summary": "Emperor Ganak says, 'An adventurer who wishes to enter the inner city of Sebilis, you say? There are only two ways in, either the [glowing orb] in the heart of the ruins in the outer city, or via one of the tortured souls who wander the jungles nearby.'"
+        },
+        {
+          "zone": "Key to Old Sebilis",
+          "dialog": "glowing orb",
+          "summary": "You say, 'glowing orb'"
+        },
+        {
+          "zone": "Key to Old Sebilis",
+          "summary": "Emperor Ganak says, 'The glowing orb is activated by a special key, an idol crafted in the likeness of the dread Trakanon, Reaver of Sebilis. I have this idol and will give it to you, but only if you give me two [medallions] representing the Iksar tribes of ol"
+        },
+        {
+          "zone": "Key to Old Sebilis",
+          "summary": "Emperor Ganak says, 'There were five different tribes of my people. The Kunzar, Kylong, Nathsar, Obulus, and Jarsath. Each of the tribes had a medallion that represented it, but the tribes were crushed long ago by the warriors of the Kunzar and their remains l"
+        },
+        {
+          "zone": "Trakanon's Teeth",
+          "summary": "The Medallion of the Kunzar drops from the froglok forager in Trakanon's Teeth."
+        },
+        {
+          "zone": "Trakanon's Teeth",
+          "summary": "The Medallion of the Nathsar drops from the froglok hunter in Trakanon's Teeth."
+        },
+        {
+          "zone": "Emperor Ganak",
+          "summary": "Turn in these two medallions to Emperor Ganak and you should get the Trakanon Idol, which will get you into Old Sebilis, where you can find Trakanon."
+        },
+        {
+          "zone": "Drolvarg Disguise",
+          "summary": "Obtain Drolvarg Disguise"
+        },
+        {
+          "zone": "Troveg",
+          "summary": "Collect Head of Troveg from Watch Captain Troveg in the raid instance of Karnor's Castle."
+        },
+        {
+          "zone": "Key to Veeshan's Peak",
+          "summary": "Collect Runic Golem Core from the Chest after killing the Protector golems in the raid instance of Karnor's Castle."
+        },
+        {
+          "zone": "Packleader Tomar",
+          "summary": "Trade Head of Troveg and Runic Golem Core to Packleader Tomar for Drolvarg Disguise. Iksar will need a sneak class in your trio [ BRD, MNK, RNG, ROG ] (Packleader is in old FV city area on south side)"
+        },
+        {
+          "zone": "Defiled Key",
+          "summary": "Obtain Defiled Key to the Peak"
+        },
+        {
+          "zone": "Key to Veeshan's Peak",
+          "summary": "Collect Blackened Crystal Heart from Drusella Sathir in the raid instance of Karnor's Castle."
+        },
+        {
+          "zone": "Key to Veeshan's Peak",
+          "summary": "Collect Trakanon's Tooth from Trakanon in his raid instance."
+        },
+        {
+          "zone": "Key to Veeshan's Peak",
+          "summary": "Trade Trakanon's Tooth with Emperor Ganak for the Key to the Peak."
+        },
+        {
+          "zone": "Key",
+          "summary": "Combine Drolvarg Disguise and Blackened Crystal Heart within Key to the Peak to receive Defiled Key to the Peak and Drolvarg Disguise."
+        },
+        {
+          "zone": "Karnor's Castle",
+          "summary": "Once you've done this step, you need to go to Karnor's Castle and do the full raid. The first, fourth, and last bosses all drop components you need to finish the key. Take the Head of Troveg and Runic Golem Core to Packleader Tomar in Tomar's Terrorfields; he'"
+        }
+      ],
+      "excerpt": "These are the quests to get the keys to enter Old Sebilis and Veeshan's Peak. Not far south (just keep the wall on your right) from the Swamp of No Hope zone, there's a passage going into the wall. At the end of the passage, there's a huge room with a red throne, and the ghost-looking Iksar floating on top of it is Emperor Ganak. He is indifferent.\nFor the Trakanon Idol (key to Old Sebilis):\nYou say, 'Hail, Emperor Ganak'\nEmperor Ganak says, 'Greetings. It has been long since I was aware on this plane. Who are you and what do you want of me, Ganak, wyrm scourge and slayer of Jaled-Dar?'\nYou say, 'Old Sebilis'\nEmperor Ganak says, 'An adventurer who wishes to enter the inner city of Sebilis, you say? There are only two ways in, either the [glowing orb] in the heart of the ruins in the outer city, or via one of the tortured souls who wander the jungles nearby.'\nYou say, 'glowing orb'\nEmperor Ganak says, 'The glowing orb is activated by a special key, an idol crafted in the likeness of the dread Trakanon, Reaver of Sebilis. I have this idol and will give it to you, but only if you give me two [medallions] representing the Iksar tribes of old.'\nEmperor Ganak says, 'There were five different tribes of my people. The Kunzar, Kylong, Nathsar, Obulus, and Jarsath. Each of the tribes had a medallion that represented it, but the tribes were crushed long ago by the warriors of the Kunzar and their remains lie buried beneath the rubble of ages. If you can return to me the medallions of the Kunzar and Nathsar, I will give you the idol of Trakanon.'\nThe Medallion of the Kunzar drops from the froglok forager in Trakanon's Teeth.\nThe Medallion of the Nathsar drops from the froglok hunter in Trakanon's Teeth.\nThere is usually multiple of each spawned and running around the zone.\nTurn in these two medallions to Emperor Ganak and you should get the Trakanon Idol, which will get you into Old Sebilis, where you can find Trakanon.\nObtain Drolvarg Disguise\nCollect Head of Troveg from Watch Captain Troveg in the raid instance of Karnor's Castle.\nCollect Runic Golem Core from the Chest after killing the Protector golems in the raid instance of Karnor's Castle.\nTrade Head of Troveg and Runic Golem Core to Packleader Tomar for Drolvarg Disguise. Iksar will need a sneak class in your trio [ BRD, MNK, RNG, ROG ] (Packleader is in old FV city area on south side)\nObtain Defiled Key to the Peak\nCollect Blackened Crystal Heart from Drusella Sathir in the raid instance of Karnor's Castle.\nCollect Trakanon's Tooth from Trakanon in his raid instance.\nTrade Trakanon's Tooth with Emperor Ganak for the Key to the Peak.\nCombine Drolvarg Disguise and Blackened Crystal Heart within Key to the Peak to receive Defiled Key to the Peak and Drolvarg Disguise.\nNOTE: (Dec 22nd 2026) This is actually the end, the Defiled Key to the Peak obtained from the previous step is all you need to enter VP.\nYou need to obtain and turn it in to Emperor Ganak in Trakanon's Teeth and you will get you the Uncorrupted Key to Veeshan's Peak.\nOnce you've done this step, you need to go to Karnor's Castle and do the full raid. The first, fourth, and last bosses all drop components you need to finish the key. Tak"
+    },
+    {
+      "id": "key:charasis",
+      "name": "Key to Charasis (Howling Stones)",
+      "kind": "key",
+      "source": "eqlwiki",
+      "sourceUrl": "https://eqlwiki.com/wiki/Key_to_Charasis_Quest",
+      "reward": "Key to Charasis",
+      "startZone": "Swamp of No Hope",
+      "giver": "Dugroz",
+      "steps": [
+        {
+          "zone": "Swamp of No Hope",
+          "dialog": "Hail, Dugroz",
+          "summary": "You say, 'Hail, Dugroz'"
+        },
+        {
+          "zone": "Swamp of No Hope",
+          "dialog": "Fffrroaaak!! Go away! I don",
+          "summary": "Dugroz says 'Fffrroaaak!! Go away! I don't want to [work for them] anymore! Go find another slave!'"
+        },
+        {
+          "zone": "Swamp of No Hope",
+          "dialog": "What work for them?",
+          "summary": "You say, 'What work for them?'"
+        },
+        {
+          "zone": "Swamp of No Hope",
+          "dialog": "How did you escape?",
+          "summary": "You say, 'How did you escape?'"
+        },
+        {
+          "zone": "Swamp of No Hope",
+          "summary": "Dugroz says 'After I escaped, I lost myself in the depths of the swamp. I discarded all the keys but one. I will gladly give it to you if you can do me a [small favor].'"
+        },
+        {
+          "zone": "Swamp of No Hope",
+          "dialog": "What small favor?",
+          "summary": "You say, 'What small favor?'"
+        },
+        {
+          "zone": "Swamp of No Hope",
+          "summary": "\"a jade weapon stained by the blood of a chokidai\" -- a Green Jade Chokidai Prod, dropped by the Chancellor of Di`Zok at the back of the Sarnak fort, by the Lake of Ill Omen - *NOTE: Make sure this is the Green Jade Chokidai Prod, not the Jade Chokidai Prod"
+        },
+        {
+          "zone": "Dugroz",
+          "summary": "Give these two items to Dugroz to receive the Key to Charasis (a.k.a. Howling Stones). Ensure you hand the items to Dugroz, and not Dugroz's Pet who sits very close Dugroz. This key is soulbound."
+        },
+        {
+          "zone": "Swamp of No Hope",
+          "summary": "Dugroz says 'My thanks to you, ___, take this key, I know not what door it opens. Now if I can just find that necklace of power that I took from my master's lair!'"
+        }
+      ],
+      "excerpt": "Dugroz may be found at , in just north of the medium settlement in the southeast of the Swamp of No Hope.\nYou say, 'Hail, Dugroz'\nDugroz says 'Fffrroaaak!! Go away! I don't want to [work for them] anymore! Go find another slave!'\nYou say, 'What work for them?'\nDugroz looks relieved and eyes you, considering. Finally, he begins to recant his tale. 'I was once the slave of an important Iksar necromancer. I was his Dugroz, his head slave. One night, I heard two other slaves talking about me. I could barely hear them but what I did hear frightened me. My master was going to use me one last time. He was going to sacrifice me to craft a spell component for one of his most powerful spells. Hearing this, I used my privileges as his head slave and made my [escape].'\nYou say, 'How did you escape?'\nDugroz says 'As the head slave, I was allowed to move freely throughout my master's compound. I came across one of the slavemasters asleep in his chair and carefully relieved him of his [keys]. Then, quietly, I made my escape.'\nDugroz says 'After I escaped, I lost myself in the depths of the swamp. I discarded all the keys but one. I will gladly give it to you if you can do me a [small favor].'\nYou say, 'What small favor?'\nDugroz blinks his eyes and leans forward. He whispers so quietly you must strain to hear him, 'I have taken up the same magics as my master. I require two components to complete a spell I have been researching for quite some time. The first is a vampire's fang. I have heard tales of a vampire who haunts the ruins of Kaesora. I also need a jade weapon stained by the blood of a chokidai. Look in the Lake of Ill Omen at the sarnak outpost. The leader used to herd chokidai, or so I am told.'\nDugroz wants: * \"a vampire's fang\" -- a Xalgozian Fang, dropped by Xalgoz in the depths of Kaesora\n\"a jade weapon stained by the blood of a chokidai\" -- a Green Jade Chokidai Prod, dropped by the Chancellor of Di`Zok at the back of the Sarnak fort, by the Lake of Ill Omen - *NOTE: Make sure this is the Green Jade Chokidai Prod, not the Jade Chokidai Prod\nGive these two items to Dugroz to receive the Key to Charasis (a.k.a. Howling Stones). Ensure you hand the items to Dugroz, and not Dugroz's Pet who sits very close Dugroz. This key is soulbound.\nDugroz says 'My thanks to you, ___, take this key, I know not what door it opens. Now if I can just find that necklace of power that I took from my master's lair!'\nCategory:Swamp of No Hope\nCategory:All Classes Quests"
+    }
+  ]
+}

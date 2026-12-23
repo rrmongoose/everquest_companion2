@@ -26,6 +26,7 @@ import { useAppRouting, usePrefsRouting, type AppRouting, type PrefsRouting } fr
 import { useBackFallback } from './appBack'
 import PoskyView from './features/posky/PoskyView'
 import EpicsView from './features/epics/EpicsView'
+import MissionsView from './features/missions/MissionsView'
 import CoachView from './features/coach/CoachView'
 import LootView from './features/loot/LootView'
 import LevelingView from './features/leveling/LevelingView'
@@ -173,12 +174,25 @@ function PlainView({
 function CoachBranch({
   view,
   viewKey,
+  routing,
   onOpenAiPrefs
 }: {
   view: View
   viewKey: string
+  routing: AppRouting
   onOpenAiPrefs: () => void
 }): JSX.Element | null {
+  if (view === 'missions') {
+    return (
+      <MissionsView
+        key={viewKey}
+        characterKey={viewKey.split('#')[0] || 'default'}
+        onOpenMob={routing.openMob}
+        onOpenLoot={routing.openLoot}
+        onOpenAiPrefs={onOpenAiPrefs}
+      />
+    )
+  }
   return view === 'coach' ? <CoachView key={viewKey} onOpenAiPrefs={onOpenAiPrefs} /> : null
 }
 
@@ -273,7 +287,7 @@ function ViewContent({
       {view === 'epics' && (
         <EpicsView key={viewKey} onOpenMob={routing.openMob} onOpenLoot={routing.openLoot} />
       )}
-      <CoachBranch view={view} viewKey={viewKey} onOpenAiPrefs={onOpenCoachPrefs} />
+      <CoachBranch view={view} viewKey={viewKey} routing={routing} onOpenAiPrefs={onOpenCoachPrefs} />
       {view === 'overview' && (
         <OverviewView
           key={viewKey}

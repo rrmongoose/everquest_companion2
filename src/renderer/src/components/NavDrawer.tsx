@@ -15,6 +15,7 @@ import MapIcon from '@mui/icons-material/Map'
 import SpaceDashboardIcon from '@mui/icons-material/SpaceDashboard'
 import CheckroomIcon from '@mui/icons-material/Checkroom'
 import FeedbackIcon from '@mui/icons-material/Feedback'
+import FlagIcon from '@mui/icons-material/Flag'
 import PsychologyIcon from '@mui/icons-material/Psychology'
 import TerminalIcon from '@mui/icons-material/Terminal'
 // Dev-only, and its import goes with it: MUI's icon packages declare `sideEffects: false`, so
@@ -104,6 +105,7 @@ const ROWS: NavRow[] = [
   { view: 'bosses', icon: <EmojiEventsIcon /> },
   { view: 'posky', icon: <ShieldMoonIcon /> },
   { view: 'epics', icon: <AutoAwesomeIcon /> },
+  { view: 'missions', icon: <FlagIcon /> },
   { view: 'coach', icon: <PsychologyIcon /> },
   { view: 'alerts', icon: <NotificationsActiveIcon /> },
   { view: 'leveling', icon: <TrendingUpIcon /> },

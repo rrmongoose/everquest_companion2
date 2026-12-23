@@ -1046,6 +1046,12 @@ export const IPC = {
   coachAsk: 'coach:ask',
   coachTest: 'coach:test',
 
+  // ---- Mission / Quest Builder ----
+  missionBuild: 'mission:build',
+  missionPreset: 'mission:preset',
+  missionImport: 'mission:import',
+  missionZones: 'mission:zones',
+
   // ---- error harness (renderer -> main, fire-and-forget) ----
   // window.onerror / onunhandledrejection / React ErrorBoundary report here so
   // renderer crashes land in errors.log + dev stdout and never leave a blank window.
