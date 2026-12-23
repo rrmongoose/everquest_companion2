@@ -362,6 +362,13 @@ export default function MapsView(): JSX.Element {
   const { zone, auto, mode, pick, followCurrent } = useZoneSelection(raw)
   const [prefs, setPrefs] = useState<MapPackPrefs>(loadPackPrefs)
   const [layers, setLayers] = useState<LayerMask>(DEFAULT_LAYERS)
+  const [viewDim, setViewDim] = useState<'2d' | '3d'>(() =>
+    localStorage.getItem('eq.maps.dim') === '3d' ? '3d' : '2d'
+  )
+  const onViewDim = useCallback((dim: '2d' | '3d') => {
+    setViewDim(dim)
+    localStorage.setItem('eq.maps.dim', dim)
+  }, [])
 
   const { packs, zones, ready } = useMapPacks()
   const { data, error, loading } = useMapData(zone, prefs)
@@ -428,6 +435,8 @@ export default function MapsView(): JSX.Element {
         zoomedIn={vp.zoomedIn}
         onZoom={vp.zoomBy}
         onFit={vp.fit}
+        viewDim={viewDim}
+        onViewDim={onViewDim}
       />
       <MapBody
         data={data}
@@ -445,6 +454,10 @@ export default function MapsView(): JSX.Element {
         zoneName={zoneName}
         marker={marker}
         locMarker={loc.marker}
+        locTrail={loc.trail}
+        pingNonce={loc.pingNonce}
+        onClearTrail={loc.clearTrail}
+        viewDim={viewDim}
         onJump={onJump}
       />
       {/* Reserved for the same reason and on the same condition as the toolbar's row (JOS-205). */}

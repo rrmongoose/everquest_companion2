@@ -259,6 +259,9 @@ export interface MapToolbarProps {
   /** > 1 zooms in, < 1 out, around the pane centre. */
   onZoom: (factor: number) => void
   onFit: () => void
+  /** 2D flat canvas or interactive 3D WebGL view. */
+  viewDim: '2d' | '3d'
+  onViewDim: (dim: '2d' | '3d') => void
 }
 
 /**
@@ -315,10 +318,27 @@ function PackSelect({
 function DrawnControls(props: MapToolbarProps): JSX.Element {
   const { layers, onLayers, bands, floor, onFloor, packs, prefs, onPrefs } = props
   const { zoomedIn, onZoom, onFit } = props
-  const { locMarker, onPlaceLoc, onShowLoc, onClearLoc } = props
+  const { locMarker, onPlaceLoc, onShowLoc, onClearLoc, viewDim, onViewDim } = props
   const on = TOGGLEABLE.filter((t) => layers[t.layer]).map((t) => String(t.layer))
   return (
     <>
+      <ToggleButtonGroup
+        size="small"
+        exclusive
+        value={viewDim}
+        data-testid="maps-dim-toggle"
+        onChange={(_e, next: '2d' | '3d' | null) => {
+          if (next) onViewDim(next)
+        }}
+      >
+        <ToggleButton value="2d" data-testid="maps-dim-2d">
+          2D
+        </ToggleButton>
+        <ToggleButton value="3d" data-testid="maps-dim-3d">
+          3D
+        </ToggleButton>
+      </ToggleButtonGroup>
+
       <Box>
         <IconButton
           size="small"

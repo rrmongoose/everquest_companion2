@@ -27,6 +27,7 @@ import ViewSidebarIcon from '@mui/icons-material/ViewSidebar'
 import type { MapData, ZoneShort } from '@shared/maps'
 import type { JumpTarget } from './crossZone'
 import { MapCanvas } from './MapCanvas'
+import MapCanvas3D from './MapCanvas3D'
 import { MapPointsLayer, labelPosition } from './MapPointsLayer'
 import { MapMobPins } from './MapMobPins'
 import { MapLocMarker } from './MapLocMarker'
@@ -256,27 +257,52 @@ export interface MapBodyProps {
   marker: Marker | null
   /** This zone's typed-/loc marker, or null. Persistent, unlike `marker` above it. */
   locMarker: EqLoc | null
+  locTrail: readonly EqLoc[]
+  pingNonce: number
+  onClearTrail: () => void
+  viewDim: '2d' | '3d'
   /** A cross-zone hit was clicked — `useSearchJump`'s handler, which changes zone first. */
   onJump: (to: JumpTarget) => void
 }
 
 export default function MapBody(props: MapBodyProps): JSX.Element {
   const { data, empty, vp, hostRef, layers, bands, floor, pane, zoneName, marker, onJump } = props
-  const { locMarker } = props
+  const { locMarker, locTrail, pingNonce, onClearTrail, viewDim } = props
+  const overlay = paneOverlay(pane)
+  const zBand = useMemo((): readonly [number, number] | null => {
+    if (floor == null) return null
+    const r = bandRange(bands, floor)
+    return r ? [r.lo, r.hi] : null
+  }, [bands, floor])
   return (
     <Stack direction="row" spacing={1.5} sx={{ position: 'relative', flexGrow: 1, minHeight: 0 }}>
       {data != null ? (
-        <MapSurface
-          data={data}
-          vp={vp}
-          hostRef={hostRef}
-          layers={layers}
-          bands={bands}
-          floor={floor}
-          marker={marker}
-          locMarker={locMarker}
-          pane={paneOverlay(pane)}
-        />
+        viewDim === '3d' ? (
+          <MapCanvas3D
+            data={data}
+            layers={layers}
+            zBand={zBand}
+            pins={overlay?.pins ?? []}
+            selectedPinId={overlay?.selectedId ?? null}
+            selectedAt={overlay?.selectedAt ?? null}
+            locMarker={locMarker}
+            locTrail={locTrail}
+            pingNonce={pingNonce}
+            onClearTrail={onClearTrail}
+          />
+        ) : (
+          <MapSurface
+            data={data}
+            vp={vp}
+            hostRef={hostRef}
+            layers={layers}
+            bands={bands}
+            floor={floor}
+            marker={marker}
+            locMarker={locMarker}
+            pane={overlay}
+          />
+        )
       ) : (
         empty
       )}
