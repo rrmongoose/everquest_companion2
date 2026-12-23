@@ -48,10 +48,10 @@ export const DEFAULT_TIMER_ALARM_PREFS: TimerAlarmPrefs = {
 }
 
 /**
- * Maximum age past the alarm trigger timestamp that still rings.
+ * Maximum age past the alarm trigger timestamp (or live sighting) that still rings.
  * Prevents cold-start or enabling alarms from blasting every overdue historical clock at once.
  */
-export const ALARM_FIRE_WINDOW_MS = 10_000
+export const ALARM_FIRE_WINDOW_MS = 15_000
 
 const STORAGE_KEY = 'eq.timers.alarmPrefs.v1'
 const PREFS_EVENT = 'eq:timer-alarm-prefs'
@@ -112,34 +112,80 @@ export function alarmCycleKey(row: Pick<RespawnRow, 'id' | 'baseTs'>, leadSec: T
   return `${row.id}@${String(row.baseTs)}#${String(leadSec)}`
 }
 
+/** Stable sighting identifier so repeated combat lines for one spawn only ring once. */
+export function alarmSeenKey(row: Pick<RespawnRow, 'id' | 'baseTs'>): string {
+  return `${row.id}@${String(row.baseTs)}#seen`
+}
+
+export type AlarmTriggerKind = 'due' | 'seen'
+
 export interface AlarmTrigger {
   cycleKey: string
+  kind: AlarmTriggerKind
   row: RespawnRow
   leadSec: TimerAlarmLeadSec
   message: string
 }
 
-export function formatTimerAlarmMessage(mobDisplay: string, leadSec: TimerAlarmLeadSec): string {
+export function formatTimerAlarmMessage(
+  mobDisplay: string,
+  leadSec: TimerAlarmLeadSec,
+  kind: AlarmTriggerKind = 'due'
+): string {
+  if (kind === 'seen') return `${mobDisplay} is up`
   return leadSec > 0
     ? `${mobDisplay} respawn due in ${String(leadSec)} seconds`
     : `${mobDisplay} respawn due`
 }
 
-function isRowEligibleForAlarm(
+function matchesScopeAndMute(
   row: RespawnRow,
   currentZoneKey: string,
   mutedSet: ReadonlySet<string>,
   currentZoneOnly: boolean
 ): boolean {
-  if (row.estimateMs === undefined || row.estimateMs <= 0) return false
   if (mutedSet.has(row.key.trim().toLowerCase())) return false
   if (currentZoneOnly && respawnZoneKey(row.zone) !== currentZoneKey) return false
   return true
 }
 
+function checkRowAlarm(
+  row: RespawnRow,
+  nowMs: number,
+  prefs: TimerAlarmPrefs,
+  alreadyFired: ReadonlySet<string>
+): AlarmTrigger | null {
+  const reading = respawnReading(row, nowMs)
+  if (reading.seen) {
+    if (reading.seenAgoMs > ALARM_FIRE_WINDOW_MS) return null
+    const seenKey = alarmSeenKey(row)
+    if (alreadyFired.has(seenKey)) return null
+    return {
+      cycleKey: seenKey,
+      kind: 'seen',
+      row,
+      leadSec: prefs.leadSec,
+      message: formatTimerAlarmMessage(row.display, prefs.leadSec, 'seen')
+    }
+  }
+  if (reading.stale || row.estimateMs === undefined || row.estimateMs <= 0) return null
+  const cycleKey = alarmCycleKey(row, prefs.leadSec)
+  if (alreadyFired.has(cycleKey)) return null
+  const triggerTs = row.baseTs + row.estimateMs - prefs.leadSec * 1000
+  const pastMs = nowMs - triggerTs
+  if (pastMs < 0 || pastMs > ALARM_FIRE_WINDOW_MS) return null
+  return {
+    cycleKey,
+    kind: 'due',
+    row,
+    leadSec: prefs.leadSec,
+    message: formatTimerAlarmMessage(row.display, prefs.leadSec, 'due')
+  }
+}
+
 /**
  * Pure detector: returns alarms that just crossed their due (or early-warning) threshold
- * within ALARM_FIRE_WINDOW_MS and have not already fired for this spawn cycle.
+ * OR were just confirmed UP by a live sighting, within ALARM_FIRE_WINDOW_MS, once per cycle.
  */
 export function detectDueAlarms(params: {
   rows: readonly RespawnRow[]
@@ -153,27 +199,12 @@ export function detectDueAlarms(params: {
 
   const curZoneKey = respawnZoneKey(currentZone)
   const mutedSet = new Set(prefs.mutedKeys)
-  const leadMs = prefs.leadSec * 1000
   const triggers: AlarmTrigger[] = []
 
   for (const row of rows) {
-    if (!isRowEligibleForAlarm(row, curZoneKey, mutedSet, prefs.currentZoneOnly)) continue
-    const cycleKey = alarmCycleKey(row, prefs.leadSec)
-    if (alreadyFired.has(cycleKey)) continue
-
-    const reading = respawnReading(row, nowMs)
-    if (reading.seen || reading.stale) continue
-
-    const triggerTs = row.baseTs + (row.estimateMs ?? 0) - leadMs
-    const pastMs = nowMs - triggerTs
-    if (pastMs >= 0 && pastMs <= ALARM_FIRE_WINDOW_MS) {
-      triggers.push({
-        cycleKey,
-        row,
-        leadSec: prefs.leadSec,
-        message: formatTimerAlarmMessage(row.display, prefs.leadSec)
-      })
-    }
+    if (!matchesScopeAndMute(row, curZoneKey, mutedSet, prefs.currentZoneOnly)) continue
+    const hit = checkRowAlarm(row, nowMs, prefs, alreadyFired)
+    if (hit) triggers.push(hit)
   }
   return triggers
 }

@@ -5,6 +5,7 @@
 import { currentVoicePrefs, speak } from '../../lib/speech'
 import {
   formatTimerAlarmMessage,
+  type AlarmTriggerKind,
   type TimerAlarmLeadSec,
   type TimerAlarmPrefs,
   type TimerAlarmTone
@@ -84,11 +85,12 @@ export function playTimerAlarm(params: {
   volume: number
   mobDisplay: string
   leadSec: TimerAlarmLeadSec
+  kind?: AlarmTriggerKind
 }): void {
   if (isE2E()) return
   try {
     if (params.tone === 'voice') {
-      const msg = formatTimerAlarmMessage(params.mobDisplay, params.leadSec)
+      const msg = formatTimerAlarmMessage(params.mobDisplay, params.leadSec, params.kind ?? 'due')
       void speak(msg, currentVoicePrefs(), { gain: params.volume })
       return
     }

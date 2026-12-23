@@ -162,18 +162,62 @@ describe('respawn timer alarm detector', () => {
       0
     )
 
-    // Already seen UP mob does not alarm on estimate
-    const seenRow = makeRow({ seenTs: row.baseTs + 170_000, seenVia: 'combat' })
+    // Confirmed UP (live sighting) BEFORE countdown due fires immediately, once per spawn
+    const earlyPop = makeRow({ seenTs: row.baseTs + 60_000, seenVia: 'combat' })
+    const fired = new Set<string>()
+    const seenHits = detectDueAlarms({
+      rows: [earlyPop],
+      currentZone: 'Old Sebilis',
+      nowMs: row.baseTs + 61_000,
+      prefs: enabledPrefs(),
+      alreadyFired: fired
+    })
+    assert.equal(seenHits.length, 1)
+    assert.equal(seenHits[0].kind, 'seen')
+    assert.equal(seenHits[0].message, 'a froglok bok knight is up')
+    fired.add(seenHits[0].cycleKey)
+
+    // Repeated combat lines on the same spawn do not spam
+    const repeatedHit = makeRow({ seenTs: row.baseTs + 63_000, seenVia: 'combat' })
     assert.equal(
       detectDueAlarms({
-        rows: [seenRow],
+        rows: [repeatedHit],
         currentZone: 'Old Sebilis',
-        nowMs: dueNow,
+        nowMs: row.baseTs + 64_000,
+        prefs: enabledPrefs(),
+        alreadyFired: fired
+      }).length,
+      0
+    )
+
+    // Old sighting on cold start (> ALARM_FIRE_WINDOW_MS ago) stays silent
+    assert.equal(
+      detectDueAlarms({
+        rows: [earlyPop],
+        currentZone: 'Old Sebilis',
+        nowMs: row.baseTs + 60_000 + ALARM_FIRE_WINDOW_MS + 1_000,
         prefs: enabledPrefs(),
         alreadyFired: new Set()
       }).length,
       0
     )
+
+    // Confirmed UP also fires for a watched mob with NO duration estimate yet
+    const noEstimateRow = makeRow({
+      estimateMs: undefined,
+      source: 'none',
+      seenTs: row.baseTs + 50_000,
+      seenVia: 'consider'
+    })
+    const noEstHits = detectDueAlarms({
+      rows: [noEstimateRow],
+      currentZone: 'Old Sebilis',
+      nowMs: row.baseTs + 51_000,
+      prefs: enabledPrefs(),
+      alreadyFired: new Set()
+    })
+    assert.equal(noEstHits.length, 1)
+    assert.equal(noEstHits[0].kind, 'seen')
   })
 
   it('normalizes malformed prefs safely', () => {
