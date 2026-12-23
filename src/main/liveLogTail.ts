@@ -98,6 +98,32 @@ export interface LatestZoneLoc {
   ew: number
   z: number
   rawZone: string | null
+  inDungeonCrawl: boolean
+}
+
+const INSTANCE_CREATE_RE = /Player\s+\S+\s+creating instance\s+(.+?)\s+\d+\./i
+const INSTANCE_AVAIL_RE = /^.+?\s+is now available to you\./i
+const SOLO_GROUP_RE = /\s-\s*(?:Solo|Group)\b/i
+const REMOVED_FROM_RE = /\bhas been removed from\s+.+?\./i
+const TIER_SUFFIX_RE = /\s+\d+\s*\([^)]+\)\s*$/
+
+function detectCrawlForEntry(lines: readonly string[], enteredIdx: number, rawZone: string): boolean {
+  if (SOLO_GROUP_RE.test(rawZone) || !TIER_SUFFIX_RE.test(rawZone)) return false
+  const base = rawZone.replace(TIER_SUFFIX_RE, '').trim().toLowerCase()
+  const floor = Math.max(0, enteredIdx - 35)
+  for (let i = enteredIdx - 1; i >= floor; i--) {
+    const stripped = lines[i].replace(/^\[[^\]]+\]\s*/, '').trim()
+    if (!stripped) continue
+    if (REMOVED_FROM_RE.test(stripped) || parseEnteredZone(stripped)) return false
+    if (INSTANCE_AVAIL_RE.test(stripped)) {
+      if (SOLO_GROUP_RE.test(stripped)) return false
+      const z = stripped.replace(/\s+is now available to you\.$/i, '').trim().toLowerCase()
+      if (z === base) return true
+    }
+    const cm = INSTANCE_CREATE_RE.exec(stripped)
+    if (cm?.[1].trim().toLowerCase() === base) return true
+  }
+  return false
 }
 
 function parseLocMatch(line: string): { ns: number; ew: number; z: number } | null {
@@ -144,9 +170,12 @@ export function readLatestLocInCurrentZone(logPath: string | undefined): LatestZ
     for (let i = lines.length - 1; i >= 0; i--) {
       foundLoc ??= parseLocMatch(lines[i])
       const entered = parseEnteredZone(lines[i])
-      if (entered) return foundLoc ? { ...foundLoc, rawZone: entered } : null
+      if (entered) {
+        const inDungeonCrawl = detectCrawlForEntry(lines, i, entered)
+        return foundLoc ? { ...foundLoc, rawZone: entered, inDungeonCrawl } : null
+      }
     }
-    return foundLoc ? { ...foundLoc, rawZone: null } : null
+    return foundLoc ? { ...foundLoc, rawZone: null, inDungeonCrawl: false } : null
   } catch {
     return null
   }

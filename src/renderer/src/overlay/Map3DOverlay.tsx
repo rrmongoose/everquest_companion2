@@ -114,7 +114,7 @@ function paintOverlayFrame(a: PaintArgs): void {
     fog: {
       enabled: d.prefs.fogEnabled,
       nodes: d.exploredNodes,
-      radiusId: d.prefs.fogRadius
+      radius: d.prefs.fogRadius
     }
   })
 }
@@ -183,7 +183,7 @@ function useOverlayRenderer(
       fog: {
         enabled: data.prefs.fogEnabled,
         nodes: data.exploredNodes,
-        radiusId: data.prefs.fogRadius
+        radius: data.prefs.fogRadius
       }
     })
     setExploredPct(res.exploredPct)
@@ -237,7 +237,7 @@ export default function Map3DOverlay(): JSX.Element {
   const data = useMap3DOverlayData()
   const { locked, bgAlpha, hovering, patch, toggleLock, capture, dragRegion, noDrag } =
     useOverlayChrome()
-  const [followLoc, setFollowLoc] = useState(true)
+  const followLoc = data.prefs.followLoc
   const hostRef = useRef<HTMLDivElement>(null)
   const size = useContainerSize(hostRef)
   const { glCanvasRef, overlayCanvasRef, camRef, exploredPct, paintFrame } = useOverlayRenderer(
@@ -246,15 +246,27 @@ export default function Map3DOverlay(): JSX.Element {
     size
   )
 
-  const onToggleFollow = (): void => {
-    setFollowLoc((prev) => {
-      const next = !prev
-      if (next && camRef.current && data.locMarker && data.mapData) {
-        camRef.current = focusCamera3D(camRef.current, mapFromLoc(data.locMarker), data.mapData.bounds)
-      }
-      return next
-    })
+  const onCenterOnMe = (): void => {
+    data.patchPrefs({ followLoc: true })
+    if (camRef.current && data.locMarker && data.mapData) {
+      camRef.current = focusCamera3D(camRef.current, mapFromLoc(data.locMarker), data.mapData.bounds)
+      paintFrame()
+    }
   }
+
+  const onToggleFollow = (): void => {
+    const next = !followLoc
+    data.patchPrefs({ followLoc: next })
+    if (next && camRef.current && data.locMarker && data.mapData) {
+      camRef.current = focusCamera3D(camRef.current, mapFromLoc(data.locMarker), data.mapData.bounds)
+      paintFrame()
+    }
+  }
+
+  const tailParts: string[] = []
+  if (data.prefs.crawlMode) tailParts.push('CRAWL')
+  if (data.prefs.fogEnabled) tailParts.push(`${String(exploredPct)}%`)
+  if (data.locMarker) tailParts.push(formatLoc(data.locMarker))
 
   return (
     <div
@@ -277,20 +289,14 @@ export default function Map3DOverlay(): JSX.Element {
         tag="3D"
         title={data.zoneTitle}
         titleColor={ACCENT}
-        tail={
-          data.prefs.fogEnabled
-            ? `${String(exploredPct)}%${data.locMarker ? ` · ${formatLoc(data.locMarker)}` : ''}`
-            : data.locMarker
-              ? formatLoc(data.locMarker)
-              : undefined
-        }
+        tail={tailParts.length > 0 ? tailParts.join(' · ') : undefined}
         iconAccentBg={ACCENT_BG}
         chrome={{ locked, hovering, dragRegion, noDrag, toggleLock, capture }}
       />
       <Map3DOverlayViewport
         locked={locked}
         data={data}
-        onSetFollow={setFollowLoc}
+        onSetFollow={(v) => data.patchPrefs({ followLoc: v })}
         camRef={camRef}
         paintFrame={paintFrame}
         hostRef={hostRef}
@@ -301,14 +307,16 @@ export default function Map3DOverlay(): JSX.Element {
       {!locked && (
         <Map3DOverlayControls
           prefs={data.prefs}
-          followLoc={followLoc}
+          hasLoc={data.locMarker !== null}
           trailCount={data.locTrail.length}
           exploredPct={exploredPct}
           bgAlpha={bgAlpha}
           patchChrome={patch}
           noDrag={noDrag}
           onPatchPrefs={data.patchPrefs}
+          onToggleCrawlMode={() => data.setCrawlMode(!data.prefs.crawlMode)}
           onToggleFollow={onToggleFollow}
+          onCenterOnMe={onCenterOnMe}
           onResetNorth={() => {
             if (!camRef.current) return
             camRef.current = { ...camRef.current, yaw: 0, pitch: 0.78 }
@@ -316,7 +324,7 @@ export default function Map3DOverlay(): JSX.Element {
           }}
           onFit={() => {
             if (!data.mapData) return
-            setFollowLoc(false)
+            data.patchPrefs({ followLoc: false })
             camRef.current = fitCamera3D(data.mapData.bounds)
             paintFrame()
           }}

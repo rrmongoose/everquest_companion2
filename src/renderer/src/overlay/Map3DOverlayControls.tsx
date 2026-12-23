@@ -9,7 +9,7 @@ import {
   type Map3DPrefs,
   type TrailDotSize
 } from '../features/maps/map3dPrefs'
-import { FOG_RADIUS_PRESETS, type FogRadiusId } from '../features/maps/mapCrawl'
+import { FOG_RADIUS_MAX, FOG_RADIUS_MIN, FOG_RADIUS_STEP } from '../features/maps/mapCrawl'
 import { BgAlphaSlider } from './BgAlphaSlider'
 import type { OverlayChrome } from './useOverlayChrome'
 
@@ -32,39 +32,40 @@ function pillStyle(active: boolean): CSSProperties {
 
 export interface Map3DOverlayControlsProps {
   prefs: Map3DPrefs
-  followLoc: boolean
+  hasLoc: boolean
   trailCount: number
   exploredPct: number
   bgAlpha: number
   patchChrome: OverlayChrome['patch']
   noDrag: CSSProperties
   onPatchPrefs: (patch: Partial<Map3DPrefs>) => void
+  onToggleCrawlMode: () => void
   onToggleFollow: () => void
+  onCenterOnMe: () => void
   onResetNorth: () => void
   onFit: () => void
   onClearTrail: () => void
   onResetFog: () => void
 }
 
-function nextFogRadius(cur: FogRadiusId): FogRadiusId {
-  const idx = FOG_RADIUS_PRESETS.findIndex((r) => r.id === cur)
-  return FOG_RADIUS_PRESETS[(idx + 1) % FOG_RADIUS_PRESETS.length].id
-}
-
 function CrawlRow({
   prefs,
   exploredPct,
   onPatchPrefs,
+  onToggleCrawlMode,
   onResetFog
 }: {
   prefs: Map3DPrefs
   exploredPct: number
   onPatchPrefs: (patch: Partial<Map3DPrefs>) => void
+  onToggleCrawlMode: () => void
   onResetFog: () => void
 }): JSX.Element {
-  const rad = FOG_RADIUS_PRESETS.find((r) => r.id === prefs.fogRadius) ?? FOG_RADIUS_PRESETS[1]
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexWrap: 'wrap' }}>
+      <button type="button" style={pillStyle(prefs.crawlMode)} onClick={onToggleCrawlMode}>
+        {prefs.crawlMode ? 'Crawl: ON' : 'Crawl Mode'}
+      </button>
       <button
         type="button"
         style={pillStyle(prefs.hideNameds)}
@@ -81,14 +82,21 @@ function CrawlRow({
       </button>
       {prefs.fogEnabled && (
         <>
-          <button
-            type="button"
-            style={pillStyle(false)}
-            title="Cycle fog reveal radius"
-            onClick={() => onPatchPrefs({ fogRadius: nextFogRadius(prefs.fogRadius) })}
-          >
-            Fog: {rad.label}
-          </button>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+            <input
+              type="range"
+              aria-label="Fog reveal radius"
+              min={FOG_RADIUS_MIN}
+              max={FOG_RADIUS_MAX}
+              step={FOG_RADIUS_STEP}
+              value={prefs.fogRadius}
+              onChange={(e) => onPatchPrefs({ fogRadius: Number(e.target.value) })}
+              style={{ width: 68, accentColor: ACCENT, height: 4 }}
+            />
+            <span style={{ fontVariantNumeric: 'tabular-nums', minWidth: 26 }}>
+              {String(prefs.fogRadius)}u
+            </span>
+          </span>
           <button type="button" style={pillStyle(false)} onClick={onResetFog}>
             Reset fog
           </button>
@@ -158,9 +166,14 @@ export default function Map3DOverlayControls(p: Map3DOverlayControlsProps): JSX.
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexWrap: 'wrap' }}>
-        <button type="button" style={pillStyle(p.followLoc)} onClick={p.onToggleFollow}>
-          {p.followLoc ? 'Follow: ON' : 'Follow: OFF'}
+        <button type="button" style={pillStyle(prefs.followLoc)} onClick={p.onToggleFollow}>
+          {prefs.followLoc ? 'Follow: ON' : 'Follow: OFF'}
         </button>
+        {p.hasLoc && (
+          <button type="button" style={pillStyle(false)} onClick={p.onCenterOnMe}>
+            Center
+          </button>
+        )}
         <button
           type="button"
           style={pillStyle(prefs.colorMode === 'elevation')}
@@ -225,6 +238,7 @@ export default function Map3DOverlayControls(p: Map3DOverlayControlsProps): JSX.
         prefs={prefs}
         exploredPct={p.exploredPct}
         onPatchPrefs={onPatchPrefs}
+        onToggleCrawlMode={p.onToggleCrawlMode}
         onResetFog={p.onResetFog}
       />
     </div>

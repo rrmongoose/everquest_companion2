@@ -3,7 +3,7 @@
 // ============================================================================
 
 import type { Map3DColorMode } from './map3dWebgl'
-import type { FogRadiusId } from './mapCrawl'
+import { clampFogRadius, FOG_RADIUS_DEFAULT } from './mapCrawl'
 
 export type TrailDotSize = 'sm' | 'md' | 'lg' | 'xl'
 
@@ -44,9 +44,11 @@ export interface Map3DPrefs {
   trailEnabled: boolean
   trailColorId: string
   trailSize: TrailDotSize
+  crawlMode: boolean
   hideNameds: boolean
   fogEnabled: boolean
-  fogRadius: FogRadiusId
+  fogRadius: number
+  followLoc: boolean
 }
 
 const STORAGE_KEY = 'eq.maps.3dPrefs.v1'
@@ -58,9 +60,11 @@ export const DEFAULT_MAP3D_PREFS: Map3DPrefs = {
   trailEnabled: true,
   trailColorId: 'cyan',
   trailSize: 'md',
+  crawlMode: false,
   hideNameds: false,
   fogEnabled: false,
-  fogRadius: 'md'
+  fogRadius: FOG_RADIUS_DEFAULT,
+  followLoc: true
 }
 
 export function resolveTrailColor(id: string): TrailColorPreset {
@@ -75,8 +79,14 @@ function isValidSize(v: unknown): v is TrailDotSize {
   return v === 'sm' || v === 'md' || v === 'lg' || v === 'xl'
 }
 
-function isValidFogRadius(v: unknown): v is FogRadiusId {
-  return v === 'sm' || v === 'md' || v === 'lg'
+/** Toggle Dungeon Crawl preset cleanly: ON enables Fog + hides base nameds; OFF disables both. */
+export function applyCrawlModePreset(prefs: Map3DPrefs, active: boolean): Map3DPrefs {
+  return {
+    ...prefs,
+    crawlMode: active,
+    fogEnabled: active,
+    hideNameds: active
+  }
 }
 
 export function loadMap3DPrefs(): Map3DPrefs {
@@ -91,9 +101,11 @@ export function loadMap3DPrefs(): Map3DPrefs {
       trailEnabled: p.trailEnabled !== false,
       trailColorId: typeof p.trailColorId === 'string' ? p.trailColorId : 'cyan',
       trailSize: isValidSize(p.trailSize) ? p.trailSize : 'md',
+      crawlMode: p.crawlMode === true,
       hideNameds: p.hideNameds === true,
       fogEnabled: p.fogEnabled === true,
-      fogRadius: isValidFogRadius(p.fogRadius) ? p.fogRadius : 'md'
+      fogRadius: clampFogRadius(p.fogRadius),
+      followLoc: p.followLoc !== false
     }
   } catch {
     return DEFAULT_MAP3D_PREFS

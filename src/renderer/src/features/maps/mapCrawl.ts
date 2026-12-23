@@ -14,25 +14,102 @@ export interface ExploredNode {
   z: number
 }
 
-export type FogRadiusId = 'sm' | 'md' | 'lg'
+export const FOG_RADIUS_MIN = 20
+export const FOG_RADIUS_MAX = 250
+export const FOG_RADIUS_STEP = 5
+export const FOG_RADIUS_DEFAULT = 65
 
 export interface FogRadiusSpec {
-  id: FogRadiusId
-  label: string
   /** Horizontal reveal radius in EQ map units. */
   xyRadius: number
   /** Vertical Z half-height so upper floors do not reveal lower floors. */
   zHalfHeight: number
 }
 
-export const FOG_RADIUS_PRESETS: readonly FogRadiusSpec[] = [
-  { id: 'sm', label: 'S', xyRadius: 110, zHalfHeight: 38 },
-  { id: 'md', label: 'M', xyRadius: 175, zHalfHeight: 52 },
-  { id: 'lg', label: 'L', xyRadius: 260, zHalfHeight: 68 }
-]
+/** Clamp a numeric fog radius (or migrate legacy 'sm'/'md'/'lg' presets) into [20, 250]. */
+export function clampFogRadius(raw: unknown): number {
+  if (raw === 'sm') return 55
+  if (raw === 'md') return FOG_RADIUS_DEFAULT
+  if (raw === 'lg') return 140
+  if (typeof raw !== 'number' || !Number.isFinite(raw)) return FOG_RADIUS_DEFAULT
+  const snapped = Math.round(raw / FOG_RADIUS_STEP) * FOG_RADIUS_STEP
+  return Math.min(FOG_RADIUS_MAX, Math.max(FOG_RADIUS_MIN, snapped))
+}
 
-export function resolveFogRadius(id: FogRadiusId): FogRadiusSpec {
-  return FOG_RADIUS_PRESETS.find((p) => p.id === id) ?? FOG_RADIUS_PRESETS[1]
+export function resolveFogRadius(radius: number): FogRadiusSpec {
+  const xyRadius = clampFogRadius(radius)
+  return {
+    xyRadius,
+    zHalfHeight: Math.max(14, Math.round(xyRadius * 0.35))
+  }
+}
+
+// ---- Dungeon Crawl log detector (verified against live EQ Legends logs) ----
+
+const INSTANCE_CREATE_RE = /Player\s+\S+\s+creating instance\s+(.+?)\s+\d+\./i
+const INSTANCE_AVAIL_RE = /^.+?\s+is now available to you\./i
+const SOLO_GROUP_TAG_RE = /\s-\s*(?:Solo|Group)\b/i
+const REMOVED_FROM_RE = /\bhas been removed from\s+(.+?)\./i
+const ENTERED_ZONE_RE = /You have entered (.+?)\./
+const NON_ZONE_MSG_RE = /^(?:an area where|a pvp|a non-pvp|the arena|an? safe)/i
+
+export type CrawlLogSignal =
+  | { kind: 'crawl-armed'; zone: string }
+  | { kind: 'non-crawl-armed' }
+  | { kind: 'entered'; zone: string; isSoloOrGroup: boolean; hasTier: boolean }
+  | { kind: 'removed' }
+
+/** Classify one raw EQ log line for Dungeon Crawl lifecycle detection. */
+export function parseCrawlLogLine(raw: string): CrawlLogSignal | null {
+  const stripped = raw.replace(/^\[[^\]]+\]\s*/, '').trim()
+  if (!stripped) return null
+  const cm = INSTANCE_CREATE_RE.exec(stripped)
+  if (cm) return { kind: 'crawl-armed', zone: cm[1].trim() }
+  if (INSTANCE_AVAIL_RE.test(stripped)) {
+    if (SOLO_GROUP_TAG_RE.test(stripped)) return { kind: 'non-crawl-armed' }
+    const z = stripped.replace(/\s+is now available to you\.$/i, '').trim()
+    return z ? { kind: 'crawl-armed', zone: z } : null
+  }
+  if (REMOVED_FROM_RE.test(stripped)) return { kind: 'removed' }
+  const em = ENTERED_ZONE_RE.exec(stripped)
+  if (em) {
+    const z = em[1].trim()
+    if (!z || NON_ZONE_MSG_RE.test(z)) return null
+    return {
+      kind: 'entered',
+      zone: z,
+      isSoloOrGroup: SOLO_GROUP_TAG_RE.test(z),
+      hasTier: /\s+\d+\s*\([^)]+\)\s*$/.test(z)
+    }
+  }
+  return null
+}
+
+/**
+ * Determine whether the most recent zone entry in a chronological array of log lines
+ * entered a Dungeon Crawl instance (true) vs open world / Solo / Group instance (false).
+ */
+export function detectActiveDungeonCrawl(lines: readonly string[]): boolean {
+  let armedZone: string | null = null
+  let inCrawl = false
+  for (const line of lines) {
+    const sig = parseCrawlLogLine(line)
+    if (!sig) continue
+    if (sig.kind === 'crawl-armed') {
+      armedZone = sig.zone.toLowerCase()
+    } else if (sig.kind === 'non-crawl-armed') {
+      armedZone = null
+    } else if (sig.kind === 'removed') {
+      armedZone = null
+      inCrawl = false
+    } else if (sig.kind === 'entered') {
+      const base = sig.zone.replace(/\s+\d+\s*\([^)]+\)\s*$/, '').trim().toLowerCase()
+      const matchesArmed = armedZone !== null && base === armedZone
+      inCrawl = !sig.isSoloOrGroup && sig.hasTier && matchesArmed
+      armedZone = null
+    }
+  }
+  return inCrawl
 }
 
 // ---- Named-mob label classifier (Brewall + default pack conventions) ----

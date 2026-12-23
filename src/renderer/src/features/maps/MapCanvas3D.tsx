@@ -26,7 +26,7 @@ import {
 } from './map3dMath'
 import Map3DHud from './Map3DHud'
 import { renderOverlay3D } from './map3dOverlay'
-import { loadMap3DPrefs, saveMap3DPrefs, type Map3DPrefs } from './map3dPrefs'
+import { applyCrawlModePreset, loadMap3DPrefs, saveMap3DPrefs, type Map3DPrefs } from './map3dPrefs'
 import {
   drawWebGl3D,
   initWebGl3D,
@@ -34,6 +34,7 @@ import {
   type FogRenderState,
   type WebGl3DContext
 } from './map3dWebgl'
+import { useAutoCrawl } from './useAutoCrawl'
 import { useZoneFog } from './useZoneFog'
 import type { PlacedPin } from './mobPins'
 
@@ -62,6 +63,29 @@ interface RenderLoopArgs {
   props: MapCanvas3DProps
 }
 
+function glideTowardLoc(cam: Camera3D, loc: EqLoc): void {
+  const m = mapFromLoc(loc)
+  const dx = m.x - cam.tx
+  const dy = m.y - cam.ty
+  const dz = m.z - cam.tz
+  if (dx * dx + dy * dy + dz * dz < 0.25) {
+    cam.tx = m.x
+    cam.ty = m.y
+    cam.tz = m.z
+    return
+  }
+  cam.tx += dx * 0.22
+  cam.ty += dy * 0.22
+  cam.tz += dz * 0.22
+}
+
+function syncBackingSize(canvas: HTMLCanvasElement, pw: number, ph: number): void {
+  if (canvas.width !== pw || canvas.height !== ph) {
+    canvas.width = pw
+    canvas.height = ph
+  }
+}
+
 function use3DRenderLoop(a: RenderLoopArgs): void {
   const { glCanvasRef, overlayCanvasRef, glCtxRef, camRef, pingStartRef, size, prefs, fog, props } = a
   const { data, layers, zBand, pins, selectedPinId, locMarker, locTrail } = props
@@ -72,17 +96,12 @@ function use3DRenderLoop(a: RenderLoopArgs): void {
       const ovCanvas = overlayCanvasRef.current
       const glCtx = glCtxRef.current
       if (glCanvas && ovCanvas && glCtx) {
+        if (prefs.followLoc && locMarker) glideTowardLoc(camRef.current, locMarker)
         const dpr = window.devicePixelRatio || 1
         const pw = Math.max(1, Math.round(size.w * dpr))
         const ph = Math.max(1, Math.round(size.h * dpr))
-        if (glCanvas.width !== pw || glCanvas.height !== ph) {
-          glCanvas.width = pw
-          glCanvas.height = ph
-        }
-        if (ovCanvas.width !== pw || ovCanvas.height !== ph) {
-          ovCanvas.width = pw
-          ovCanvas.height = ph
-        }
+        syncBackingSize(glCanvas, pw, ph)
+        syncBackingSize(ovCanvas, pw, ph)
         const activeBand: readonly [number, number] | null =
           prefs.highlightLocFloor && locMarker ? [locMarker.z - 35, locMarker.z + 35] : zBand
         const mvp = buildMvp3D({ cam: camRef.current, zScale: prefs.zScale, width: size.w, height: size.h, bounds: data.bounds })
@@ -104,11 +123,7 @@ function use3DRenderLoop(a: RenderLoopArgs): void {
             selectedPinId,
             locMarker,
             locTrail,
-            trailStyle: {
-              enabled: prefs.trailEnabled,
-              colorId: prefs.trailColorId,
-              size: prefs.trailSize
-            },
+            trailStyle: { enabled: prefs.trailEnabled, colorId: prefs.trailColorId, size: prefs.trailSize },
             pingAgeMs: Date.now() - pingStartRef.current,
             zBand: activeBand,
             hideNameds: prefs.hideNameds,
@@ -126,7 +141,8 @@ function use3DRenderLoop(a: RenderLoopArgs): void {
 function use3DInteractions(
   camRef: React.MutableRefObject<Camera3D>,
   bounds: MapData['bounds'],
-  viewportH: number
+  viewportH: number,
+  onPanStart: () => void
 ): {
   onPointerDown: (e: PointerEvent<HTMLDivElement>) => void
   onPointerMove: (e: PointerEvent<HTMLDivElement>) => void
@@ -134,10 +150,15 @@ function use3DInteractions(
   onWheel: (e: WheelEvent<HTMLDivElement>) => void
 } {
   const dragRef = useRef<{ mode: 'orbit' | 'pan'; x: number; y: number } | null>(null)
-  const onPointerDown = useCallback((e: PointerEvent<HTMLDivElement>) => {
-    e.currentTarget.setPointerCapture(e.pointerId)
-    dragRef.current = { mode: e.button === 2 || e.shiftKey ? 'pan' : 'orbit', x: e.clientX, y: e.clientY }
-  }, [])
+  const onPointerDown = useCallback(
+    (e: PointerEvent<HTMLDivElement>) => {
+      e.currentTarget.setPointerCapture(e.pointerId)
+      const isPan = e.button === 2 || e.shiftKey
+      if (isPan) onPanStart()
+      dragRef.current = { mode: isPan ? 'pan' : 'orbit', x: e.clientX, y: e.clientY }
+    },
+    [onPanStart]
+  )
   const onPointerMove = useCallback(
     (e: PointerEvent<HTMLDivElement>) => {
       const drag = dragRef.current
@@ -181,7 +202,11 @@ function useElementSize(ref: React.RefObject<HTMLDivElement | null>): { w: numbe
   return size
 }
 
-function useSyncedMap3DPrefs(): [Map3DPrefs, (patch: Partial<Map3DPrefs>) => void] {
+function useSyncedMap3DPrefs(): {
+  prefs: Map3DPrefs
+  patchPrefs: (patch: Partial<Map3DPrefs>) => void
+  setCrawlMode: (active: boolean) => void
+} {
   const [prefs, setPrefs] = useState<Map3DPrefs>(loadMap3DPrefs)
   useEffect(() => {
     const onStorage = (): void => setPrefs(loadMap3DPrefs())
@@ -195,7 +220,35 @@ function useSyncedMap3DPrefs(): [Map3DPrefs, (patch: Partial<Map3DPrefs>) => voi
       return next
     })
   }, [])
-  return [prefs, patchPrefs]
+  const setCrawlMode = useCallback((active: boolean) => {
+    setPrefs((prev) => {
+      const next = applyCrawlModePreset(prev, active)
+      saveMap3DPrefs(next)
+      return next
+    })
+  }, [])
+  return { prefs, patchPrefs, setCrawlMode }
+}
+
+function useInitialCrawlSync(
+  zone: string,
+  setCrawlMode: (active: boolean) => void,
+  resetFog: () => void
+): void {
+  useAutoCrawl({
+    onLine: window.eq.onLine,
+    onCrawlTransition: (inCrawl, isFresh) => {
+      setCrawlMode(inCrawl)
+      if (inCrawl && isFresh) resetFog()
+    }
+  })
+  useEffect(() => {
+    let alive = true
+    void window.eq.mapsLatestLoc().then((latest) => {
+      if (alive && latest?.inDungeonCrawl) setCrawlMode(true)
+    })
+    return () => { alive = false }
+  }, [zone, setCrawlMode])
 }
 
 export default function MapCanvas3D(props: MapCanvas3DProps): JSX.Element {
@@ -208,22 +261,24 @@ export default function MapCanvas3D(props: MapCanvas3DProps): JSX.Element {
   const pingStartRef = useRef<number>(Date.now())
 
   const size = useElementSize(hostRef)
-  const [prefs, patchPrefs] = useSyncedMap3DPrefs()
+  const { prefs, patchPrefs, setCrawlMode } = useSyncedMap3DPrefs()
   const [glFailed, setGlFailed] = useState(false)
   const [exploredPct, setExploredPct] = useState(0)
   const zoneFog = useZoneFog(data.zone, locMarker, locTrail)
   const fog = useMemo<FogRenderState>(
-    () => ({ enabled: prefs.fogEnabled, nodes: zoneFog.nodes, radiusId: prefs.fogRadius }),
+    () => ({ enabled: prefs.fogEnabled, nodes: zoneFog.nodes, radius: prefs.fogRadius }),
     [prefs.fogEnabled, zoneFog.nodes, prefs.fogRadius]
   )
+
+  useInitialCrawlSync(data.zone, setCrawlMode, zoneFog.resetFog)
 
   useEffect(() => { camRef.current = fitCamera3D(data.bounds) }, [data.zone, data.bounds])
 
   useEffect(() => {
     if (!locMarker) return
     pingStartRef.current = Date.now()
-    camRef.current = focusCamera3D(camRef.current, mapFromLoc(locMarker), data.bounds)
-  }, [pingNonce, locMarker, data.bounds])
+    if (prefs.followLoc) camRef.current = focusCamera3D(camRef.current, mapFromLoc(locMarker), data.bounds)
+  }, [pingNonce, locMarker, data.bounds, prefs.followLoc])
 
   useEffect(() => {
     if (!selectedAt) return
@@ -247,7 +302,8 @@ export default function MapCanvas3D(props: MapCanvas3DProps): JSX.Element {
   }, [data.lines, data.bounds, layers, prefs.colorMode, fog])
 
   use3DRenderLoop({ glCanvasRef, overlayCanvasRef, glCtxRef, camRef, pingStartRef, size, prefs, fog, props })
-  const handlers = use3DInteractions(camRef, data.bounds, size.h)
+  const onPanStart = useCallback(() => patchPrefs({ followLoc: false }), [patchPrefs])
+  const handlers = use3DInteractions(camRef, data.bounds, size.h, onPanStart)
 
   return (
     <Box
@@ -282,10 +338,15 @@ export default function MapCanvas3D(props: MapCanvas3DProps): JSX.Element {
             trailCount={locTrail.length}
             exploredPct={exploredPct}
             onPatchPrefs={patchPrefs}
+            onToggleCrawlMode={() => setCrawlMode(!prefs.crawlMode)}
             onResetNorth={() => { camRef.current = { ...camRef.current, yaw: 0 } }}
-            onFit={() => { camRef.current = fitCamera3D(data.bounds) }}
-            onFlyToLoc={() => {
+            onFit={() => {
+              patchPrefs({ followLoc: false })
+              camRef.current = fitCamera3D(data.bounds)
+            }}
+            onCenterOnMe={() => {
               if (!locMarker) return
+              patchPrefs({ followLoc: true })
               pingStartRef.current = Date.now()
               camRef.current = focusCamera3D(camRef.current, mapFromLoc(locMarker), data.bounds)
             }}

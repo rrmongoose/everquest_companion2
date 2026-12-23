@@ -9,8 +9,9 @@ import type { CharacterSnap } from '@shared/types'
 import { zoneShortName } from '@shared/zones'
 import type { EqLoc } from '../features/maps/mapGeometry'
 import { parseLiveLocLogLine } from '../features/maps/map3dMath'
-import { loadMap3DPrefs, saveMap3DPrefs, type Map3DPrefs } from '../features/maps/map3dPrefs'
+import { applyCrawlModePreset, loadMap3DPrefs, saveMap3DPrefs, type Map3DPrefs } from '../features/maps/map3dPrefs'
 import type { ExploredNode } from '../features/maps/mapCrawl'
+import { useAutoCrawl } from '../features/maps/useAutoCrawl'
 import { useZoneFog } from '../features/maps/useZoneFog'
 import { loadPackPrefs } from '../features/maps/useMapData'
 import { useOverlayModule } from './useOverlayModule'
@@ -49,12 +50,17 @@ export interface Map3DOverlayData {
   pingTs: number
   prefs: Map3DPrefs
   patchPrefs: (patch: Partial<Map3DPrefs>) => void
+  setCrawlMode: (active: boolean) => void
   clearTrail: () => void
   exploredNodes: readonly ExploredNode[]
   resetFog: () => void
 }
 
-function useOverlayMap3DPrefs(): [Map3DPrefs, (patch: Partial<Map3DPrefs>) => void] {
+function useOverlayMap3DPrefs(): {
+  prefs: Map3DPrefs
+  patchPrefs: (patch: Partial<Map3DPrefs>) => void
+  setCrawlMode: (active: boolean) => void
+} {
   const [prefs, setPrefs] = useState<Map3DPrefs>(() => loadMap3DPrefs())
   useEffect(() => {
     const onStorage = (): void => setPrefs(loadMap3DPrefs())
@@ -68,7 +74,14 @@ function useOverlayMap3DPrefs(): [Map3DPrefs, (patch: Partial<Map3DPrefs>) => vo
       return next
     })
   }, [])
-  return [prefs, patchPrefs]
+  const setCrawlMode = useCallback((active: boolean) => {
+    setPrefs((prev) => {
+      const next = applyCrawlModePreset(prev, active)
+      saveMap3DPrefs(next)
+      return next
+    })
+  }, [])
+  return { prefs, patchPrefs, setCrawlMode }
 }
 
 export function useMap3DOverlayData(): Map3DOverlayData {
@@ -79,12 +92,20 @@ export function useMap3DOverlayData(): Map3DOverlayData {
   const [locMarker, setLocMarker] = useState<EqLoc | null>(null)
   const [locTrail, setLocTrail] = useState<EqLoc[]>([])
   const [pingTs, setPingTs] = useState<number>(() => Date.now())
-  const [prefs, patchPrefs] = useOverlayMap3DPrefs()
+  const { prefs, patchPrefs, setCrawlMode } = useOverlayMap3DPrefs()
 
   const rawZone = liveZoneRaw ?? charSnap.zone
   const zoneShort = rawZone ? zoneShortName(rawZone) : null
   const zoneTitle = rawZone ?? '3D Map'
   const zoneFog = useZoneFog(zoneShort, locMarker, locTrail)
+
+  useAutoCrawl({
+    onLine: window.eqOverlay.onLine,
+    onCrawlTransition: (inCrawl, isFresh) => {
+      setCrawlMode(inCrawl)
+      if (inCrawl && isFresh) zoneFog.resetFog()
+    }
+  })
 
   useEffect(() => {
     if (charSnap.zone) setLiveZoneRaw(charSnap.zone)
@@ -124,6 +145,7 @@ export function useMap3DOverlayData(): Map3DOverlayData {
     void window.eqOverlay.mapsLatestLoc().then((latest) => {
       if (!alive || !latest) return
       if (latest.rawZone && !rawZone) setLiveZoneRaw(latest.rawZone)
+      if (latest.inDungeonCrawl) setCrawlMode(true)
       const latestShort = latest.rawZone ? zoneShortName(latest.rawZone) : null
       if (zoneShort && latestShort && latestShort !== zoneShort) return
       const seeded: EqLoc = { ns: latest.ns, ew: latest.ew, z: latest.z }
@@ -134,7 +156,7 @@ export function useMap3DOverlayData(): Map3DOverlayData {
     return () => {
       alive = false
     }
-  }, [zoneShort, rawZone])
+  }, [zoneShort, rawZone, setCrawlMode])
 
   // Live EOF log tail listener for instant /loc beacon & zone transitions.
   useEffect(() => {
@@ -166,6 +188,7 @@ export function useMap3DOverlayData(): Map3DOverlayData {
     pingTs,
     prefs,
     patchPrefs,
+    setCrawlMode,
     clearTrail,
     exploredNodes: zoneFog.nodes,
     resetFog: zoneFog.resetFog

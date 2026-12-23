@@ -20,6 +20,11 @@ export const missionsApi = {
   missionZones: (): Promise<string[]> => ipcRenderer.invoke(IPC.missionZones),
   missionTravelContext: (): Promise<MissionTravelContext> =>
     ipcRenderer.invoke(IPC.missionTravelContext),
-  mapsLatestLoc: (): Promise<{ ns: number; ew: number; z: number; rawZone: string | null } | null> =>
-    ipcRenderer.invoke(IPC.mapsLatestLoc)
+  mapsLatestLoc: (): Promise<{
+    ns: number
+    ew: number
+    z: number
+    rawZone: string | null
+    inDungeonCrawl: boolean
+  } | null> => ipcRenderer.invoke(IPC.mapsLatestLoc)
 }

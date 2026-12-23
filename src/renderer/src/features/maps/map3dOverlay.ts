@@ -103,7 +103,7 @@ function drawLabels(p: Overlay3DParams): void {
   const taken = new Set<string>()
   const fogCtx = fog?.enabled
     ? (() => {
-        const spec = resolveFogRadius(fog.radiusId)
+        const spec = resolveFogRadius(fog.radius)
         return { spec, box: computeFogBounds(fog.nodes, spec) }
       })()
     : null

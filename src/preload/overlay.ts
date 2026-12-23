@@ -401,8 +401,13 @@ const overlayApi = {
   mapsGet: (zone: ZoneShort, prefs?: MapPackPrefs): Promise<MapGetResult> =>
     ipcRenderer.invoke(IPC.mapsGet, zone, prefs),
   /** Read the character's latest /loc in the current zone (seeds 3D Map overlay beacon). */
-  mapsLatestLoc: (): Promise<{ ns: number; ew: number; z: number; rawZone: string | null } | null> =>
-    ipcRenderer.invoke(IPC.mapsLatestLoc),
+  mapsLatestLoc: (): Promise<{
+    ns: number
+    ew: number
+    z: number
+    rawZone: string | null
+    inDungeonCrawl: boolean
+  } | null> => ipcRenderer.invoke(IPC.mapsLatestLoc),
   /** Live EOF log lines pushed to the 3D Map overlay for real-time /loc tracking. */
   onLine: (cb: (line: LogLine) => void): (() => void) => {
     const listener = (_e: unknown, line: LogLine): void => cb(line)

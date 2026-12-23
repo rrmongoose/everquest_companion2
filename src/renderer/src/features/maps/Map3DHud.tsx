@@ -1,17 +1,18 @@
 // features/maps/Map3DHud.tsx — floating 3D map & configurable breadcrumb trail HUD.
 
 import type { JSX } from 'react'
-import { Box, Button, Chip, Paper, Stack, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material'
+import { Box, Button, Chip, Paper, Slider, Stack, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material'
 import ExploreIcon from '@mui/icons-material/Explore'
 import MyLocationIcon from '@mui/icons-material/MyLocation'
 import PictureInPictureAltIcon from '@mui/icons-material/PictureInPictureAlt'
 import {
   TRAIL_COLOR_PRESETS,
   TRAIL_SIZE_PRESETS,
+  applyCrawlModePreset,
   type Map3DPrefs,
   type TrailDotSize
 } from './map3dPrefs'
-import { FOG_RADIUS_PRESETS, type FogRadiusId } from './mapCrawl'
+import { FOG_RADIUS_MAX, FOG_RADIUS_MIN, FOG_RADIUS_STEP } from './mapCrawl'
 import type { Map3DColorMode } from './map3dWebgl'
 
 export interface Map3DHudProps {
@@ -20,9 +21,10 @@ export interface Map3DHudProps {
   trailCount: number
   exploredPct: number
   onPatchPrefs: (patch: Partial<Map3DPrefs>) => void
+  onToggleCrawlMode: () => void
   onResetNorth: () => void
   onFit: () => void
-  onFlyToLoc: () => void
+  onCenterOnMe: () => void
   onClearTrail: () => void
   onResetFog: () => void
 }
@@ -100,19 +102,30 @@ function CrawlControlsRow({
   prefs,
   exploredPct,
   onPatchPrefs,
+  onToggleCrawlMode,
   onResetFog
 }: {
   prefs: Map3DPrefs
   exploredPct: number
   onPatchPrefs: (patch: Partial<Map3DPrefs>) => void
+  onToggleCrawlMode: () => void
   onResetFog: () => void
 }): JSX.Element {
   return (
     <Stack direction="row" spacing={0.75} alignItems="center" flexWrap="wrap" useFlexGap>
       <Chip
         size="small"
+        data-testid="map3d-crawl-mode"
+        label={prefs.crawlMode ? 'Crawl Mode: ON' : 'Crawl Mode'}
+        color={prefs.crawlMode ? 'success' : 'default'}
+        variant={prefs.crawlMode ? 'filled' : 'outlined'}
+        onClick={onToggleCrawlMode}
+        sx={{ height: 22, fontSize: 11 }}
+      />
+      <Chip
+        size="small"
         data-testid="map3d-hide-nameds"
-        label={prefs.hideNameds ? 'Nameds: HIDDEN' : 'Hide Nameds'}
+        label={prefs.hideNameds ? 'Base Nameds: OFF' : 'Hide Base Nameds'}
         color={prefs.hideNameds ? 'warning' : 'default'}
         variant={prefs.hideNameds ? 'filled' : 'outlined'}
         onClick={() => onPatchPrefs({ hideNameds: !prefs.hideNameds })}
@@ -121,7 +134,7 @@ function CrawlControlsRow({
       <Chip
         size="small"
         data-testid="map3d-fog-toggle"
-        label={prefs.fogEnabled ? `Fog: ON (${String(exploredPct)}%)` : 'Fog of War: OFF'}
+        label={prefs.fogEnabled ? `Fog: ON (${String(exploredPct)}%)` : 'Fog: OFF'}
         color={prefs.fogEnabled ? 'secondary' : 'default'}
         variant={prefs.fogEnabled ? 'filled' : 'outlined'}
         onClick={() => onPatchPrefs({ fogEnabled: !prefs.fogEnabled })}
@@ -129,23 +142,98 @@ function CrawlControlsRow({
       />
       {prefs.fogEnabled && (
         <>
-          <ToggleButtonGroup
-            size="small"
-            exclusive
-            value={prefs.fogRadius}
-            onChange={(_e, v: FogRadiusId | null) => {
-              if (v) onPatchPrefs({ fogRadius: v })
-            }}
-          >
-            {FOG_RADIUS_PRESETS.map((r) => (
-              <ToggleButton key={r.id} value={r.id} sx={{ py: 0.15, px: 0.7, fontSize: 11 }}>
-                {r.label}
-              </ToggleButton>
-            ))}
-          </ToggleButtonGroup>
+          <Stack direction="row" spacing={0.75} alignItems="center" sx={{ minWidth: 145 }}>
+            <Box sx={{ width: 92, display: 'flex', alignItems: 'center' }}>
+              <Slider
+                size="small"
+                min={FOG_RADIUS_MIN}
+                max={FOG_RADIUS_MAX}
+                step={FOG_RADIUS_STEP}
+                value={prefs.fogRadius}
+                aria-label="Fog reveal radius"
+                onChange={(_e, v) => {
+                  if (typeof v === 'number') onPatchPrefs({ fogRadius: v })
+                }}
+              />
+            </Box>
+            <Typography variant="caption" color="text.secondary" sx={{ fontSize: 11, fontVariantNumeric: 'tabular-nums', minWidth: 34 }}>
+              {String(prefs.fogRadius)}u
+            </Typography>
+          </Stack>
           <Button size="small" variant="text" color="warning" onClick={onResetFog} sx={{ py: 0.15, fontSize: 11 }}>
             Reset fog
           </Button>
+        </>
+      )}
+    </Stack>
+  )
+}
+
+export { applyCrawlModePreset }
+
+function CameraControlsRow(p: Map3DHudProps): JSX.Element {
+  const { prefs, onPatchPrefs } = p
+  return (
+    <Stack direction="row" spacing={0.75} alignItems="center" flexWrap="wrap" useFlexGap>
+      <ToggleButtonGroup
+        size="small"
+        exclusive
+        value={prefs.colorMode}
+        onChange={(_e, v: Map3DColorMode | null) => { if (v) onPatchPrefs({ colorMode: v }) }}
+      >
+        <ToggleButton value="elevation" sx={{ py: 0.25, px: 0.85, fontSize: 11 }}>Elevation</ToggleButton>
+        <ToggleButton value="pack" sx={{ py: 0.25, px: 0.85, fontSize: 11 }}>Pack</ToggleButton>
+      </ToggleButtonGroup>
+
+      <ToggleButtonGroup
+        size="small"
+        exclusive
+        value={prefs.zScale}
+        onChange={(_e, v: number | null) => { if (v) onPatchPrefs({ zScale: v }) }}
+      >
+        {[1, 2, 3].map((s) => (
+          <ToggleButton key={s} value={s} sx={{ py: 0.25, px: 0.75, fontSize: 11 }}>{s}x Z</ToggleButton>
+        ))}
+      </ToggleButtonGroup>
+
+      <Button size="small" variant="text" startIcon={<ExploreIcon fontSize="small" />} onClick={p.onResetNorth} sx={{ py: 0.25, fontSize: 11 }}>
+        North
+      </Button>
+      <Button size="small" variant="text" onClick={p.onFit} sx={{ py: 0.25, fontSize: 11 }}>
+        Fit 3D
+      </Button>
+      <Button
+        size="small"
+        variant="outlined"
+        color="secondary"
+        startIcon={<PictureInPictureAltIcon sx={{ fontSize: 14 }} />}
+        onClick={() => void window.eq.toggleOverlay('map3d')}
+        sx={{ py: 0.2, fontSize: 11 }}
+      >
+        Overlay
+      </Button>
+      <Chip
+        size="small"
+        data-testid="map3d-follow-toggle"
+        label={prefs.followLoc ? 'Follow: ON' : 'Follow: OFF'}
+        color={prefs.followLoc ? 'info' : 'default'}
+        variant={prefs.followLoc ? 'filled' : 'outlined'}
+        onClick={() => onPatchPrefs({ followLoc: !prefs.followLoc })}
+        sx={{ height: 22, fontSize: 11 }}
+      />
+      {p.hasLoc && (
+        <>
+          <Button size="small" variant="outlined" color="info" startIcon={<MyLocationIcon fontSize="small" />} onClick={p.onCenterOnMe} sx={{ py: 0.25, fontSize: 11 }}>
+            Center on me
+          </Button>
+          <Chip
+            size="small"
+            label={prefs.highlightLocFloor ? 'My Z floor: ON' : 'My Z floor: OFF'}
+            color={prefs.highlightLocFloor ? 'info' : 'default'}
+            variant={prefs.highlightLocFloor ? 'filled' : 'outlined'}
+            onClick={() => onPatchPrefs({ highlightLocFloor: !prefs.highlightLocFloor })}
+            sx={{ height: 22, fontSize: 11 }}
+          />
         </>
       )}
     </Stack>
@@ -170,70 +258,7 @@ export default function Map3DHud(p: Map3DHudProps): JSX.Element {
       onPointerDown={(e) => e.stopPropagation()}
     >
       <Stack spacing={0.6}>
-        <Stack direction="row" spacing={0.75} alignItems="center" flexWrap="wrap" useFlexGap>
-          <ToggleButtonGroup
-            size="small"
-            exclusive
-            value={prefs.colorMode}
-            onChange={(_e, v: Map3DColorMode | null) => {
-              if (v) onPatchPrefs({ colorMode: v })
-            }}
-          >
-            <ToggleButton value="elevation" sx={{ py: 0.25, px: 0.85, fontSize: 11 }}>
-              Elevation
-            </ToggleButton>
-            <ToggleButton value="pack" sx={{ py: 0.25, px: 0.85, fontSize: 11 }}>
-              Pack
-            </ToggleButton>
-          </ToggleButtonGroup>
-
-          <ToggleButtonGroup
-            size="small"
-            exclusive
-            value={prefs.zScale}
-            onChange={(_e, v: number | null) => {
-              if (v) onPatchPrefs({ zScale: v })
-            }}
-          >
-            {[1, 2, 3].map((s) => (
-              <ToggleButton key={s} value={s} sx={{ py: 0.25, px: 0.75, fontSize: 11 }}>
-                {s}x Z
-              </ToggleButton>
-            ))}
-          </ToggleButtonGroup>
-
-          <Button size="small" variant="text" startIcon={<ExploreIcon fontSize="small" />} onClick={p.onResetNorth} sx={{ py: 0.25, fontSize: 11 }}>
-            North
-          </Button>
-          <Button size="small" variant="text" onClick={p.onFit} sx={{ py: 0.25, fontSize: 11 }}>
-            Fit 3D
-          </Button>
-          <Button
-            size="small"
-            variant="outlined"
-            color="secondary"
-            startIcon={<PictureInPictureAltIcon sx={{ fontSize: 14 }} />}
-            onClick={() => void window.eq.toggleOverlay('map3d')}
-            sx={{ py: 0.2, fontSize: 11 }}
-          >
-            Overlay
-          </Button>
-          {p.hasLoc && (
-            <>
-              <Button size="small" variant="outlined" color="info" startIcon={<MyLocationIcon fontSize="small" />} onClick={p.onFlyToLoc} sx={{ py: 0.25, fontSize: 11 }}>
-                Fly to /loc
-              </Button>
-              <Chip
-                size="small"
-                label={prefs.highlightLocFloor ? 'My Z floor: ON' : 'My Z floor: OFF'}
-                color={prefs.highlightLocFloor ? 'info' : 'default'}
-                variant={prefs.highlightLocFloor ? 'filled' : 'outlined'}
-                onClick={() => onPatchPrefs({ highlightLocFloor: !prefs.highlightLocFloor })}
-                sx={{ height: 22, fontSize: 11 }}
-              />
-            </>
-          )}
-        </Stack>
+        <CameraControlsRow {...p} />
 
         <TrailControlsRow
           prefs={prefs}
@@ -246,6 +271,7 @@ export default function Map3DHud(p: Map3DHudProps): JSX.Element {
           prefs={prefs}
           exploredPct={p.exploredPct}
           onPatchPrefs={onPatchPrefs}
+          onToggleCrawlMode={p.onToggleCrawlMode}
           onResetFog={p.onResetFog}
         />
 

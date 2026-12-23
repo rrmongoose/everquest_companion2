@@ -2,7 +2,9 @@ import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import {
   addExploredLoc,
+  clampFogRadius,
   computeFogBounds,
+  detectActiveDungeonCrawl,
   exploredFromTrail,
   isNamedMobLabel,
   isPointExplored,
@@ -31,22 +33,32 @@ describe('Dungeon Crawl named-spawn filter', () => {
   })
 })
 
-describe('3D Fog of War spatial exploration', () => {
-  it('reveals nearby geometry on the same floor while keeping distant rooms and other floors fogged', () => {
+describe('3D Fog of War spatial exploration & fine-grained radius', () => {
+  it('clamps numeric radius to [20, 250] in steps of 5 and migrates legacy presets', () => {
+    assert.equal(clampFogRadius(5), 20)
+    assert.equal(clampFogRadius(500), 250)
+    assert.equal(clampFogRadius(43), 45)
+    assert.equal(clampFogRadius('sm'), 55)
+    assert.equal(clampFogRadius('md'), 65)
+    assert.equal(clampFogRadius('lg'), 140)
+    assert.equal(resolveFogRadius(65).zHalfHeight, 23)
+  })
+
+  it('reveals tight nearby geometry on the same floor while keeping distant rooms and other floors fogged', () => {
     const start = { ns: 100, ew: 200, z: -50 }
     const nodes = addExploredLoc([], start)
-    const spec = resolveFogRadius('md')
+    const spec = resolveFogRadius(65)
     const box = computeFogBounds(nodes, spec)
     const center = mapFromLoc(start)
 
-    // Same room, same floor -> revealed
-    assert.equal(isPointExplored({ x: center.x + 80, y: center.y - 40, z: center.z + 10 }, nodes, spec, box), true)
+    // Same hallway, same floor -> revealed
+    assert.equal(isPointExplored({ x: center.x + 40, y: center.y - 30, z: center.z + 10 }, nodes, spec, box), true)
 
-    // Distant room -> still fogged
-    assert.equal(isPointExplored({ x: center.x + 400, y: center.y, z: center.z }, nodes, spec, box), false)
+    // Next room over (> 65u) -> still fogged
+    assert.equal(isPointExplored({ x: center.x + 95, y: center.y, z: center.z }, nodes, spec, box), false)
 
-    // Directly below on a deeper dungeon floor (z delta > zHalfHeight) -> still fogged
-    assert.equal(isPointExplored({ x: center.x, y: center.y, z: center.z - 90 }, nodes, spec, box), false)
+    // Directly below on a deeper dungeon floor (z delta > 23) -> still fogged
+    assert.equal(isPointExplored({ x: center.x, y: center.y, z: center.z - 40 }, nodes, spec, box), false)
   })
 
   it('deduplicates closely spaced /loc pings while preserving distinct movement steps', () => {
@@ -59,5 +71,49 @@ describe('3D Fog of War spatial exploration', () => {
     ]
     const nodes = exploredFromTrail(trail)
     assert.equal(nodes.length, 3)
+  })
+})
+
+describe('Dungeon Crawl auto-detection from real EQ Legends log patterns', () => {
+  it('activates on a real Dungeon Crawl instance and turns off when removed or leaving', () => {
+    assert.equal(
+      detectActiveDungeonCrawl([
+        '[Tue Dec 22 00:54:04 2026] Player Surgg creating instance The Mines of Nurga 1324.',
+        '[Tue Dec 22 00:54:04 2026] The Mines of Nurga is now available to you.',
+        '[Tue Dec 22 00:54:21 2026] You have entered The Mines of Nurga 4 (Refined).'
+      ]),
+      true
+    )
+
+    assert.equal(
+      detectActiveDungeonCrawl([
+        '[Tue Dec 22 00:54:04 2026] Player Surgg creating instance The Mines of Nurga 1324.',
+        '[Tue Dec 22 00:54:21 2026] You have entered The Mines of Nurga 4 (Refined).',
+        '[Tue Dec 22 01:02:02 2026] Surgg has been removed from The Mines of Nurga.',
+        '[Tue Dec 22 01:02:11 2026] You have entered The Mines of Nurga.'
+      ]),
+      false
+    )
+  })
+
+  it('distinguishes Dungeon Crawls from Solo/Group instances and open-world Danger zones', () => {
+    // Group instance -> NOT a crawl
+    assert.equal(
+      detectActiveDungeonCrawl([
+        "[Tue Dec 22 17:29:19 2026] Player Surgg creating instance Karnor's Castle 4043.",
+        "[Tue Dec 22 17:29:19 2026] Karnor's Castle - Group is now available to you.",
+        "[Tue Dec 22 17:29:35 2026] You have entered Karnor's Castle - Group 1 (Awakened)."
+      ]),
+      false
+    )
+
+    // Open-world Danger tier via voidling (no instance created) -> NOT a crawl
+    assert.equal(
+      detectActiveDungeonCrawl([
+        "[Tue Dec 22 16:21:30 2026] Eggnogaholic says, 'danger'",
+        '[Tue Dec 22 16:21:39 2026] You have entered The Ruins of Sebilis 4 (Refined).'
+      ]),
+      false
+    )
   })
 })

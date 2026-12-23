@@ -10,7 +10,6 @@ import {
   resolveFogRadius,
   type ExploredNode,
   type FogBounds,
-  type FogRadiusId,
   type FogRadiusSpec
 } from './mapCrawl'
 import type { LayerMask } from './mapGeometry'
@@ -120,7 +119,7 @@ export function initWebGl3D(canvas: HTMLCanvasElement, transparent = false): Web
 export interface FogRenderState {
   enabled: boolean
   nodes: readonly ExploredNode[]
-  radiusId: FogRadiusId
+  radius: number
 }
 
 export interface UploadGeometry3DOpts {
@@ -141,7 +140,7 @@ interface FogLookup {
 
 function buildFogLookup(fog?: FogRenderState): FogLookup | null {
   if (!fog?.enabled) return null
-  const spec = resolveFogRadius(fog.radiusId)
+  const spec = resolveFogRadius(fog.radius)
   return { nodes: fog.nodes, spec, box: computeFogBounds(fog.nodes, spec) }
 }
 
