@@ -1,18 +1,12 @@
-// features/coach/QuestLogPanel.tsx — Personalized EverQuest Legends Quest Log Generator.
-//
-// Shows live local achievement & held quest-item intel from /outputfile achievements
-// and /outputfile inventory, then generates an interactive, persisted Quest Log
-// checklist (via Gemini / configured AI or pasted JSON from web AI).
+// features/coach/QuestLogPanel.tsx — Personalized EverQuest Legends Quest Log & Route Planner.
 
 import { type JSX, useEffect, useState } from 'react'
 import {
   Alert,
   Button,
-  Checkbox,
   Chip,
   CircularProgress,
   Collapse,
-  FormControlLabel,
   MenuItem,
   Paper,
   Stack,
@@ -22,22 +16,13 @@ import {
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome'
 import CheckIcon from '@mui/icons-material/Check'
 import ContentCopyIcon from '@mui/icons-material/ContentCopy'
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline'
 import SettingsIcon from '@mui/icons-material/Settings'
 import { buildCoachPrompt } from '@shared/coach/prompts'
+import { extractRelevantQuestFacts } from '@shared/coach/questFacts'
 import { parseAndValidateQuestLogJson } from '@shared/coach/validate'
-import type {
-  CoachPrefs,
-  CoachSnapshot,
-  GeneratedQuestEntry
-} from '@shared/coach/types'
+import type { CoachPrefs, CoachSnapshot } from '@shared/coach/types'
 import { useCopyFeedback } from './AiResponseBox'
-
-interface SavedQuestLog {
-  headline: string
-  entries: GeneratedQuestEntry[]
-  checked: Record<string, boolean>
-}
+import QuestChecklist, { type SavedQuestLog } from './QuestChecklist'
 
 const FOCUS_OPTIONS = [
   'Balanced progression (turn-ins ready now, Kunark keys/epics, and big gear jumps)',
@@ -45,6 +30,12 @@ const FOCUS_OPTIONS = [
   'Plane of Sky Primary Class Unlocks closest to completion',
   'Solo 1-hour session route with quick wins',
   'Achievements & Slayer milestones in progress'
+]
+
+const ROUTE_EXAMPLES = [
+  'Give me a zone-by-zone route that solves both the Berserker and Monk epics (NPCs, drops, dialog)',
+  'Build a combined zone route for Old Sebilis Key + Veeshan\'s Peak Key + Howling Stones Key',
+  'Plan a zone-by-zone route for Shaman and Shadowknight epics starting from what I already hold'
 ]
 
 function storageKeyFor(snapshot: CoachSnapshot): string {
@@ -107,66 +98,6 @@ function LocalQuestIntelCard({ snapshot }: { snapshot: CoachSnapshot }): JSX.Ele
         )}
       </Stack>
     </Paper>
-  )
-}
-
-function QuestChecklist({
-  log,
-  onToggle,
-  onClear
-}: {
-  log: SavedQuestLog
-  onToggle: (stepKey: string) => void
-  onClear: () => void
-}): JSX.Element {
-  return (
-    <Stack spacing={1} data-testid="coach-quest-checklist">
-      <Stack direction="row" spacing={1} alignItems="center" justifyContent="space-between">
-        <Typography variant="subtitle1" sx={{ fontWeight: 700 }}>
-          {log.headline}
-        </Typography>
-        <Button size="small" variant="text" startIcon={<DeleteOutlineIcon fontSize="small" />} onClick={onClear}>
-          Clear log
-        </Button>
-      </Stack>
-
-      {log.entries.map((q) => (
-        <Paper key={q.id} variant="outlined" sx={{ p: 1.5 }}>
-          <Stack spacing={0.5}>
-            <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap>
-              <Chip size="small" label={q.category} color="primary" variant="outlined" />
-              <Typography variant="subtitle2">{q.title}</Typography>
-              <Chip size="small" label={q.zone} variant="filled" />
-            </Stack>
-            {q.why && (
-              <Typography variant="caption" color="text.secondary">
-                {q.why}
-              </Typography>
-            )}
-            <Stack spacing={0}>
-              {q.steps.map((step, i) => {
-                const key = `${q.id}:${i}`
-                const done = log.checked[key] ?? false
-                return (
-                  <FormControlLabel
-                    key={key}
-                    control={<Checkbox size="small" checked={done} onChange={() => onToggle(key)} />}
-                    label={
-                      <Typography
-                        variant="body2"
-                        sx={{ textDecoration: done ? 'line-through' : 'none', color: done ? 'text.disabled' : 'text.primary' }}
-                      >
-                        {step}
-                      </Typography>
-                    }
-                  />
-                )
-              })}
-            </Stack>
-          </Stack>
-        </Paper>
-      ))}
-    </Stack>
   )
 }
 
@@ -281,20 +212,20 @@ export default function QuestLogPanel({
     void window.eq
       .coachAsk({ task: 'quests', questFocus: focus, ...(note.trim() ? { question: note.trim() } : {}) })
       .then((res) => {
-        if (!res.ok) {
-          setError(res.error)
-          return
-        }
-        if (res.questLog?.ok) {
-          persistLog({ headline: res.questLog.headline, entries: res.questLog.entries, checked: {} })
-        } else {
-          setError(res.questLog?.error ?? 'Could not parse a structured Quest Log from the AI reply.')
-        }
+        if (!res.ok) setError(res.error)
+        else if (res.questLog?.ok) persistLog({ headline: res.questLog.headline, entries: res.questLog.entries, checked: {} })
+        else setError(res.questLog?.error ?? 'Could not parse a structured Quest Log from the AI reply.')
       })
       .finally(() => setBusy(false))
   }
 
-  const handleImportPaste = (): void => {
+  const handleCopyPrompt = (): void => {
+    const relevantQuestFacts = extractRelevantQuestFacts(`${focus} ${note}`, snapshot.questItemsHeld)
+    const built = buildCoachPrompt(snapshot, { task: 'quests', questFocus: focus, question: note.trim() || undefined, relevantQuestFacts })
+    copy('ql-copy', built.fullCopyText)
+  }
+
+  const handleImport = (): void => {
     const parsed = parseAndValidateQuestLogJson(pastedJson)
     if (!parsed.ok) {
       setError(parsed.error)
@@ -309,7 +240,11 @@ export default function QuestLogPanel({
   return (
     <Stack spacing={1.5} data-testid="coach-quest-log">
       <LocalQuestIntelCard snapshot={snapshot} />
-
+      <Stack direction="row" spacing={0.75} flexWrap="wrap" useFlexGap>
+        {ROUTE_EXAMPLES.map((ex) => (
+          <Chip key={ex} size="small" variant="outlined" label={ex} onClick={() => setNote(ex)} />
+        ))}
+      </Stack>
       <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1}>
         <TextField select size="small" label="Quest Log Focus" value={focus} onChange={(e) => setFocus(e.target.value)} fullWidth>
           {FOCUS_OPTIONS.map((opt) => (
@@ -318,30 +253,11 @@ export default function QuestLogPanel({
             </MenuItem>
           ))}
         </TextField>
-        <TextField size="small" label="Extra goal (optional)" placeholder="e.g. Duo with a Bard friend tonight" value={note} onChange={(e) => setNote(e.target.value)} fullWidth />
+        <TextField size="small" label="Custom route or quests to combine" placeholder="e.g. Route that solves both Berserker and Monk epics" value={note} onChange={(e) => setNote(e.target.value)} fullWidth />
       </Stack>
-
-      <QuestLogActionBar
-        busy={busy}
-        aiEnabled={prefs.provider !== 'none'}
-        copiedPrompt={copiedId === 'ql-copy'}
-        showPaste={showPaste}
-        onGenerate={handleGenerate}
-        onCopyPrompt={() =>
-          copy('ql-copy', buildCoachPrompt(snapshot, { task: 'quests', questFocus: focus, question: note.trim() || undefined }).fullCopyText)
-        }
-        onTogglePaste={() => setShowPaste((v) => !v)}
-        onOpenAiPrefs={onOpenAiPrefs}
-      />
-
-      <PasteQuestJsonBox open={showPaste} value={pastedJson} onChange={setPastedJson} onImport={handleImportPaste} />
-
-      {error && (
-        <Alert severity="error" variant="outlined">
-          {error}
-        </Alert>
-      )}
-
+      <QuestLogActionBar busy={busy} aiEnabled={prefs.provider !== 'none'} copiedPrompt={copiedId === 'ql-copy'} showPaste={showPaste} onGenerate={handleGenerate} onCopyPrompt={handleCopyPrompt} onTogglePaste={() => setShowPaste((v) => !v)} onOpenAiPrefs={onOpenAiPrefs} />
+      <PasteQuestJsonBox open={showPaste} value={pastedJson} onChange={setPastedJson} onImport={handleImport} />
+      {error && <Alert severity="error" variant="outlined">{error}</Alert>}
       {savedLog && (
         <QuestChecklist
           log={savedLog}

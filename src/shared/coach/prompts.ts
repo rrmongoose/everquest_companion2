@@ -197,23 +197,26 @@ function buildBossUserPrompt(snapshot: CoachSnapshot, req: CoachAskRequest, ask?
 }
 
 const QUEST_LOG_SYSTEM_PROMPT = [
-  'You are an EverQuest Legends (Rulers of Kunark era, 3-class multiclass server) Quest Log Planner.',
-  'Given the player character state (worn gear, held Epic/Key/Sky quest items, achievements, spell loadouts, and combat habits), generate a personalized, actionable Quest Log.',
+  'You are an EverQuest Legends (Rulers of Kunark era, 3-class multiclass server) Quest Log & Route Planner.',
+  'Given the player character state AND any verified EQ Legends wiki quest facts provided below, build an optimal zone-by-zone Quest Log & travel route (combining multiple quests cleanly when they ask for a multi-epic or combined route).',
+  'Always prefer the verified EQ Legends quest facts over generic Live EQ memory (EQ Legends has custom Kunark epics such as Berserker).',
   'Return ONE valid JSON object inside a ```json fenced block with this exact shape:',
   '{',
-  '  "headline": "Short title summarizing the plan",',
+  '  "headline": "Short title summarizing the route or quest log",',
   '  "quests": [',
   '    {',
-  '      "title": "Quest or goal name",',
+  '      "title": "Stop or quest name (e.g. Berserker Epic - Start or Shared Stop: Plane of Fear)",',
   '      "category": "Turn In Soon" | "Epic / Key" | "Plane of Sky" | "Kunark Progression" | "Achievement" | "Gear Upgrade",',
-  '      "zone": "Primary zone(s)",',
-  '      "why": "One short sentence explaining why this matters for this character",',
+  '      "zone": "Exact zone name for this stop",',
+  '      "npc": "Optional NPC or mob name to hail, hand in to, or kill",',
+  '      "dialog": "Optional exact hail / dialog / turn-in note",',
+  '      "why": "One short sentence explaining what this stop unlocks",',
   '      "steps": ["Concrete step 1", "Concrete step 2", "Concrete step 3"]',
   '    }',
   '  ]',
   '}',
-  'Include 4 to 7 prioritized quests, putting quests the player ALREADY holds items for or is nearly finished with FIRST.',
-  'You may add 1-2 short sentences of coaching outside the JSON block.'
+  'Order stops geographically into an efficient zone-by-zone route so the player avoids unnecessary backtracking. Include 4 to 9 concrete stops.',
+  'You may add 1-2 short sentences outside the JSON block.'
 ].join('\n')
 
 function buildQuestLogContext(s: CoachSnapshot): string {
@@ -242,6 +245,30 @@ function buildQuestLogContext(s: CoachSnapshot): string {
   return parts.join('\n\n')
 }
 
+function buildQuestUserPrompt(snapshot: CoachSnapshot, req: CoachAskRequest, ask?: string): string {
+  const focusLine = req.questFocus ? `Focus: ${req.questFocus}` : 'Focus: Balanced progression'
+  return [
+    buildQuestLogContext(snapshot),
+    req.relevantQuestFacts ? `\nVerified EQ Legends quest data for your request:\n${req.relevantQuestFacts}` : '',
+    '',
+    focusLine,
+    ask ?? 'Build my personalized EQ Legends Quest Log prioritized by what I already hold and what gives the biggest power jump.'
+  ]
+    .filter(Boolean)
+    .join('\n')
+}
+
+function buildChatUserPrompt(snapshot: CoachSnapshot, req: CoachAskRequest, ask?: string): string {
+  return [
+    summarizeMacrosContext(snapshot, req.loadoutId),
+    req.relevantQuestFacts ? `\nVerified EQ Legends quest data:\n${req.relevantQuestFacts}` : '',
+    '',
+    ask ?? 'Give me a quick overview of my character strengths, gaps, and what I should focus on next in Rulers of Kunark.'
+  ]
+    .filter(Boolean)
+    .join('\n')
+}
+
 export function buildCoachPrompt(snapshot: CoachSnapshot, req: CoachAskRequest): BuiltCoachPrompt {
   const ask = cleanAsk(req.question)
   if (req.task === 'alert') {
@@ -252,29 +279,14 @@ export function buildCoachPrompt(snapshot: CoachSnapshot, req: CoachAskRequest):
     ].join('\n')
     return { system: ALERT_SYSTEM_PROMPT, user, fullCopyText: `${ALERT_SYSTEM_PROMPT}\n\n---\n${user}` }
   }
-
   if (req.task === 'quests') {
-    const focusLine = req.questFocus ? `Focus: ${req.questFocus}` : 'Focus: Balanced progression'
-    const user = [
-      buildQuestLogContext(snapshot),
-      '',
-      focusLine,
-      ask ?? 'Build my personalized EQ Legends Quest Log prioritized by what I already hold and what gives the biggest power jump.'
-    ].join('\n')
+    const user = buildQuestUserPrompt(snapshot, req, ask)
     return { system: QUEST_LOG_SYSTEM_PROMPT, user, fullCopyText: `${QUEST_LOG_SYSTEM_PROMPT}\n\n---\n${user}` }
   }
 
-  if (req.task === 'chat') {
-    const user = [
-      summarizeMacrosContext(snapshot, req.loadoutId),
-      '',
-      ask ?? 'Give me a quick overview of my character strengths, gaps, and what I should focus on next in Rulers of Kunark.'
-    ].join('\n')
-    return { system: EQL_BASE_RULES, user, fullCopyText: `${EQL_BASE_RULES}\n\n---\n${user}` }
-  }
-
   let user: string
-  if (req.task === 'fight') user = buildFightUserPrompt(snapshot, req, ask)
+  if (req.task === 'chat') user = buildChatUserPrompt(snapshot, req, ask)
+  else if (req.task === 'fight') user = buildFightUserPrompt(snapshot, req, ask)
   else if (req.task === 'farm') user = buildFarmUserPrompt(snapshot, ask)
   else if (req.task === 'boss') user = buildBossUserPrompt(snapshot, req, ask)
   else {

@@ -7,6 +7,7 @@ import {
   parseAndValidateQuestLogJson
 } from '../src/shared/coach/validate.ts'
 import { buildCoachPrompt } from '../src/shared/coach/prompts.ts'
+import { extractRelevantQuestFacts } from '../src/shared/coach/questFacts.ts'
 import { parseCharacterIniText } from '../src/main/coach/iniRead.ts'
 import { buildLocalRecommendations } from '../src/main/coach/recommendations.ts'
 import type { CoachSnapshot } from '../src/shared/coach/types.ts'
@@ -68,15 +69,26 @@ describe('coach validators & parsers', () => {
 
   it('parses and validates AI-authored custom Quest Log JSON blocks', () => {
     const good = parseAndValidateQuestLogJson(
-      '```json\n{"headline":"Kunark Night Plan","quests":[{"title":"Old Sebilis Key","category":"Epic / Key","zone":"Trakanon\'s Teeth","why":"Unlocks Old Sebilis","steps":["Kill Froglok Forager","Kill Froglok Hunter","Turn in to Emperor Ganak"]}]}\n```'
+      '```json\n{"headline":"Berserker + Monk Epic Route","quests":[{"title":"Berserker Epic Start","category":"Epic / Key","zone":"Lake of Ill Omen","npc":"Keras McArik","dialog":"Hail Keras McArik","why":"Starts Kerasian Axe of Ire","steps":["Travel to Lake of Ill Omen","Hail Keras McArik","Collect Burning Essence of Rage in Plane of Fear"]}]}\n```'
     )
     assert.equal(good.ok, true)
     if (good.ok) {
-      assert.equal(good.headline, 'Kunark Night Plan')
+      assert.equal(good.headline, 'Berserker + Monk Epic Route')
       assert.equal(good.entries.length, 1)
+      assert.equal(good.entries[0].npc, 'Keras McArik')
+      assert.equal(good.entries[0].dialog, 'Hail Keras McArik')
       assert.equal(good.entries[0].steps.length, 3)
     }
     assert.equal(parseAndValidateQuestLogJson('{"quests":[]}').ok, false)
+
+    const facts = extractRelevantQuestFacts('route that solves both the berserker and monk epics', [
+      { item: 'Burning Essence of Rage', quest: 'Berserker Epic Quest', kind: 'epic', location: 'General1-Slot1' }
+    ])
+    assert.ok(facts?.includes('Berserker Epic Quest'))
+    assert.ok(facts?.includes('Keras McArik'))
+    assert.ok(facts?.includes('[ALREADY HELD]'))
+    assert.ok(facts?.includes('Monk Epic Quest'))
+    assert.ok(facts?.includes('Tomekeeper Danl'))
   })
 
   it('parses [Socials] and [SpellLoadouts] read-only from character INI text', () => {

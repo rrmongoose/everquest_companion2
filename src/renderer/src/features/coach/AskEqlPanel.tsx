@@ -19,6 +19,7 @@ import ContentCopyIcon from '@mui/icons-material/ContentCopy'
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline'
 import SettingsIcon from '@mui/icons-material/Settings'
 import { buildCoachPrompt } from '@shared/coach/prompts'
+import { extractRelevantQuestFacts } from '@shared/coach/questFacts'
 import type {
   CoachChatTurn,
   CoachPrefs,
@@ -265,9 +266,11 @@ export default function AskEqlPanel({
         copiedPrompt={copiedId === 'chat-copy'}
         onInput={setInput}
         onSend={() => sendMessage()}
-        onCopyPrompt={() =>
-          copy('chat-copy', buildCoachPrompt(snapshot, { task: 'chat', question: input.trim() || STARTER_PROMPTS[0] }).fullCopyText)
-        }
+        onCopyPrompt={() => {
+          const q = input.trim() || STARTER_PROMPTS[0]
+          const relevantQuestFacts = extractRelevantQuestFacts(q, snapshot.questItemsHeld)
+          copy('chat-copy', buildCoachPrompt(snapshot, { task: 'chat', question: q, relevantQuestFacts }).fullCopyText)
+        }}
         onClear={() => {
           setEntries([])
           setError(null)

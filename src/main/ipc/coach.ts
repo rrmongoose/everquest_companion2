@@ -5,6 +5,7 @@
 import { ipcMain } from 'electron'
 import { IPC } from '../../shared/ipc'
 import { buildCoachPrompt } from '../../shared/coach/prompts'
+import { extractRelevantQuestFacts } from '../../shared/coach/questFacts'
 import {
   extractMacrosFromText,
   parseAndValidateAlertJson,
@@ -39,7 +40,13 @@ export function registerCoachIpc(): void {
       return { ok: false, error: 'Invalid coach request.' }
     }
     const snapshot = buildCoachSnapshot()
-    const prompt = buildCoachPrompt(snapshot, req)
+    const querySeed = [req.questFocus, req.question].filter(Boolean).join(' ')
+    const relevantQuestFacts =
+      req.relevantQuestFacts ?? extractRelevantQuestFacts(querySeed, snapshot.questItemsHeld)
+    const prompt = buildCoachPrompt(snapshot, {
+      ...req,
+      ...(relevantQuestFacts ? { relevantQuestFacts } : {})
+    })
     const reply = await invokeCoachLlm(prompt.system, prompt.user, req.history ?? [])
     if (!reply.ok) return reply
 

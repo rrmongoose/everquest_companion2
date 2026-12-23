@@ -260,11 +260,15 @@ function normalizeQuestEntry(raw: unknown, idx: number): GeneratedQuestEntry | n
     .slice(0, 8)
   if (steps.length === 0) return null
 
+  const npc = trimmedStr(r.npc, 80)
+  const dialog = trimmedStr(r.dialog, 180)
   return {
     id: `ql-${idx}-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 24)}`,
     title,
     category: trimmedStr(r.category, 32, 'Quest'),
     zone: trimmedStr(r.zone, 48, 'Various'),
+    ...(npc ? { npc } : {}),
+    ...(dialog ? { dialog } : {}),
     why: trimmedStr(r.why, 200),
     steps
   }

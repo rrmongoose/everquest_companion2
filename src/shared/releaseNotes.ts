@@ -136,6 +136,16 @@ export interface ReleaseNote {
  */
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    version: '2.4.0',
+    date: '2026-12-23',
+    entries: [
+      {
+        kind: 'new',
+        text: 'Upgraded Quest Log and Ask EQL to automatically inject verified EQ Legends Epic and Kunark Key facts (start NPCs, zones, droppers, and items you already hold) whenever you ask for a multi-epic or key route, plus a Zone-by-Zone grouping toggle with NPC and dialog callouts.'
+      }
+    ]
+  },
+  {
     version: '2.3.0',
     date: '2026-12-23',
     entries: [
