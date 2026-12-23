@@ -136,6 +136,16 @@ export interface ReleaseNote {
  */
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    version: '2.8.1',
+    date: '2026-12-23',
+    entries: [
+      {
+        kind: 'fixed',
+        text: 'Timer alarms now ring immediately when a watched mob is confirmed UP by a live sighting in the log, even if it spawns before its countdown finishes or has no respawn estimate yet. Each spawn rings once without spamming during combat and re-arms on your next kill.'
+      }
+    ]
+  },
+  {
     version: '2.8.0',
     date: '2026-12-23',
     entries: [
