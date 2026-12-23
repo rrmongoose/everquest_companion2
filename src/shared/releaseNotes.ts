@@ -136,6 +136,24 @@ export interface ReleaseNote {
  */
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    version: '2.10.0',
+    date: '2026-12-23',
+    entries: [
+      {
+        kind: 'new',
+        text: 'Added Dungeon Crawl Mode to the 3D Map tab and 3D Map Overlay. It auto-activates when you enter a freshly created Dungeon Crawl instance, automatically enabling Fog of War, hiding traditional base named spawns (while keeping doors, exits, and landmarks), and resetting fog for each new run.'
+      },
+      {
+        kind: 'new',
+        text: 'Added a floor-aware 3D Fog of War with a fine-grained reveal radius slider (20 to 250 units, default 65), live explored percentage, Reset fog button, and synced progress between the Maps tab and floating 3D Map Overlay.'
+      },
+      {
+        kind: 'new',
+        text: 'Added Follow mode (ON by default) and a Center on me button to both the 3D Map tab and 3D Map Overlay so the camera smoothly tracks your live /loc beacon as you move.'
+      }
+    ]
+  },
+  {
     version: '2.9.0',
     date: '2026-12-23',
     entries: [
