@@ -4,6 +4,7 @@ import type { JSX } from 'react'
 import { Box, Button, Chip, Paper, Stack, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material'
 import ExploreIcon from '@mui/icons-material/Explore'
 import MyLocationIcon from '@mui/icons-material/MyLocation'
+import PictureInPictureAltIcon from '@mui/icons-material/PictureInPictureAlt'
 import {
   TRAIL_COLOR_PRESETS,
   TRAIL_SIZE_PRESETS,
@@ -147,6 +148,16 @@ export default function Map3DHud(p: Map3DHudProps): JSX.Element {
           </Button>
           <Button size="small" variant="text" onClick={p.onFit} sx={{ py: 0.25, fontSize: 11 }}>
             Fit 3D
+          </Button>
+          <Button
+            size="small"
+            variant="outlined"
+            color="secondary"
+            startIcon={<PictureInPictureAltIcon sx={{ fontSize: 14 }} />}
+            onClick={() => void window.eq.toggleOverlay('map3d')}
+            sx={{ py: 0.2, fontSize: 11 }}
+          >
+            Overlay
           </Button>
           {p.hasLoc && (
             <>

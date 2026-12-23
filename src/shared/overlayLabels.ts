@@ -29,6 +29,7 @@ export const OVERLAY_KIND_LABEL: Record<OverlayKind, string> = {
   debuffs: 'Debuffs',
   xp: 'XP',
   respawn: 'Respawn',
+  map3d: '3D Map',
   toast: 'Celebration toasts',
   alertBanner: 'Alert banner',
   conCard: 'Mob card on con'
@@ -55,6 +56,7 @@ export const OVERLAY_LABEL_ORDER: readonly OverlayKind[] = [
   'debuffs',
   'xp',
   'respawn',
+  'map3d',
   'toast',
   'alertBanner',
   'conCard'

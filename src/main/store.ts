@@ -385,14 +385,8 @@ const DEFAULT_OVERLAY_CONFIG: Record<OverlayKind, OverlayConfig> = {
   // rest of the time — so an install that never mentions it is better with it than without.
   // Stores written by the first toast build carry `open: false` from that default and are
   // corrected once, by migration 8→9 (storeMigrations.ts).
-  toast: {
-    open: true,
-    locked: true,
-    bgAlpha: 0.72,
-    bounds: undefined,
-    drill: null,
-    toast: { ...DEFAULT_TOAST_CONFIG }
-  },
+  // prettier-ignore
+  toast: { open: true, locked: true, bgAlpha: 0.72, bounds: undefined, drill: null, toast: { ...DEFAULT_TOAST_CONFIG } },
   // The BUFF/TIMER bars (JOS-89, docs/plans/buff-timer-overlay.md).
   //
   // DEFAULT OFF, AND IT SHIPS WITH NO MIGRATION — that combination is the design, not an
@@ -464,7 +458,10 @@ const DEFAULT_OVERLAY_CONFIG: Record<OverlayKind, OverlayConfig> = {
   // (2026-08-16) is that this one ships on: it answers a question the player just asked by typing
   // `/con`, which is exactly what the alert banner's "text over the game nobody asked for" is not.
   // prettier-ignore
-  conCard: { open: true, locked: true, bgAlpha: 0.72, bounds: undefined, drill: null, conCard: { ...DEFAULT_CON_CARD_CONFIG } }
+  conCard: { open: true, locked: true, bgAlpha: 0.72, bounds: undefined, drill: null, conCard: { ...DEFAULT_CON_CARD_CONFIG } },
+  // 3D Map floating minimap overlay. Default off, translucent glass background so the neon 3D
+  // wireframe and live /loc beacon float cleanly over EverQuest.
+  map3d: { open: false, locked: false, bgAlpha: 0.55, bounds: undefined, drill: null }
 }
 
 /** Read a kind's overlay config, filling missing fields with the kind's defaults.

@@ -12,7 +12,7 @@
 import { closeSync, existsSync, openSync, readSync, statSync } from 'fs'
 import { IPC } from '../shared/ipc'
 import type { LogLine } from '../shared/types'
-import { sendToMain } from './windows'
+import { getOverlayWindow, sendToMain } from './windows'
 
 const POLL_MS = 350
 const MAX_READ_BYTES = 256_000
@@ -58,7 +58,11 @@ function pollOnce(): void {
     const parts = chunk.split(/\r?\n/)
     remainder = parts.pop() ?? ''
     for (const raw of parts) {
-      if (raw.trim()) sendToMain(IPC.onLine, parseLine(raw))
+      if (!raw.trim()) continue
+      const parsed = parseLine(raw)
+      sendToMain(IPC.onLine, parsed)
+      const mapWin = getOverlayWindow('map3d')
+      if (mapWin && !mapWin.isDestroyed()) mapWin.webContents.send(IPC.onLine, parsed)
     }
   } catch {
     // Ignore transient file-sharing errors while EQ writes to the log.

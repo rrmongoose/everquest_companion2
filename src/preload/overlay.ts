@@ -5,6 +5,7 @@ import type {
   AppFocus,
   CharacterRef,
   ItemKnowledge,
+  LogLine,
   MobKnowledge,
   ModuleChanged,
   ModuleSnapshot,
@@ -12,6 +13,7 @@ import type {
   OverlayDrill,
   OverlayKind
 } from '../shared/types'
+import type { MapGetResult, MapPackPrefs, ZoneShort } from '../shared/maps'
 import { OVERLAY_KINDS } from '../shared/types'
 import type { OverlayTextSizePrefs } from '../shared/overlayTextScale'
 import type { OverlayBgAlphaPrefs } from '../shared/overlayBgAlpha'
@@ -394,6 +396,19 @@ const overlayApi = {
    * ask about ITSELF. Main ignores it for a kind whose height is the user's business.
    */
   fitHeight: (height: number): void => ipcRenderer.send(IPC.overlayFitHeight, KIND, height),
+
+  /** Fetch one zone's map geometry + labels (for the 3D Map overlay). */
+  mapsGet: (zone: ZoneShort, prefs?: MapPackPrefs): Promise<MapGetResult> =>
+    ipcRenderer.invoke(IPC.mapsGet, zone, prefs),
+  /** Read the character's latest /loc in the current zone (seeds 3D Map overlay beacon). */
+  mapsLatestLoc: (): Promise<{ ns: number; ew: number; z: number; rawZone: string | null } | null> =>
+    ipcRenderer.invoke(IPC.mapsLatestLoc),
+  /** Live EOF log lines pushed to the 3D Map overlay for real-time /loc tracking. */
+  onLine: (cb: (line: LogLine) => void): (() => void) => {
+    const listener = (_e: unknown, line: LogLine): void => cb(line)
+    ipcRenderer.on(IPC.onLine, listener)
+    return () => ipcRenderer.removeListener(IPC.onLine, listener)
+  },
 
   /** Close this overlay from its own close button (interactive mode only). */
   close: (): void => ipcRenderer.send(IPC.overlayClose, KIND)

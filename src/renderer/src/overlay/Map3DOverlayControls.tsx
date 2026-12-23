@@ -1,0 +1,170 @@
+// ============================================================================
+// overlay/Map3DOverlayControls.tsx — compact MUI-free interactive 3D map footer.
+// ============================================================================
+
+import type { CSSProperties, JSX } from 'react'
+import {
+  TRAIL_COLOR_PRESETS,
+  TRAIL_SIZE_PRESETS,
+  type Map3DPrefs,
+  type TrailDotSize
+} from '../features/maps/map3dPrefs'
+import { BgAlphaSlider } from './BgAlphaSlider'
+import type { OverlayChrome } from './useOverlayChrome'
+
+const ACCENT = '#22d3ee'
+
+function pillStyle(active: boolean): CSSProperties {
+  return {
+    padding: '2px 6px',
+    borderRadius: 4,
+    border: active ? `1px solid ${ACCENT}` : '1px solid rgba(255,255,255,0.18)',
+    background: active ? 'rgba(34, 211, 238, 0.22)' : 'rgba(255,255,255,0.06)',
+    color: active ? '#e0f2fe' : '#cbd5e1',
+    fontSize: 10,
+    fontWeight: active ? 600 : 500,
+    cursor: 'pointer',
+    lineHeight: 1.35,
+    fontFamily: 'inherit'
+  }
+}
+
+export interface Map3DOverlayControlsProps {
+  prefs: Map3DPrefs
+  followLoc: boolean
+  trailCount: number
+  bgAlpha: number
+  patchChrome: OverlayChrome['patch']
+  noDrag: CSSProperties
+  onPatchPrefs: (patch: Partial<Map3DPrefs>) => void
+  onToggleFollow: () => void
+  onResetNorth: () => void
+  onFit: () => void
+  onClearTrail: () => void
+}
+
+function nextTrailSize(cur: TrailDotSize): TrailDotSize {
+  const idx = TRAIL_SIZE_PRESETS.findIndex((s) => s.id === cur)
+  return TRAIL_SIZE_PRESETS[(idx + 1) % TRAIL_SIZE_PRESETS.length].id
+}
+
+function nextZScale(cur: number): number {
+  return cur === 1 ? 2 : cur === 2 ? 3 : 1
+}
+
+function TrailSwatches({
+  activeId,
+  onSelect
+}: {
+  activeId: string
+  onSelect: (id: string) => void
+}): JSX.Element {
+  return (
+    <span style={{ display: 'inline-flex', alignItems: 'center', gap: 3 }}>
+      {TRAIL_COLOR_PRESETS.map((c) => (
+        <button
+          key={c.id}
+          type="button"
+          title={`Trail color: ${c.label}`}
+          aria-label={`Trail color ${c.label}`}
+          onClick={() => onSelect(c.id)}
+          style={{
+            width: 13,
+            height: 13,
+            borderRadius: '50%',
+            background: c.hex,
+            border: activeId === c.id ? '2px solid #ffffff' : '1px solid rgba(255,255,255,0.35)',
+            padding: 0,
+            cursor: 'pointer'
+          }}
+        />
+      ))}
+    </span>
+  )
+}
+
+export default function Map3DOverlayControls(p: Map3DOverlayControlsProps): JSX.Element {
+  const { prefs, onPatchPrefs } = p
+  const sizeSpec = TRAIL_SIZE_PRESETS.find((s) => s.id === prefs.trailSize) ?? TRAIL_SIZE_PRESETS[1]
+
+  return (
+    <div
+      style={{
+        ...p.noDrag,
+        display: 'flex',
+        flexDirection: 'column',
+        gap: 4,
+        padding: '5px 8px',
+        borderTop: '1px solid rgba(255,255,255,0.08)',
+        background: 'rgba(8, 12, 18, 0.72)',
+        fontSize: 10,
+        color: '#cbd5e1',
+        userSelect: 'none'
+      }}
+    >
+      <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexWrap: 'wrap' }}>
+        <button type="button" style={pillStyle(p.followLoc)} onClick={p.onToggleFollow}>
+          {p.followLoc ? 'Follow: ON' : 'Follow: OFF'}
+        </button>
+        <button
+          type="button"
+          style={pillStyle(prefs.colorMode === 'elevation')}
+          onClick={() =>
+            onPatchPrefs({ colorMode: prefs.colorMode === 'elevation' ? 'pack' : 'elevation' })
+          }
+        >
+          {prefs.colorMode === 'elevation' ? 'Elev' : 'Pack'}
+        </button>
+        <button
+          type="button"
+          style={pillStyle(prefs.highlightLocFloor)}
+          onClick={() => onPatchPrefs({ highlightLocFloor: !prefs.highlightLocFloor })}
+        >
+          Z-Floor
+        </button>
+        <button
+          type="button"
+          style={pillStyle(prefs.zScale > 1)}
+          onClick={() => onPatchPrefs({ zScale: nextZScale(prefs.zScale) })}
+        >
+          {String(prefs.zScale)}x Z
+        </button>
+        <button type="button" style={pillStyle(false)} onClick={p.onResetNorth}>
+          N
+        </button>
+        <button type="button" style={pillStyle(false)} onClick={p.onFit}>
+          Fit
+        </button>
+      </div>
+
+      <div style={{ display: 'flex', alignItems: 'center', gap: 5, flexWrap: 'wrap' }}>
+        <button
+          type="button"
+          style={pillStyle(prefs.trailEnabled)}
+          onClick={() => onPatchPrefs({ trailEnabled: !prefs.trailEnabled })}
+        >
+          {prefs.trailEnabled ? 'Trail' : 'Trail: OFF'}
+        </button>
+        <TrailSwatches
+          activeId={prefs.trailColorId}
+          onSelect={(trailColorId) => onPatchPrefs({ trailColorId })}
+        />
+        <button
+          type="button"
+          style={pillStyle(false)}
+          title="Cycle breadcrumb dot size"
+          onClick={() => onPatchPrefs({ trailSize: nextTrailSize(prefs.trailSize) })}
+        >
+          Dot: {sizeSpec.label}
+        </button>
+        {p.trailCount > 1 && (
+          <button type="button" style={pillStyle(false)} onClick={p.onClearTrail}>
+            Clear ({String(p.trailCount)})
+          </button>
+        )}
+        <span style={{ flex: 1 }} />
+        <BgAlphaSlider bgAlpha={p.bgAlpha} patch={p.patchChrome} noDrag={p.noDrag} />
+      </div>
+    </div>
+  )
+}

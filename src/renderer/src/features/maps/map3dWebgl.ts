@@ -54,6 +54,7 @@ export interface WebGl3DContext {
   uBandMin: WebGLUniformLocation | null
   uBandMax: WebGLUniformLocation | null
   vertexCount: number
+  transparent: boolean
 }
 
 function compileShader(gl: WebGLRenderingContext, type: number, src: string): WebGLShader | null {
@@ -69,8 +70,8 @@ function compileShader(gl: WebGLRenderingContext, type: number, src: string): We
 }
 
 /** Initialize the WebGL program & dynamic line buffer on `canvas`. */
-export function initWebGl3D(canvas: HTMLCanvasElement): WebGl3DContext | null {
-  const gl = canvas.getContext('webgl', { antialias: true, alpha: true })
+export function initWebGl3D(canvas: HTMLCanvasElement, transparent = false): WebGl3DContext | null {
+  const gl = canvas.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: false })
   if (!gl) return null
   const vs = compileShader(gl, gl.VERTEX_SHADER, VERT_SRC)
   const fs = compileShader(gl, gl.FRAGMENT_SHADER, FRAG_SRC)
@@ -102,7 +103,8 @@ export function initWebGl3D(canvas: HTMLCanvasElement): WebGl3DContext | null {
     uHasBand: gl.getUniformLocation(program, 'uHasBand'),
     uBandMin: gl.getUniformLocation(program, 'uBandMin'),
     uBandMax: gl.getUniformLocation(program, 'uBandMax'),
-    vertexCount: 0
+    vertexCount: 0,
+    transparent
   }
 }
 
@@ -202,7 +204,11 @@ export function drawWebGl3D(
 ): void {
   const { gl } = ctx
   gl.viewport(0, 0, gl.canvas.width, gl.canvas.height)
-  gl.clearColor(0.055, 0.075, 0.115, 1)
+  if (ctx.transparent) {
+    gl.clearColor(0, 0, 0, 0)
+  } else {
+    gl.clearColor(0.055, 0.075, 0.115, 1)
+  }
   gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
   if (ctx.vertexCount === 0) return
 
