@@ -1056,6 +1056,7 @@ export const IPC = {
   // ---- Loot & Bag Audit (Out-of-Era & Duplicate Alerts) ----
   lootAuditRun: 'lootAudit:run',
   lootAuditCheck: 'lootAudit:check',
+  mapsLatestLoc: 'maps:latestLoc',
 
   // ---- error harness (renderer -> main, fire-and-forget) ----
   // window.onerror / onunhandledrejection / React ErrorBoundary report here so

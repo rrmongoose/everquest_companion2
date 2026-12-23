@@ -1,26 +1,12 @@
 // THE REACT HALF of the typed-/loc marker (JOS-98) — the state, the persistence effect, and the
-// two gestures. Every RULE it applies lives in `locMarker.ts`, which is pure and node-tested; this
-// file is the wiring, and it is deliberately the only part of the feature that cannot be driven by
-// `node --test`.
-//
-// PERSISTED BY ONE EFFECT, not by each transition — the same shape `useZoneSelection` uses for the
-// pinned zone, and for the same reason: there is exactly one place that can forget to write, and
-// none of the reducers has to be impure to be correct.
-//
-// KEYED BY ZONE, READ BY ZONE. The whole map of markers is held in state and the CURRENT zone's is
-// derived, rather than loading one zone's marker on every zone change. That is what makes walking
-// out of a zone and back — or pinning another map and returning — free of a reload, and it is why
-// clearing one zone's marker provably cannot touch another's (`clearLocMarker`).
-//
-// PLACING JUMPS, RESTORING DOES NOT. Typing a loc is a question ("where is that?") and the answer
-// is useless off screen, so a placement centres the view on it at the search's own zoom. A marker
-// restored from a previous session is NOT a question anyone just asked — snapping the viewport on
-// mount would fight the zone's own fit and move a map the user never touched.
+// live `/loc` log listener + 3D breadcrumb trail.
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ZoneShort } from '@shared/maps'
+import { zoneShortName } from '@shared/zones'
 import { JUMP_ZOOM } from './MapBody'
 import { mapFromLoc, type EqLoc } from './mapGeometry'
+import { parseLiveLocLogLine } from './map3dMath'
 import {
   clearLocMarker,
   loadLocMarkers,
@@ -35,25 +21,35 @@ import type { MapViewport } from './useMapViewport'
 export interface LocMarkerState {
   /** This zone's marker in the game's own axes, or null. */
   marker: EqLoc | null
+  /** Recent `/loc` pings in this zone (oldest -> newest) for the 3D breadcrumb trail. */
+  trail: readonly EqLoc[]
+  /** Increments on every new `/loc` placement (manual paste or live log line). */
+  pingNonce: number
   /** A well-formed reading was entered: remember it for this zone, and go look at it. */
   place: (loc: EqLoc) => void
   /** Centre on the marker already placed. The chip's click. */
   show: () => void
   /** Forget this zone's marker. */
   clear: () => void
+  /** Forget only the breadcrumb trail for this zone. */
+  clearTrail: () => void
 }
+
+const MAX_TRAIL = 25
 
 export function useLocMarker(zone: ZoneShort | null, vp: MapViewport): LocMarkerState {
   const [marks, setMarks] = useState<LocMarkers>(loadLocMarkers)
+  const [trails, setTrails] = useState<Record<string, EqLoc[]>>({})
+  const [pingNonce, setPingNonce] = useState(0)
+
   useEffect(() => {
     saveLocMarkers(marks)
   }, [marks])
 
   const marker = locMarkerFor(marks, zone)
+  const trail = zone ? (trails[zone] ?? []) : []
   const { centerOn, zoomedIn, view } = vp
 
-  // Fitted ⇒ a marker is a few pixels from everything else, so the jump also zooms in; already
-  // zoomed ⇒ keep the scale the user chose. Identical to the search jump, on purpose.
   const goTo = useCallback(
     (loc: EqLoc) => {
       const p = mapFromLoc(loc)
@@ -64,23 +60,57 @@ export function useLocMarker(zone: ZoneShort | null, vp: MapViewport): LocMarker
 
   const place = useCallback(
     (loc: EqLoc) => {
-      // No map open ⇒ nowhere to remember it. The field is gated on `hasMap`, so this is a guard,
-      // not a path: a marker filed under no zone could never be found again.
       if (zone == null) return
       setMarks((prev) => setLocMarker(prev, zone, loc))
+      setTrails((prev) => {
+        const cur = prev[zone] ?? []
+        return { ...prev, [zone]: [...cur, loc].slice(-MAX_TRAIL) }
+      })
+      setPingNonce((n) => n + 1)
       goTo(loc)
     },
     [zone, goTo]
   )
 
+  const placeRef = useRef(place)
+  placeRef.current = place
+
+  // Live `/loc` watcher: if EQ writes `Your Location is <ns>, <ew>, <z>` to the log, auto-ping!
+  useEffect(() => {
+    if (zone == null) return
+    return window.eq.onLine((line) => {
+      const parsed = parseLiveLocLogLine(line.raw)
+      if (parsed) placeRef.current(parsed)
+    })
+  }, [zone])
+
+  // Seed from the most recent `/loc` already written in the active zone's log before Maps opened.
+  useEffect(() => {
+    if (zone == null) return
+    void window.eq.mapsLatestLoc().then((latest) => {
+      if (!latest) return
+      if (latest.rawZone && zoneShortName(latest.rawZone) !== zone) return
+      placeRef.current({ ns: latest.ns, ew: latest.ew, z: latest.z })
+    })
+  }, [zone])
+
   const show = useCallback(() => {
-    if (marker != null) goTo(marker)
+    if (marker != null) {
+      setPingNonce((n) => n + 1)
+      goTo(marker)
+    }
   }, [marker, goTo])
 
   const clear = useCallback(() => {
     if (zone == null) return
     setMarks((prev) => clearLocMarker(prev, zone))
+    setTrails((prev) => ({ ...prev, [zone]: [] }))
   }, [zone])
 
-  return { marker, place, show, clear }
+  const clearTrail = useCallback(() => {
+    if (zone == null) return
+    setTrails((prev) => ({ ...prev, [zone]: marker ? [marker] : [] }))
+  }, [zone, marker])
+
+  return { marker, trail, pingNonce, place, show, clear, clearTrail }
 }

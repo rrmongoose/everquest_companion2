@@ -18,8 +18,10 @@
 
 import { ipcMain } from 'electron'
 import { IPC } from '../../shared/ipc'
+import { readLatestLocInCurrentZone, type LatestZoneLoc } from '../liveLogTail'
 import { mapLibrary } from '../maps'
 import { isSafePackId } from '../security'
+import { getActiveCharacter } from '../session'
 import type { MapGetResult, MapPackPrefs, MapSearchOpts } from '../../shared/maps'
 
 /** Narrow the renderer's `prefs` to validated pack ids. `false` = something unsafe was sent. */
@@ -72,5 +74,9 @@ export function registerMapsIpc(): void {
       ...(typeof limit === 'number' ? { limit } : {}),
       prefs: safe
     })
+  })
+
+  ipcMain.handle(IPC.mapsLatestLoc, (): LatestZoneLoc | null => {
+    return readLatestLocInCurrentZone(getActiveCharacter()?.logPath)
   })
 }

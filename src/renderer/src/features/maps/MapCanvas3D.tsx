@@ -1,0 +1,279 @@
+// ============================================================================
+// features/maps/MapCanvas3D.tsx — interactive 3D WebGL map viewport with /loc ping.
+// ============================================================================
+
+import {
+  type JSX,
+  type PointerEvent,
+  type WheelEvent,
+  useCallback,
+  useEffect,
+  useRef,
+  useState
+} from 'react'
+import { Box, Typography } from '@mui/material'
+import type { MapData } from '@shared/maps'
+import { mapFromLoc, type EqLoc, type LayerMask } from './mapGeometry'
+import {
+  buildMvp3D,
+  fitCamera3D,
+  focusCamera3D,
+  orbitCamera3D,
+  panCamera3D,
+  zoomCamera3D,
+  type Camera3D
+} from './map3dMath'
+import Map3DHud from './Map3DHud'
+import { renderOverlay3D } from './map3dOverlay'
+import { loadMap3DPrefs, saveMap3DPrefs, type Map3DPrefs } from './map3dPrefs'
+import {
+  drawWebGl3D,
+  initWebGl3D,
+  uploadMapGeometry3D,
+  type WebGl3DContext
+} from './map3dWebgl'
+import type { PlacedPin } from './mobPins'
+
+export interface MapCanvas3DProps {
+  data: MapData
+  layers: LayerMask
+  zBand: readonly [number, number] | null
+  pins: readonly PlacedPin[]
+  selectedPinId: string | null
+  selectedAt: { x: number; y: number; z?: number } | null
+  locMarker: EqLoc | null
+  locTrail: readonly EqLoc[]
+  pingNonce: number
+  onClearTrail: () => void
+}
+
+interface RenderLoopArgs {
+  glCanvasRef: React.RefObject<HTMLCanvasElement | null>
+  overlayCanvasRef: React.RefObject<HTMLCanvasElement | null>
+  glCtxRef: React.MutableRefObject<WebGl3DContext | null>
+  camRef: React.MutableRefObject<Camera3D>
+  pingStartRef: React.MutableRefObject<number>
+  size: { w: number; h: number }
+  prefs: Map3DPrefs
+  props: MapCanvas3DProps
+}
+
+function use3DRenderLoop(a: RenderLoopArgs): void {
+  const { glCanvasRef, overlayCanvasRef, glCtxRef, camRef, pingStartRef, size, prefs, props } = a
+  const { data, layers, zBand, pins, selectedPinId, locMarker, locTrail } = props
+  useEffect(() => {
+    let raf = 0
+    const drawFrame = (): void => {
+      const glCanvas = glCanvasRef.current
+      const ovCanvas = overlayCanvasRef.current
+      const glCtx = glCtxRef.current
+      if (glCanvas && ovCanvas && glCtx) {
+        const dpr = window.devicePixelRatio || 1
+        const pw = Math.max(1, Math.round(size.w * dpr))
+        const ph = Math.max(1, Math.round(size.h * dpr))
+        if (glCanvas.width !== pw || glCanvas.height !== ph) {
+          glCanvas.width = pw
+          glCanvas.height = ph
+        }
+        if (ovCanvas.width !== pw || ovCanvas.height !== ph) {
+          ovCanvas.width = pw
+          ovCanvas.height = ph
+        }
+        const activeBand: readonly [number, number] | null =
+          prefs.highlightLocFloor && locMarker ? [locMarker.z - 35, locMarker.z + 35] : zBand
+        const mvp = buildMvp3D({ cam: camRef.current, zScale: prefs.zScale, width: size.w, height: size.h, bounds: data.bounds })
+        drawWebGl3D(glCtx, mvp, prefs.zScale, activeBand)
+
+        const ovCtx = ovCanvas.getContext('2d')
+        if (ovCtx) {
+          ovCtx.setTransform(dpr, 0, 0, dpr, 0, 0)
+          renderOverlay3D({
+            ctx: ovCtx,
+            width: size.w,
+            height: size.h,
+            mvp,
+            zScale: prefs.zScale,
+            bounds: data.bounds,
+            points: data.points,
+            layers,
+            pins,
+            selectedPinId,
+            locMarker,
+            locTrail,
+            trailStyle: {
+              enabled: prefs.trailEnabled,
+              colorId: prefs.trailColorId,
+              size: prefs.trailSize
+            },
+            pingAgeMs: Date.now() - pingStartRef.current,
+            zBand: activeBand
+          })
+        }
+      }
+      raf = requestAnimationFrame(drawFrame)
+    }
+    raf = requestAnimationFrame(drawFrame)
+    return () => cancelAnimationFrame(raf)
+  }, [glCanvasRef, overlayCanvasRef, glCtxRef, camRef, pingStartRef, size, data, layers, pins, selectedPinId, locMarker, locTrail, prefs, zBand])
+}
+
+function use3DInteractions(
+  camRef: React.MutableRefObject<Camera3D>,
+  bounds: MapData['bounds'],
+  viewportH: number
+): {
+  onPointerDown: (e: PointerEvent<HTMLDivElement>) => void
+  onPointerMove: (e: PointerEvent<HTMLDivElement>) => void
+  onPointerUp: () => void
+  onWheel: (e: WheelEvent<HTMLDivElement>) => void
+} {
+  const dragRef = useRef<{ mode: 'orbit' | 'pan'; x: number; y: number } | null>(null)
+  const onPointerDown = useCallback((e: PointerEvent<HTMLDivElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId)
+    dragRef.current = { mode: e.button === 2 || e.shiftKey ? 'pan' : 'orbit', x: e.clientX, y: e.clientY }
+  }, [])
+  const onPointerMove = useCallback(
+    (e: PointerEvent<HTMLDivElement>) => {
+      const drag = dragRef.current
+      if (!drag) return
+      const dx = e.clientX - drag.x
+      const dy = e.clientY - drag.y
+      drag.x = e.clientX
+      drag.y = e.clientY
+      camRef.current =
+        drag.mode === 'orbit'
+          ? orbitCamera3D(camRef.current, dx, dy)
+          : panCamera3D(camRef.current, dx, dy, viewportH)
+    },
+    [camRef, viewportH]
+  )
+  const onPointerUp = useCallback(() => {
+    dragRef.current = null
+  }, [])
+  const onWheel = useCallback(
+    (e: WheelEvent<HTMLDivElement>) => {
+      e.preventDefault()
+      camRef.current = zoomCamera3D(camRef.current, e.deltaY > 0 ? 1.15 : 1 / 1.15, bounds)
+    },
+    [camRef, bounds]
+  )
+  return { onPointerDown, onPointerMove, onPointerUp, onWheel }
+}
+
+function useElementSize(ref: React.RefObject<HTMLDivElement | null>): { w: number; h: number } {
+  const [size, setSize] = useState({ w: 800, h: 600 })
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const ro = new ResizeObserver((entries) => {
+      const r = entries[0]?.contentRect
+      if (r && r.width > 0 && r.height > 0) setSize({ w: Math.round(r.width), h: Math.round(r.height) })
+    })
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [ref])
+  return size
+}
+
+export default function MapCanvas3D(props: MapCanvas3DProps): JSX.Element {
+  const { data, layers, selectedAt, locMarker, locTrail, pingNonce, onClearTrail } = props
+  const hostRef = useRef<HTMLDivElement>(null)
+  const glCanvasRef = useRef<HTMLCanvasElement>(null)
+  const overlayCanvasRef = useRef<HTMLCanvasElement>(null)
+  const glCtxRef = useRef<WebGl3DContext | null>(null)
+  const camRef = useRef<Camera3D>(fitCamera3D(data.bounds))
+  const pingStartRef = useRef<number>(Date.now())
+
+  const size = useElementSize(hostRef)
+  const [prefs, setPrefs] = useState<Map3DPrefs>(loadMap3DPrefs)
+  const [glFailed, setGlFailed] = useState(false)
+
+  const patchPrefs = useCallback((patch: Partial<Map3DPrefs>) => {
+    setPrefs((prev) => {
+      const next = { ...prev, ...patch }
+      saveMap3DPrefs(next)
+      return next
+    })
+  }, [])
+
+  useEffect(() => {
+    camRef.current = fitCamera3D(data.bounds)
+  }, [data.zone, data.bounds])
+
+  useEffect(() => {
+    if (!locMarker) return
+    pingStartRef.current = Date.now()
+    camRef.current = focusCamera3D(camRef.current, mapFromLoc(locMarker), data.bounds)
+  }, [pingNonce, locMarker, data.bounds])
+
+  useEffect(() => {
+    if (!selectedAt) return
+    camRef.current = focusCamera3D(
+      camRef.current,
+      { x: selectedAt.x, y: selectedAt.y, z: selectedAt.z ?? (data.bounds.minZ + data.bounds.maxZ) / 2 },
+      data.bounds
+    )
+  }, [selectedAt, data.bounds])
+
+  useEffect(() => {
+    const canvas = glCanvasRef.current
+    if (!canvas) return
+    const ctx = initWebGl3D(canvas)
+    if (!ctx) setGlFailed(true)
+    else glCtxRef.current = ctx
+  }, [])
+
+  useEffect(() => {
+    const ctx = glCtxRef.current
+    if (ctx) uploadMapGeometry3D(ctx, { lines: data.lines, bounds: data.bounds, layers, colorMode: prefs.colorMode })
+  }, [data.lines, data.bounds, layers, prefs.colorMode])
+
+  use3DRenderLoop({ glCanvasRef, overlayCanvasRef, glCtxRef, camRef, pingStartRef, size, prefs, props })
+  const handlers = use3DInteractions(camRef, data.bounds, size.h)
+
+  return (
+    <Box
+      ref={hostRef}
+      data-testid="maps-surface-3d"
+      {...handlers}
+      onContextMenu={(e) => e.preventDefault()}
+      sx={{
+        position: 'relative',
+        flexGrow: 1,
+        minHeight: 0,
+        overflow: 'hidden',
+        borderRadius: 1,
+        bgcolor: '#0e131d',
+        touchAction: 'none',
+        cursor: 'grab'
+      }}
+    >
+      {glFailed ? (
+        <Box sx={{ p: 3 }}>
+          <Typography variant="body2" color="warning.main">
+            WebGL is unavailable on this display driver - switch back to 2D mode in the toolbar.
+          </Typography>
+        </Box>
+      ) : (
+        <>
+          <canvas ref={glCanvasRef} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} />
+          <canvas ref={overlayCanvasRef} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }} />
+          <Map3DHud
+            prefs={prefs}
+            hasLoc={locMarker !== null}
+            trailCount={locTrail.length}
+            onPatchPrefs={patchPrefs}
+            onResetNorth={() => { camRef.current = { ...camRef.current, yaw: 0 } }}
+            onFit={() => { camRef.current = fitCamera3D(data.bounds) }}
+            onFlyToLoc={() => {
+              if (!locMarker) return
+              pingStartRef.current = Date.now()
+              camRef.current = focusCamera3D(camRef.current, mapFromLoc(locMarker), data.bounds)
+            }}
+            onClearTrail={onClearTrail}
+          />
+        </>
+      )}
+    </Box>
+  )
+}
