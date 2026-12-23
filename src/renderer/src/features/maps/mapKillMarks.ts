@@ -5,9 +5,10 @@
 // Pure, node-testable kill line parser, spatial clustering, age/type cleansing,
 // and per-zone localStorage sync shared by the 3D Map tab and 3D Map Overlay.
 
+import { CONSIDER_FACTION_RUNGS } from '../../../../shared/considerFaction'
 import { mapFromLoc, type EqLoc } from './mapGeometry'
 
-export type KillMarksMode = 'off' | 'named' | 'all'
+export type KillMarksMode = 'off' | 'rare' | 'named' | 'all'
 
 export interface KillMark {
   id: string
@@ -18,6 +19,8 @@ export interface KillMark {
   ns: number
   ew: number
   isNamed: boolean
+  /** True when confirmed via `- a rare creature -` in `/con` (Dungeon Crawl required kill). */
+  isRare?: boolean
   count: number
   firstTs: number
   lastTs: number
@@ -29,6 +32,12 @@ export interface KillMark {
 export interface ParsedKill {
   name: string
   isNamed: boolean
+}
+
+export interface ParsedCon {
+  name: string
+  isRare: boolean
+  level?: number
 }
 
 const YOU_SLAIN_RE = /^You have slain (.+)!$/i
@@ -47,6 +56,33 @@ export function isLikelyNamedKill(name: string): boolean {
   return !/\b(?:knight|shaman|wizard|warrior|cleric|monk|rogue|necromancer|enchanter|magician|bard|paladin|ranger|druid|shadowknight|guard|sentry|scout|footman|soldier|grunt|initiate|acolyte|apprentice|disciple|minion|servant|slave|peon|worker|hatchling|whelp|drake|wurm|wyvern|beetle|scarab|spider|rat|bat|snake|wolf|bear|orc|gnoll|kobold)\b$/i.test(
     clean
   )
+}
+
+const CON_LINE_RE = /^(.+?)\s+--\s+.+?\(Lvl:\s*(\d+)\)\s*$/i
+const RARE_INFIX_RE = /\s+-\s+a rare creature\s+-$/i
+
+/**
+ * Parse an EverQuest Legends `/con` line and detect the `- a rare creature -` infix:
+ *   A necrosis scarab - a rare creature - scowls at you, ready to attack -- it appears to be quite formidable. (Lvl: 53)
+ */
+export function parseConLogLine(raw: string): ParsedCon | null {
+  const text = raw.replace(/^\[[^\]]+\]\s*/, '').trim()
+  const match = CON_LINE_RE.exec(text)
+  if (!match) return null
+  const head = match[1].trim()
+  const level = Number(match[2])
+  const headLower = head.toLowerCase()
+  for (const { phrase } of CONSIDER_FACTION_RUNGS) {
+    if (!headLower.endsWith(phrase)) continue
+    const rawMob = head.slice(0, head.length - phrase.length).trim()
+    if (!rawMob) return null
+    if (RARE_INFIX_RE.test(rawMob)) {
+      const name = rawMob.replace(RARE_INFIX_RE, '').trim()
+      return name ? { name, isRare: true, level } : null
+    }
+    return { name: rawMob, isRare: false, level }
+  }
+  return null
 }
 
 /** Extract the slain creature name from a raw EQ log line, or null if not a mob kill. */
@@ -80,6 +116,13 @@ export interface RecordKillArgs {
   nowMs: number
   logTs: number
   inCrawl: boolean
+  confirmedRare?: boolean
+}
+
+function isWithinCluster(m: KillMark, pos: { x: number; y: number; z: number }): boolean {
+  const dx = m.x - pos.x
+  const dy = m.y - pos.y
+  return dx * dx + dy * dy <= CLUSTER_XY_SQ && Math.abs(m.z - pos.z) <= CLUSTER_Z_MAX
 }
 
 /**
@@ -88,9 +131,10 @@ export interface RecordKillArgs {
  * duplicate broadcasts from the same log timestamp across windows.
  */
 export function recordKillMark(a: RecordKillArgs): KillMark[] {
-  const { prev, kill, loc, nowMs, logTs, inCrawl } = a
+  const { prev, kill, loc, nowMs, logTs, inCrawl, confirmedRare = false } = a
   const pos = mapFromLoc(loc)
   const wantKey = kill.name.toLowerCase()
+  const effectiveNamed = kill.isNamed || confirmedRare
 
   for (let i = prev.length - 1; i >= 0; i--) {
     const m = prev[i]
@@ -98,12 +142,11 @@ export function recordKillMark(a: RecordKillArgs): KillMark[] {
     if (m.lastLogTs === logTs && Math.abs(nowMs - m.lastTs) < 5_000) {
       return prev as KillMark[]
     }
-    const dx = m.x - pos.x
-    const dy = m.y - pos.y
-    const dz = Math.abs(m.z - pos.z)
-    if (dx * dx + dy * dy <= CLUSTER_XY_SQ && dz <= CLUSTER_Z_MAX) {
+    if (isWithinCluster(m, pos)) {
       const updated: KillMark = {
         ...m,
+        isNamed: m.isNamed || effectiveNamed,
+        isRare: m.isRare === true || confirmedRare,
         count: m.count + 1,
         lastTs: nowMs,
         lastLogTs: logTs,
@@ -123,7 +166,8 @@ export function recordKillMark(a: RecordKillArgs): KillMark[] {
     z: pos.z,
     ns: loc.ns,
     ew: loc.ew,
-    isNamed: kill.isNamed,
+    isNamed: effectiveNamed,
+    isRare: confirmedRare,
     count: 1,
     firstTs: nowMs,
     lastTs: nowMs,
@@ -134,10 +178,24 @@ export function recordKillMark(a: RecordKillArgs): KillMark[] {
   return next.length > MAX_MARKS_PER_ZONE ? next.slice(next.length - MAX_MARKS_PER_ZONE) : next
 }
 
+/** Upgrade any existing kill mark matching a newly confirmed Rare Creature con. */
+export function promoteRareKillMarks(marks: readonly KillMark[], mobName: string): KillMark[] {
+  const key = mobName.trim().toLowerCase()
+  if (!key) return marks as KillMark[]
+  let changed = false
+  const next = marks.map((m) => {
+    if (m.name.toLowerCase() !== key || (m.isRare && m.isNamed)) return m
+    changed = true
+    return { ...m, isNamed: true, isRare: true }
+  })
+  return changed ? next : (marks as KillMark[])
+}
+
 /** Filter marks according to the active display mode. */
 export function visibleKillMarks(marks: readonly KillMark[], mode: KillMarksMode): KillMark[] {
   if (mode === 'off') return []
-  if (mode === 'named') return marks.filter((m) => m.isNamed)
+  if (mode === 'rare') return marks.filter((m) => Boolean(m.isRare))
+  if (mode === 'named') return marks.filter((m) => m.isNamed || Boolean(m.isRare))
   return marks as KillMark[]
 }
 
@@ -146,7 +204,11 @@ export function removeKillMark(marks: readonly KillMark[], id: string): KillMark
 }
 
 export function cleanseTrashKillMarks(marks: readonly KillMark[]): KillMark[] {
-  return marks.filter((m) => m.isNamed)
+  return marks.filter((m) => m.isNamed || Boolean(m.isRare))
+}
+
+export function cleanseNonRareKillMarks(marks: readonly KillMark[]): KillMark[] {
+  return marks.filter((m) => Boolean(m.isRare))
 }
 
 export function cleanseKillMarksOlderThan(
@@ -159,15 +221,71 @@ export function cleanseKillMarksOlderThan(
 }
 
 export function nextKillMarksMode(cur: KillMarksMode): KillMarksMode {
-  return cur === 'off' ? 'named' : cur === 'named' ? 'all' : 'off'
+  if (cur === 'off') return 'rare'
+  if (cur === 'rare') return 'named'
+  if (cur === 'named') return 'all'
+  return 'off'
 }
 
 // ---- Per-zone persistence & cross-window sync ----
 
 const STORAGE_KEY = 'eq.maps.killMarks.v1'
+const RARE_MOBS_KEY = 'eq.maps.rareMobs.v1'
 const SYNC_EVENT = 'eq:maps-kill-marks'
 
 type KillMarkStore = Record<string, KillMark[]>
+type RareMobStore = Record<string, string[]>
+
+function readRareStore(): RareMobStore {
+  try {
+    if (typeof localStorage === 'undefined') return {}
+    const raw = localStorage.getItem(RARE_MOBS_KEY)
+    if (!raw) return {}
+    const parsed = JSON.parse(raw) as unknown
+    return typeof parsed === 'object' && parsed !== null ? (parsed as RareMobStore) : {}
+  } catch {
+    return {}
+  }
+}
+
+function writeRareStore(store: RareMobStore): void {
+  try {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(RARE_MOBS_KEY, JSON.stringify(store))
+    }
+  } catch {
+    // Ignore quota / headless errors.
+  }
+}
+
+export function loadZoneRareMobs(zoneKey: string): string[] {
+  const list = readRareStore()[zoneKey]
+  return Array.isArray(list) ? list : []
+}
+
+export function rememberZoneRareMob(zoneKey: string, mobName: string): void {
+  const key = mobName.trim().toLowerCase()
+  if (!key) return
+  const store = readRareStore()
+  const prev = Array.isArray(store[zoneKey]) ? store[zoneKey] : []
+  if (prev.includes(key)) return
+  const next = [...prev, key].slice(-120)
+  const entries = Object.entries(store).filter(([k]) => k !== zoneKey)
+  entries.push([zoneKey, next])
+  writeRareStore(Object.fromEntries(entries.slice(-30)))
+}
+
+export function forgetZoneRareMob(zoneKey: string, mobName: string): void {
+  const key = mobName.trim().toLowerCase()
+  if (!key) return
+  const store = readRareStore()
+  const prev = Array.isArray(store[zoneKey]) ? store[zoneKey] : []
+  if (!prev.includes(key)) return
+  const next = prev.filter((item) => item !== key)
+  const entries = Object.entries(store).filter(([k]) => k !== zoneKey)
+  if (next.length > 0) entries.push([zoneKey, next])
+  writeRareStore(Object.fromEntries(entries))
+}
 
 function readStore(): KillMarkStore {
   try {

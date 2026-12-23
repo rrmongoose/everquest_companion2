@@ -55,6 +55,7 @@ export interface Map3DOverlayControlsProps {
 
 function overlayKillsLabel(mode: KillMarksMode, count: number): string {
   if (mode === 'off') return count > 0 ? `Kills: OFF (${String(count)})` : 'Kills: OFF'
+  if (mode === 'rare') return `Kills: Rare (${String(count)})`
   if (mode === 'named') return `Kills: Named (${String(count)})`
   return `Kills: All (${String(count)})`
 }
@@ -94,7 +95,7 @@ function CrawlRow({
       </button>
       <button
         type="button"
-        title="Marks your /loc when mobs die (click to cycle OFF / Named / All)"
+        title="Marks your /loc when mobs die; /con '- a rare creature -' tags confirmed rares (cycle OFF / Rare / Named / All)"
         style={pillStyle(prefs.killMarksMode !== 'off')}
         onClick={() => onPatchPrefs({ killMarksMode: nextKillMarksMode(prefs.killMarksMode) })}
       >

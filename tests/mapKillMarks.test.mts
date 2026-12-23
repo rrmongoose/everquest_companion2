@@ -2,16 +2,51 @@ import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
 import {
   cleanseKillMarksOlderThan,
+  cleanseNonRareKillMarks,
   cleanseTrashKillMarks,
   isLikelyNamedKill,
   nextKillMarksMode,
+  parseConLogLine,
   parseKillLogLine,
+  promoteRareKillMarks,
   recordKillMark,
   removeKillMark,
   visibleKillMarks,
   type KillMark
 } from '../src/renderer/src/features/maps/mapKillMarks'
 import { applyCrawlModePreset, DEFAULT_MAP3D_PREFS } from '../src/renderer/src/features/maps/map3dPrefs'
+
+describe('parseConLogLine (Rare Creature detection)', () => {
+  it('detects real EQ Legends Rare Creature con lines including article-prefixed mobs', () => {
+    const c1 = parseConLogLine(
+      '[Wed Dec 23 17:39:47 2026] A necrosis scarab - a rare creature - scowls at you, ready to attack -- it appears to be quite formidable. (Lvl: 53)'
+    )
+    assert.deepEqual(c1, { name: 'A necrosis scarab', isRare: true, level: 53 })
+
+    const c2 = parseConLogLine(
+      '[Tue Dec 22 17:52:38 2026] Spectral turnkey - a rare creature - scowls at you, ready to attack -- looks kind of dangerous. (Lvl: 47)'
+    )
+    assert.deepEqual(c2, { name: 'Spectral turnkey', isRare: true, level: 47 })
+
+    const c3 = parseConLogLine(
+      '[Tue Dec 22 21:01:38 2026] Skeletal berserker - a rare creature - scowls at you, ready to attack -- what would you like your tombstone to say? (Lvl: 48)'
+    )
+    assert.deepEqual(c3, { name: 'Skeletal berserker', isRare: true, level: 48 })
+
+    const c4 = parseConLogLine(
+      '[Wed Dec 23 05:19:26 2026] Arch Duke Latol - a rare creature - scowls at you, ready to attack -- looks like quite a gamble. (Lvl: 55)'
+    )
+    assert.deepEqual(c4, { name: 'Arch Duke Latol', isRare: true, level: 55 })
+  })
+
+  it('parses regular non-rare cons and ignores non-con lines', () => {
+    const normal = parseConLogLine(
+      '[Wed Dec 23 14:00:00 2026] A froglok gaz knight regards you indifferently -- looks quite risky, but might be worth a try. (Lvl: 18)'
+    )
+    assert.deepEqual(normal, { name: 'A froglok gaz knight', isRare: false, level: 18 })
+    assert.equal(parseConLogLine('[Wed Dec 23 14:00:01 2026] You have slain a necrosis scarab!'), null)
+  })
+})
 
 describe('parseKillLogLine & isLikelyNamedKill', () => {
   it('parses player and group kill lines from real EQ Legends format', () => {
@@ -41,7 +76,46 @@ describe('parseKillLogLine & isLikelyNamedKill', () => {
   })
 })
 
-describe('recordKillMark clustering & deduplication', () => {
+describe('recordKillMark clustering, Rare promotion & deduplication', () => {
+  it('promotes article-prefixed mobs to Rare + Named when confirmed via Rare Creature con', () => {
+    const kill = parseKillLogLine('[Wed Dec 23 14:01:44 2026] You have slain a necrosis scarab!')
+    assert.ok(kill)
+    assert.equal(kill.isNamed, false)
+
+    const marked = recordKillMark({
+      prev: [],
+      kill,
+      loc: { ns: 100, ew: -50, z: -20 },
+      nowMs: 1_000,
+      logTs: 1_000,
+      inCrawl: true,
+      confirmedRare: true
+    })
+    assert.equal(marked[0].isRare, true)
+    assert.equal(marked[0].isNamed, true)
+    assert.equal(visibleKillMarks(marked, 'rare').length, 1)
+    assert.equal(cleanseTrashKillMarks(marked).length, 1)
+  })
+
+  it('retroactively promotes an existing zone kill mark when the mob is later conned as rare', () => {
+    const unconfirmed = recordKillMark({
+      prev: [],
+      kill: { name: 'a necrosis scarab', isNamed: false },
+      loc: { ns: 100, ew: -50, z: -20 },
+      nowMs: 1_000,
+      logTs: 1_000,
+      inCrawl: true
+    })
+    assert.equal(unconfirmed[0].isRare, false)
+    assert.equal(unconfirmed[0].isNamed, false)
+
+    const promoted = promoteRareKillMarks(unconfirmed, 'A necrosis scarab')
+    assert.equal(promoted[0].isRare, true)
+    assert.equal(promoted[0].isNamed, true)
+    // Promoting again is a no-op returning the same array reference.
+    assert.equal(promoteRareKillMarks(promoted, 'A necrosis scarab'), promoted)
+  })
+
   it('clusters repeat kills of the same mob within 34 units and separates distant kills', () => {
     const locA = { ns: 100, ew: 200, z: 10 }
     const locNear = { ns: 112, ew: 210, z: 14 }
@@ -60,7 +134,6 @@ describe('recordKillMark clustering & deduplication', () => {
     assert.equal(marks[0].count, 1)
     assert.equal(marks[0].inCrawl, true)
 
-    // Repeat kill nearby at a later timestamp clusters into count=2.
     marks = recordKillMark({
       prev: marks,
       kill: { name: 'crypt caretaker', isNamed: true },
@@ -73,7 +146,6 @@ describe('recordKillMark clustering & deduplication', () => {
     assert.equal(marks[0].count, 2)
     assert.equal(marks[0].lastTs, 60_000)
 
-    // Distant kill of the same mob name stays a distinct spawn mark.
     marks = recordKillMark({
       prev: marks,
       kill: { name: 'crypt caretaker', isNamed: true },
@@ -110,14 +182,23 @@ describe('recordKillMark clustering & deduplication', () => {
 })
 
 describe('visibility, cleansing, and crawl preset', () => {
-  it('filters by mode and cleanses by type, age, or single id', () => {
+  it('filters by mode and cleanses by rare, named, age, or single id', () => {
     const loc = { ns: 0, ew: 0, z: 0 }
     let marks = recordKillMark({
       prev: [],
-      kill: { name: 'Arch Duke Latol', isNamed: true },
+      kill: { name: 'a necrosis scarab', isNamed: false },
       loc,
       nowMs: 1_000,
       logTs: 1_000,
+      inCrawl: true,
+      confirmedRare: true
+    })
+    marks = recordKillMark({
+      prev: marks,
+      kill: { name: 'Arch Duke Latol', isNamed: true },
+      loc: { ns: 40, ew: 0, z: 0 },
+      nowMs: 2_000,
+      logTs: 2_000,
       inCrawl: true
     })
     marks = recordKillMark({
@@ -130,30 +211,33 @@ describe('visibility, cleansing, and crawl preset', () => {
     })
 
     assert.equal(visibleKillMarks(marks, 'off').length, 0)
-    assert.equal(visibleKillMarks(marks, 'named').length, 1)
-    assert.equal(visibleKillMarks(marks, 'all').length, 2)
+    assert.equal(visibleKillMarks(marks, 'rare').length, 1)
+    assert.equal(visibleKillMarks(marks, 'named').length, 2)
+    assert.equal(visibleKillMarks(marks, 'all').length, 3)
 
-    assert.equal(cleanseTrashKillMarks(marks).length, 1)
-    assert.equal(cleanseTrashKillMarks(marks)[0].name, 'Arch Duke Latol')
+    assert.equal(cleanseNonRareKillMarks(marks).length, 1)
+    assert.equal(cleanseNonRareKillMarks(marks)[0].name, 'a necrosis scarab')
+
+    assert.equal(cleanseTrashKillMarks(marks).length, 2)
 
     const recent = cleanseKillMarksOlderThan(marks, 3_600_000, 5_100_000)
     assert.equal(recent.length, 1)
     assert.equal(recent[0].name, 'froglok dar knight')
 
     const removed = removeKillMark(marks, marks[0].id)
-    assert.equal(removed.length, 1)
-    assert.equal(removed[0].name, 'froglok dar knight')
+    assert.equal(removed.length, 2)
 
-    assert.equal(nextKillMarksMode('off'), 'named')
+    assert.equal(nextKillMarksMode('off'), 'rare')
+    assert.equal(nextKillMarksMode('rare'), 'named')
     assert.equal(nextKillMarksMode('named'), 'all')
     assert.equal(nextKillMarksMode('all'), 'off')
   })
 
-  it('enables kill marks when Crawl Mode turns on from off, and preserves named mode', () => {
+  it('enables kill marks when Crawl Mode turns on from off, and preserves rare/named mode', () => {
     const activated = applyCrawlModePreset(DEFAULT_MAP3D_PREFS, true)
     assert.equal(activated.killMarksMode, 'all')
 
-    const keepNamed = applyCrawlModePreset({ ...DEFAULT_MAP3D_PREFS, killMarksMode: 'named' }, true)
-    assert.equal(keepNamed.killMarksMode, 'named')
+    const keepRare = applyCrawlModePreset({ ...DEFAULT_MAP3D_PREFS, killMarksMode: 'rare' }, true)
+    assert.equal(keepRare.killMarksMode, 'rare')
   })
 })

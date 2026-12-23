@@ -83,7 +83,7 @@ function isValidSize(v: unknown): v is TrailDotSize {
 }
 
 function isValidKillMode(v: unknown): v is KillMarksMode {
-  return v === 'off' || v === 'named' || v === 'all'
+  return v === 'off' || v === 'rare' || v === 'named' || v === 'all'
 }
 
 /** Toggle Dungeon Crawl preset cleanly: ON enables Fog + hides base nameds + marks kills; OFF disables Fog/Hide. */

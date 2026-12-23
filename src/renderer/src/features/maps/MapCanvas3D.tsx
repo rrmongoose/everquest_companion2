@@ -386,6 +386,7 @@ export default function MapCanvas3D(props: MapCanvas3DProps): JSX.Element {
             onClose={() => setCleanseOpen(false)}
             onRemoveOne={zoneKills.removeOne}
             onClearTrash={zoneKills.clearTrash}
+            onClearNonRare={zoneKills.clearNonRare}
             onClearOlderThan={zoneKills.clearOlderThan}
             onClearAll={zoneKills.clearAll}
           />

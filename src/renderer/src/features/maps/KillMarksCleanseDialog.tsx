@@ -31,6 +31,7 @@ export interface KillMarksCleanseDialogProps {
   onClose: () => void
   onRemoveOne: (id: string) => void
   onClearTrash: () => void
+  onClearNonRare: () => void
   onClearOlderThan: (maxAgeMs: number) => void
   onClearAll: () => void
 }
@@ -79,8 +80,12 @@ function KillMarkRow({
             {mark.count > 1 && (
               <Chip size="small" label={`x${String(mark.count)}`} sx={{ height: 18, fontSize: 10 }} />
             )}
-            {mark.isNamed && (
-              <Chip size="small" color="warning" label="Named" sx={{ height: 18, fontSize: 10 }} />
+            {mark.isRare ? (
+              <Chip size="small" color="warning" label="Rare Creature" sx={{ height: 18, fontSize: 10 }} />
+            ) : (
+              mark.isNamed && (
+                <Chip size="small" color="info" variant="outlined" label="Named" sx={{ height: 18, fontSize: 10 }} />
+              )
             )}
             {mark.inCrawl && (
               <Chip size="small" color="success" variant="outlined" label="Crawl" sx={{ height: 18, fontSize: 10 }} />
@@ -93,19 +98,22 @@ function KillMarkRow({
   )
 }
 
+function rankMark(m: KillMark): number {
+  if (m.isRare) return 2
+  return m.isNamed ? 1 : 0
+}
+
 export default function KillMarksCleanseDialog(p: KillMarksCleanseDialogProps): JSX.Element {
-  const { open, zoneName, marks, onClose, onRemoveOne, onClearTrash, onClearOlderThan, onClearAll } = p
+  const { open, zoneName, marks, onClose, onRemoveOne, onClearTrash, onClearNonRare, onClearOlderThan, onClearAll } = p
   const nowMs = Date.now()
   const sorted = useMemo(
-    () =>
-      [...marks].sort((a, b) => {
-        if (a.isNamed !== b.isNamed) return a.isNamed ? -1 : 1
-        return b.lastTs - a.lastTs
-      }),
+    () => [...marks].sort((a, b) => rankMark(b) - rankMark(a) || b.lastTs - a.lastTs),
     [marks]
   )
-  const namedCount = useMemo(() => marks.filter((m) => m.isNamed).length, [marks])
+  const rareCount = useMemo(() => marks.filter((m) => Boolean(m.isRare)).length, [marks])
+  const namedCount = useMemo(() => marks.filter((m) => m.isNamed || Boolean(m.isRare)).length, [marks])
   const trashCount = marks.length - namedCount
+  const nonRareCount = marks.length - rareCount
 
   return (
     <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
@@ -114,8 +122,8 @@ export default function KillMarksCleanseDialog(p: KillMarksCleanseDialogProps): 
       </DialogTitle>
       <DialogContent dividers sx={{ pt: 1.25 }}>
         <Typography variant="caption" color="text.secondary" display="block" sx={{ mb: 1 }}>
-          Recorded {String(marks.length)} spot(s): {String(namedCount)} named, {String(trashCount)} non-named.
-          Marks record your /loc when a creature dies and cluster repeat kills within 34 units.
+          Recorded {String(marks.length)} spot(s): {String(rareCount)} confirmed rare, {String(namedCount - rareCount)} named, {String(trashCount)} non-named.
+          Conning a mob with "- a rare creature -" tags it as a confirmed Dungeon Crawl rare kill.
         </Typography>
         {sorted.length === 0 ? (
           <Box sx={{ py: 3, textAlign: 'center' }}>
@@ -134,6 +142,9 @@ export default function KillMarksCleanseDialog(p: KillMarksCleanseDialogProps): 
       <DialogActions sx={{ flexWrap: 'wrap', gap: 0.75, px: 2, py: 1.25 }}>
         <Button size="small" variant="outlined" disabled={trashCount === 0} onClick={onClearTrash}>
           Clear non-named ({String(trashCount)})
+        </Button>
+        <Button size="small" variant="outlined" color="warning" disabled={nonRareCount === 0} onClick={onClearNonRare}>
+          Keep Rare only
         </Button>
         <Button size="small" variant="outlined" disabled={marks.length === 0} onClick={() => onClearOlderThan(ONE_HOUR_MS)}>
           Clear &gt; 1h

@@ -18,6 +18,7 @@ import type { Map3DColorMode } from './map3dWebgl'
 
 function killMarksLabel(mode: KillMarksMode, count: number): string {
   if (mode === 'off') return count > 0 ? `Kills: OFF (${String(count)})` : 'Kills: OFF'
+  if (mode === 'rare') return `Kills: Rare (${String(count)})`
   if (mode === 'named') return `Kills: Named (${String(count)})`
   return `Kills: All (${String(count)})`
 }
@@ -124,9 +125,9 @@ function KillMarksControls({
       <Chip
         size="small"
         data-testid="map3d-kill-marks"
-        title="Marks your /loc when mobs die (click to cycle OFF / Named / All)"
+        title="Marks your /loc when mobs die; /con '- a rare creature -' tags confirmed rares (cycle OFF / Rare / Named / All)"
         label={killMarksLabel(mode, count)}
-        color={active ? 'error' : 'default'}
+        color={mode === 'rare' ? 'warning' : active ? 'error' : 'default'}
         variant={active ? 'filled' : 'outlined'}
         onClick={onCycle}
         sx={{ height: 22, fontSize: 11 }}

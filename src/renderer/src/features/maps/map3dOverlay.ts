@@ -288,13 +288,24 @@ function drawDiamond(ctx: CanvasRenderingContext2D, px: number, py: number, r: n
   ctx.closePath()
 }
 
+const RARE_KILL_STYLE = {
+  r: 6,
+  fill: '#fbbf24',
+  stroke: '#ffffff',
+  lineWidth: 2,
+  font: '700 11px system-ui, sans-serif',
+  textColor: '#fef08a',
+  halo: true
+} as const
+
 const NAMED_KILL_STYLE = {
-  r: 5.5,
+  r: 5.2,
   fill: '#f59e0b',
   stroke: '#fef3c7',
-  lineWidth: 1.6,
+  lineWidth: 1.5,
   font: '600 11px system-ui, sans-serif',
-  textColor: '#fde68a'
+  textColor: '#fde68a',
+  halo: false
 } as const
 
 const TRASH_KILL_STYLE = {
@@ -303,8 +314,14 @@ const TRASH_KILL_STYLE = {
   stroke: '#ffe4e6',
   lineWidth: 1.1,
   font: '500 10px system-ui, sans-serif',
-  textColor: 'rgba(254, 205, 211, 0.88)'
+  textColor: 'rgba(254, 205, 211, 0.88)',
+  halo: false
 } as const
+
+function styleForKillMark(mark: KillMark): typeof RARE_KILL_STYLE | typeof NAMED_KILL_STYLE | typeof TRASH_KILL_STYLE {
+  if (mark.isRare) return RARE_KILL_STYLE
+  return mark.isNamed ? NAMED_KILL_STYLE : TRASH_KILL_STYLE
+}
 
 function drawKillMarkItem(
   p: Overlay3DParams,
@@ -316,10 +333,17 @@ function drawKillMarkItem(
   const s = projectPoint3D(mark, view)
   if (!s.visible) return
   const inBand = !zBand || (mark.z >= zBand[0] && mark.z <= zBand[1])
-  const st = mark.isNamed ? NAMED_KILL_STYLE : TRASH_KILL_STYLE
+  const st = styleForKillMark(mark)
 
   ctx.save()
   ctx.globalAlpha = inBand ? 1 : 0.28
+  if (st.halo) {
+    ctx.strokeStyle = 'rgba(253, 224, 71, 0.85)'
+    ctx.lineWidth = 1.6
+    ctx.beginPath()
+    ctx.arc(s.px, s.py, st.r + 4, 0, Math.PI * 2)
+    ctx.stroke()
+  }
   drawDiamond(ctx, s.px, s.py, st.r)
   ctx.fillStyle = st.fill
   ctx.fill()
@@ -330,15 +354,17 @@ function drawKillMarkItem(
   const cellKey = `${Math.floor(s.px / 110)}:${Math.floor(s.py / 18)}`
   if (!taken.has(cellKey)) {
     taken.add(cellKey)
-    const base = mark.name.slice(0, 26)
+    const prefix = mark.isRare ? '★ ' : ''
+    const base = `${prefix}${mark.name.slice(0, 26)}`
     const label = mark.count > 1 ? `${base} x${String(mark.count)}` : base
     ctx.font = st.font
     ctx.textAlign = 'left'
     ctx.textBaseline = 'middle'
-    ctx.fillStyle = 'rgba(8, 12, 22, 0.82)'
-    ctx.fillText(label, s.px + st.r + 5, s.py + 1)
+    const tx = s.px + st.r + (st.halo ? 7 : 4)
+    ctx.fillStyle = 'rgba(8, 12, 22, 0.85)'
+    ctx.fillText(label, tx + 1, s.py + 1)
     ctx.fillStyle = st.textColor
-    ctx.fillText(label, s.px + st.r + 4, s.py)
+    ctx.fillText(label, tx, s.py)
   }
   ctx.restore()
 }
@@ -348,12 +374,15 @@ function drawKillMarks(p: Overlay3DParams): void {
   if (!killMarks || killMarks.length === 0) return
   const view = viewOf(p)
   const taken = new Set<string>()
-  // Named kills claim label cells and stand out over trash kills.
+  // Priority order: confirmed Rare Creatures first, then heuristic Named, then trash.
   for (const m of killMarks) {
-    if (m.isNamed) drawKillMarkItem(p, m, view, taken)
+    if (m.isRare) drawKillMarkItem(p, m, view, taken)
   }
   for (const m of killMarks) {
-    if (!m.isNamed) drawKillMarkItem(p, m, view, taken)
+    if (!m.isRare && m.isNamed) drawKillMarkItem(p, m, view, taken)
+  }
+  for (const m of killMarks) {
+    if (!m.isRare && !m.isNamed) drawKillMarkItem(p, m, view, taken)
   }
 }
 
