@@ -14,6 +14,13 @@ function applyEnvLine(raw: string, out: Record<string, string>): void {
 }
 
 function readBuddyEnv(): Record<string, string> {
+  const empty: Record<string, string> = {
+    EQ_BUDDY_AI_PROVIDER: '',
+    EQ_BUDDY_AI_MODEL: '',
+    EQ_BUDDY_AI_BASE_URL: '',
+    EQ_BUDDY_AI_KEY: ''
+  }
+  if (process.env.EQ_PUBLIC_BUILD === '1') return empty
   const out: Record<string, string> = {
     EQ_BUDDY_AI_PROVIDER: process.env.EQ_BUDDY_AI_PROVIDER ?? '',
     EQ_BUDDY_AI_MODEL: process.env.EQ_BUDDY_AI_MODEL ?? '',

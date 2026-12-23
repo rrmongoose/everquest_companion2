@@ -136,6 +136,28 @@ export interface ReleaseNote {
  */
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    version: '2.6.0',
+    date: '2026-12-23',
+    entries: [
+      {
+        kind: 'new',
+        text: 'Missions now include turn-by-turn travel routes from your current zone. The app detects your active zone (flagging active instances) and routes using Classic and Kunark Druid Rings or Wizard Spires available on your current loadout.'
+      },
+      {
+        kind: 'new',
+        text: 'Coach and Mission prompts now check your active 3-class loadout first and filter your spellbook, saved loadouts, and ports to valid spells only. Spells and ports from swapped-away alt loadouts are excluded instead of being recommended on the wrong combo.'
+      },
+      {
+        kind: 'new',
+        text: 'Added the Bag & Era Audit panel to the Loot tab plus live Duplicate and Out-of-Era Loot Alerts (with an optional Voice Callout toggle). Spot duplicate gear or Hoard quest pieces and Velious/post-Kunark drops the instant you loot them.'
+      },
+      {
+        kind: 'changed',
+        text: 'Updated the default Google Gemini model to gemini-3.5-flash-lite and enabled strict JSON mode for Mission Builder responses so custom missions parse reliably every time.'
+      }
+    ]
+  },
+  {
     version: '2.5.0',
     date: '2026-12-23',
     entries: [
