@@ -136,6 +136,24 @@ export interface ReleaseNote {
  */
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    version: '2.11.0',
+    date: '2026-12-23',
+    entries: [
+      {
+        kind: 'new',
+        text: 'Added live Kill Marks to the 3D Map tab and 3D Map Overlay. Kills are stamped at your latest /loc, clustered within 34 map units with repeat counts, synced across windows, and kept visible even while Hide Base Nameds is active.'
+      },
+      {
+        kind: 'new',
+        text: 'Added Rare Creature /con detection ("- a rare creature -") so confirmed Dungeon Crawl required kills are tagged with gold halo star pins, even when the mob has a generic-looking name like "a necrosis scarab".'
+      },
+      {
+        kind: 'new',
+        text: 'Added a Kills mode toggle (OFF, Rare, Named, All) and Cleanse controls to remove individual marks, clear non-named trash, keep Rare only, clear marks older than 1h or 24h, or wipe a zone clean.'
+      }
+    ]
+  },
+  {
     version: '2.10.0',
     date: '2026-12-23',
     entries: [
