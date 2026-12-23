@@ -136,6 +136,24 @@ export interface ReleaseNote {
  */
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    version: '2.9.0',
+    date: '2026-12-23',
+    entries: [
+      {
+        kind: 'new',
+        text: 'Added a floating always-on-top 3D Map overlay you can open from the Overlays menu or the Maps 3D HUD. It renders a transparent WebGL minimap with your live /loc pulsing beacon, configurable breadcrumb trail, and an Auto-Follow camera that glides with you as you move.'
+      },
+      {
+        kind: 'new',
+        text: 'Lock the 3D Map overlay to make it click-through over EverQuest, or unlock it to orbit, pan, zoom, toggle Elevation or Pack colors, highlight your current Z floor, change trail colors and dot sizes, and dial in background transparency.'
+      },
+      {
+        kind: 'fixed',
+        text: 'Fixed Kunark zone name mapping so The Ruins of Sebilis (including Solo, Group, and Refined instances), Chardok, and Charasis link cleanly to their map files, 3D overlay, and mob drop tables.'
+      }
+    ]
+  },
+  {
     version: '2.8.1',
     date: '2026-12-23',
     entries: [
