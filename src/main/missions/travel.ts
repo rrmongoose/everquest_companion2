@@ -1,12 +1,11 @@
 // ============================================================================
-// main/missions/travel.ts — live EQ log & spellbook reader for Mission travel routing.
+// main/missions/travel.ts — live EQ log & active-loadout reader for travel routing.
 // ============================================================================
 
-import { closeSync, existsSync, openSync, readFileSync, readSync, statSync } from 'fs'
-import { join } from 'path'
+import { closeSync, existsSync, openSync, readSync, statSync } from 'fs'
 import type { CoachSnapshot } from '../../shared/coach/types'
 import type { MissionTravelContext } from '../../shared/missions/types'
-import { effectiveEqRoot } from '../log/config'
+import { readCharacterSpellbook } from '../coach/loadout'
 import { getActiveCharacter } from '../session'
 import {
   buildOfflineTravelPlan,
@@ -95,50 +94,58 @@ function readLogTravelData(logPath: string | undefined): {
   }
 }
 
-function readOptionalSpellbookNames(name: string | undefined, server: string | undefined): string[] {
-  if (!name || !server) return []
-  const candidates = [
-    join(effectiveEqRoot(), `${name}_${server}-Spellbook.txt`),
-    join(effectiveEqRoot(), `${name}-Spellbook.txt`)
-  ]
-  for (const path of candidates) {
-    if (!existsSync(path)) continue
-    try {
-      return readFileSync(path, 'utf8')
-        .split(/\r?\n/)
-        .map((line) => line.split('\t')[1]?.trim() ?? '')
-        .filter(Boolean)
-    } catch {
-      // Ignore unreadable optional dump.
-    }
-  }
-  return []
+interface PortAvailability {
+  hasDruidPorts: boolean
+  hasWizardPorts: boolean
+  altLoadoutPortClasses: string[]
+  detectedPortSpells: string[]
 }
 
-function collectKnownSpellNames(
-  snap: CoachSnapshot,
-  castSpells: readonly string[],
-  name: string | undefined,
-  server: string | undefined
-): string[] {
-  const out: string[] = [...castSpells]
-  for (const loadout of snap.loadouts) {
-    for (const g of loadout.gems) out.push(g.name)
+function resolvePortAvailability(
+  activeClasses: readonly string[],
+  druidSpells: readonly string[],
+  wizardSpells: readonly string[],
+  unlockedPortClasses: readonly string[]
+): PortAvailability {
+  const knowsLoadout = activeClasses.length > 0
+  const everDruid = druidSpells.length > 0 || unlockedPortClasses.some((c) => /druid/i.test(c))
+  const everWizard = wizardSpells.length > 0 || unlockedPortClasses.some((c) => /wizard/i.test(c))
+
+  if (knowsLoadout) {
+    const hasDruidPorts = activeClasses.includes('DRU')
+    const hasWizardPorts = activeClasses.includes('WIZ')
+    const altLoadoutPortClasses = [
+      !hasDruidPorts && everDruid ? 'DRU' : '',
+      !hasWizardPorts && everWizard ? 'WIZ' : ''
+    ].filter(Boolean)
+    const detectedPortSpells = [
+      ...(hasDruidPorts ? druidSpells : []),
+      ...(hasWizardPorts ? wizardSpells : [])
+    ].slice(0, 10)
+    return { hasDruidPorts, hasWizardPorts, altLoadoutPortClasses, detectedPortSpells }
   }
-  for (const c of snap.habits.topCasts) out.push(c.name)
-  out.push(...readOptionalSpellbookNames(name, server))
-  return out
+
+  // Loadout unknown: do not assume historical casts are active on the current loadout.
+  const altLoadoutPortClasses = [everDruid ? 'DRU' : '', everWizard ? 'WIZ' : ''].filter(Boolean)
+  return { hasDruidPorts: false, hasWizardPorts: false, altLoadoutPortClasses, detectedPortSpells: [] }
 }
 
-/** Detect current zone, Druid/Wizard port availability, and travel clickies for the active char. */
+/** Detect current zone, active-loadout ports, alt-swap ports, and travel clickies. */
 export function detectTravelContext(snap: CoachSnapshot): MissionTravelContext {
   const active = getActiveCharacter()
   const { currentZone, inInstance, castSpells } = readLogTravelData(active?.logPath)
 
-  const spellNames = collectKnownSpellNames(snap, castSpells, active?.name, active?.server)
-  const { druidSpells, wizardSpells } = classifyPortSpells(spellNames)
+  const sb = readCharacterSpellbook(active?.name, active?.server)
+  const loadoutGems = snap.loadouts.flatMap((lo) => lo.gems.map((g) => g.name))
+  const allHistoricalSpells = [...castSpells, ...loadoutGems, ...sb.spells]
+  const { druidSpells, wizardSpells } = classifyPortSpells(allHistoricalSpells)
+
   const unlocked = snap.achievements?.unlockedClasses ?? []
   const unlockedPortClasses = unlocked.filter((c) => /^(druid|wizard)$/i.test(c))
+  const activeLoadoutClasses = snap.activeLoadout?.classes ?? []
+  const loadoutProvenance = snap.activeLoadout?.provenance ?? 'unknown'
+
+  const ports = resolvePortAvailability(activeLoadoutClasses, druidSpells, wizardSpells, unlockedPortClasses)
 
   const travelClickies = snap.clickies
     .filter((c) => TRAVEL_CLICKY_RE.test(`${c.name} ${c.effect}`))
@@ -148,9 +155,9 @@ export function detectTravelContext(snap: CoachSnapshot): MissionTravelContext {
   return {
     currentZone,
     inInstance,
-    hasDruidPorts: druidSpells.length > 0 || unlockedPortClasses.some((c) => /druid/i.test(c)),
-    hasWizardPorts: wizardSpells.length > 0 || unlockedPortClasses.some((c) => /wizard/i.test(c)),
-    detectedPortSpells: [...druidSpells, ...wizardSpells].slice(0, 10),
+    activeLoadoutClasses,
+    loadoutProvenance,
+    ...ports,
     travelClickies,
     unlockedPortClasses
   }

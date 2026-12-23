@@ -146,19 +146,26 @@ function PromptRow({
 
 function formatPortBadge(ctx: MissionTravelContext): { label: string; hasPorts: boolean } {
   const parts = [ctx.hasDruidPorts ? 'Druid Ports' : '', ctx.hasWizardPorts ? 'Wizard Ports' : ''].filter(Boolean)
-  return { label: parts.length > 0 ? parts.join(' + ') : 'No self-ports detected', hasPorts: parts.length > 0 }
+  if (parts.length > 0) return { label: parts.join(' + '), hasPorts: true }
+  const swap = ctx.altLoadoutPortClasses.length > 0 ? ` (Alt swap: ${ctx.altLoadoutPortClasses.join('/')})` : ''
+  return { label: `No self-ports on loadout${swap}`, hasPorts: false }
 }
 
 function TravelContextStrip({ ctx }: { ctx: MissionTravelContext | null }): JSX.Element | null {
   if (!ctx) return null
   const { label: portLabel, hasPorts } = formatPortBadge(ctx)
-  if (!ctx.currentZone && !hasPorts) return null
+  const loadoutLabel =
+    ctx.activeLoadoutClasses.length > 0
+      ? `Loadout: ${ctx.activeLoadoutClasses.join(' / ')}`
+      : null
   const zoneLabel = ctx.currentZone
-    ? `Current zone: ${ctx.currentZone}${ctx.inInstance ? ' (instance)' : ''}`
+    ? `Zone: ${ctx.currentZone}${ctx.inInstance ? ' (instance)' : ''}`
     : null
+  if (!loadoutLabel && !zoneLabel && !hasPorts) return null
 
   return (
     <Stack direction="row" spacing={0.75} alignItems="center" flexWrap="wrap" useFlexGap>
+      {loadoutLabel && <Chip size="small" label={loadoutLabel} color="primary" variant="outlined" />}
       {zoneLabel && <Chip size="small" icon={<PlaceIcon sx={{ fontSize: 14 }} />} label={zoneLabel} variant="outlined" />}
       <Chip
         size="small"

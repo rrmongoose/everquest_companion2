@@ -21,12 +21,12 @@ import type {
 } from '../../shared/coach/types'
 import { DEFAULT_ALERT_PACK_ID } from '../data/defaultPacks'
 import { getDefaultSoundPackId } from '../storeSoundPacks'
-import { buildCoachSnapshot } from '../coach/analyze'
+import { buildCoachSnapshotWithLoadout } from '../coach/loadout'
 import { invokeCoachLlm } from '../coach/llm'
 import { getCoachPrefs, updateCoachPrefs } from '../coach/store'
 
 export function registerCoachIpc(): void {
-  ipcMain.handle(IPC.coachAnalyze, (): CoachSnapshot => buildCoachSnapshot())
+  ipcMain.handle(IPC.coachAnalyze, (): Promise<CoachSnapshot> => buildCoachSnapshotWithLoadout())
 
   ipcMain.handle(IPC.coachGetPrefs, (): CoachPrefs => getCoachPrefs())
 
@@ -39,7 +39,7 @@ export function registerCoachIpc(): void {
     if (!req || typeof req !== 'object') {
       return { ok: false, error: 'Invalid coach request.' }
     }
-    const snapshot = buildCoachSnapshot()
+    const snapshot = await buildCoachSnapshotWithLoadout()
     const querySeed = [req.questFocus, req.question].filter(Boolean).join(' ')
     const relevantQuestFacts =
       req.relevantQuestFacts ?? extractRelevantQuestFacts(querySeed, snapshot.questItemsHeld)

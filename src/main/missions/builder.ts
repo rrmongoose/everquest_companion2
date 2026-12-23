@@ -14,7 +14,8 @@ import type {
   MissionTravelContext
 } from '../../shared/missions/types'
 import { parseMissionDraftJson } from '../../shared/missions/validate'
-import { buildCoachSnapshot } from '../coach/analyze'
+import { buildCoachSnapshotWithLoadout } from '../coach/loadout'
+import { formatActiveLoadoutForPrompt } from '../coach/loadoutPure'
 import { invokeCoachLlm } from '../coach/llm'
 import { loadInventoryDump } from '../outputs'
 import { getActiveCharacter } from '../session'
@@ -124,15 +125,15 @@ function nonEmpty(value: string | undefined, fallback: string): string {
   return t && t.length > 0 ? t : fallback
 }
 
-/** Return detected current zone and Druid/Wizard port capabilities for the active character. */
-export function getMissionTravelContext(): MissionTravelContext {
-  return detectTravelContext(buildCoachSnapshot())
+/** Return detected current zone, active loadout, and Druid/Wizard port capabilities. */
+export async function getMissionTravelContext(): Promise<MissionTravelContext> {
+  return detectTravelContext(await buildCoachSnapshotWithLoadout())
 }
 
 /** Instant offline preset missions (work with zero AI setup). */
-export function buildPresetMission(req: MissionPresetRequest): MissionBuildResult {
+export async function buildPresetMission(req: MissionPresetRequest): Promise<MissionBuildResult> {
   const { wornBySlot, heldSet } = buildWornAndHeld()
-  const travelCtx = detectTravelContext(buildCoachSnapshot())
+  const travelCtx = detectTravelContext(await buildCoachSnapshotWithLoadout())
   const now = Date.now()
 
   if (req.preset === 'crawl') {
@@ -207,13 +208,17 @@ export function buildPresetMission(req: MissionPresetRequest): MissionBuildResul
   return { ok: true, mission, source: 'local' }
 }
 
-function assembleMissionPrompt(promptText: string, wornBySlot: ReadonlyMap<string, string>, heldSet: ReadonlySet<string>): {
+async function assembleMissionPrompt(
+  promptText: string,
+  wornBySlot: ReadonlyMap<string, string>,
+  heldSet: ReadonlySet<string>
+): Promise<{
   userPrompt: string
   zone: string | null
   travelCtx: MissionTravelContext
   copyPrompt: string
-} {
-  const snap = buildCoachSnapshot()
+}> {
+  const snap = await buildCoachSnapshotWithLoadout()
   const travelCtx = detectTravelContext(snap)
   const zone = detectMentionedZone(promptText)
   const zoneCards = zone ? buildZoneMobCards(zone, wornBySlot, heldSet, 14) : []
@@ -225,6 +230,7 @@ function assembleMissionPrompt(promptText: string, wornBySlot: ReadonlyMap<strin
 
   const header = [
     `Character: ${snap.characterName ?? 'Unknown'}@${snap.server ?? 'unknown'}`,
+    ...formatActiveLoadoutForPrompt(snap.activeLoadout),
     travelBlock,
     snap.worn.length > 0
       ? 'Worn gear: ' + snap.worn.slice(0, 18).map((w) => `${w.slot}:${w.name}`).join(', ')
@@ -320,7 +326,7 @@ export async function buildAiMission(req: MissionBuildRequest): Promise<MissionB
   if (!promptText) return { ok: false, error: 'Enter a mission goal first.' }
 
   const { wornBySlot, heldSet } = buildWornAndHeld()
-  const { userPrompt, zone, travelCtx, copyPrompt } = assembleMissionPrompt(promptText, wornBySlot, heldSet)
+  const { userPrompt, zone, travelCtx, copyPrompt } = await assembleMissionPrompt(promptText, wornBySlot, heldSet)
   const reply = await invokeCoachLlm(MISSION_SYSTEM_PROMPT, userPrompt, [], true)
   if (!reply.ok) {
     return { ok: false, error: reply.error, copyPrompt }
@@ -348,9 +354,9 @@ export async function buildAiMission(req: MissionBuildRequest): Promise<MissionB
 }
 
 /** Import & hydrate a Mission JSON pasted from ChatGPT / Claude / Gemini web. */
-export function importMissionFromJson(req: MissionImportRequest): MissionBuildResult {
+export async function importMissionFromJson(req: MissionImportRequest): Promise<MissionBuildResult> {
   const { wornBySlot, heldSet } = buildWornAndHeld()
-  const travelCtx = detectTravelContext(buildCoachSnapshot())
+  const travelCtx = detectTravelContext(await buildCoachSnapshotWithLoadout())
   const hydrated = hydrateDraftToMission({
     rawJson: req.rawJson,
     promptUsed: 'Imported from web AI',

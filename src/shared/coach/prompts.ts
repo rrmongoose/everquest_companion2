@@ -43,8 +43,29 @@ const ALERT_SYSTEM_PROMPT = [
   'Include a 1-2 sentence explanation outside the JSON block.'
 ].join('\n')
 
+function formatLoadoutHeaderLines(lo: CoachSnapshot['activeLoadout']): string[] {
+  if (!lo || (lo.classes.length === 0 && lo.ambiguousSlots.length === 0)) {
+    return ['Active 3-Class Loadout: Unknown (run /who <Char> or confirm loadout in Overview).']
+  }
+  const slots = [...lo.classes, ...lo.ambiguousSlots.map((c) => `(${c.join('/')})`)]
+  const meta = [lo.level ? `Lv ${lo.level}` : '', lo.provenance].filter(Boolean).join(', ')
+  const out = [
+    `Active 3-Class Loadout: ${slots.join(' / ')} (${meta})`,
+    'STRICT LOADOUT RULE: Recommend ONLY spells, songs, and ports castable by this Active 3-Class Loadout. Ignore spells from other loadouts unless noting a swap.'
+  ]
+  if (lo.validSpells.length > 0) {
+    const src = lo.hasSpellbookDump ? 'spellbook + loadouts + casts' : 'loadouts + casts'
+    const drop = lo.filteredOutCount > 0 ? `, ${lo.filteredOutCount} alt-loadout spells filtered out` : ''
+    out.push(`Valid spells for current loadout [${src}${drop}]: ${lo.validSpells.slice(0, 36).join(', ')}`)
+  }
+  return out
+}
+
 function summarizeCharacterHeader(s: CoachSnapshot): string {
-  const lines: string[] = [`Character: ${s.characterName ?? 'Unknown'}@${s.server ?? 'unknown'}`]
+  const lines: string[] = [
+    `Character: ${s.characterName ?? 'Unknown'}@${s.server ?? 'unknown'}`,
+    ...formatLoadoutHeaderLines(s.activeLoadout)
+  ]
   if (s.habits.stancesUsed.length > 0) {
     lines.push(`Stances seen: ${s.habits.stancesUsed.slice(0, 6).join(', ')}`)
   }

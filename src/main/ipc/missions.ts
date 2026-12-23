@@ -25,20 +25,20 @@ export function registerMissionsIpc(): void {
     return buildAiMission(req)
   })
 
-  ipcMain.handle(IPC.missionPreset, (_e, req: MissionPresetRequest): MissionBuildResult => {
+  ipcMain.handle(IPC.missionPreset, (_e, req: MissionPresetRequest): Promise<MissionBuildResult> => {
     if (!req || typeof req !== 'object') {
-      return { ok: false, error: 'Invalid preset request.' }
+      return Promise.resolve({ ok: false, error: 'Invalid preset request.' })
     }
     return buildPresetMission(req)
   })
 
-  ipcMain.handle(IPC.missionImport, (_e, req: MissionImportRequest): MissionBuildResult => {
+  ipcMain.handle(IPC.missionImport, (_e, req: MissionImportRequest): Promise<MissionBuildResult> => {
     if (!req || typeof req.rawJson !== 'string') {
-      return { ok: false, error: 'Invalid mission JSON.' }
+      return Promise.resolve({ ok: false, error: 'Invalid mission JSON.' })
     }
     return importMissionFromJson(req)
   })
 
   ipcMain.handle(IPC.missionZones, (): readonly string[] => POPULAR_MISSION_ZONES)
-  ipcMain.handle(IPC.missionTravelContext, (): MissionTravelContext => getMissionTravelContext())
+  ipcMain.handle(IPC.missionTravelContext, (): Promise<MissionTravelContext> => getMissionTravelContext())
 }

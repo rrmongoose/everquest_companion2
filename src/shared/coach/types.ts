@@ -217,12 +217,24 @@ export type ValidatedQuestLog =
   | { ok: true; headline: string; entries: GeneratedQuestEntry[] }
   | { ok: false; error: string }
 
+/** Active 3-class loadout resolved from the live combo engine + valid spellbook intersection. */
+export interface ActiveLoadoutSummary {
+  classes: string[]
+  ambiguousSlots: string[][]
+  level: number | null
+  provenance: 'user' | 'who' | 'inferred' | 'unknown'
+  validSpells: string[]
+  filteredOutCount: number
+  hasSpellbookDump: boolean
+}
+
 /** Full local analysis snapshot for the active character. */
 export interface CoachSnapshot {
   characterName: string | null
   server: string | null
   iniFile: string | null
   inventoryAgeIso: string | null
+  activeLoadout?: ActiveLoadoutSummary
   worn: WornSummaryItem[]
   wornStats: { upgradedCount: number; avgTier: string }
   clickies: DetectedClicky[]

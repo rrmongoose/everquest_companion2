@@ -72,8 +72,11 @@ export interface MissionTravelPlan {
 export interface MissionTravelContext {
   currentZone: string | null
   inInstance: boolean
+  activeLoadoutClasses: string[]
+  loadoutProvenance: 'user' | 'who' | 'inferred' | 'unknown'
   hasWizardPorts: boolean
   hasDruidPorts: boolean
+  altLoadoutPortClasses: string[]
   detectedPortSpells: string[]
   travelClickies: string[]
   unlockedPortClasses: string[]

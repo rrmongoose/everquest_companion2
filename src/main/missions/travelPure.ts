@@ -85,6 +85,12 @@ function buildTravelNotes(ctx: MissionTravelContext): string | undefined {
   if (ctx.inInstance && ctx.currentZone) {
     parts.push(`You are currently inside a ${ctx.currentZone} instance - port or zone out first.`)
   }
+  if (!ctx.hasDruidPorts && !ctx.hasWizardPorts && ctx.altLoadoutPortClasses.length > 0) {
+    const cur = ctx.activeLoadoutClasses.length > 0 ? ctx.activeLoadoutClasses.join('/') : 'current loadout'
+    parts.push(
+      `No self-ports on ${cur}. You can swap to an alt ${ctx.altLoadoutPortClasses.join('/')} loadout if you want to self-port.`
+    )
+  }
   if (ctx.travelClickies.length > 0) {
     parts.push(`Travel clickies detected: ${ctx.travelClickies.slice(0, 3).join(', ')}.`)
   }
@@ -144,16 +150,20 @@ export function buildOfflineTravelPlan(
 /** Compact verified Classic + Kunark travel & port reference for Gemini prompt injection. */
 export function formatTravelContextForPrompt(ctx: MissionTravelContext): string {
   const portSummary: string[] = []
-  if (ctx.hasDruidPorts) portSummary.push('DRUID PORTS AVAILABLE')
-  if (ctx.hasWizardPorts) portSummary.push('WIZARD PORTS AVAILABLE')
+  if (ctx.hasDruidPorts) portSummary.push('DRUID PORTS AVAILABLE ON CURRENT LOADOUT')
+  if (ctx.hasWizardPorts) portSummary.push('WIZARD PORTS AVAILABLE ON CURRENT LOADOUT')
   if (portSummary.length === 0) {
-    portSummary.push('No Druid/Wizard self-ports detected (use overland/boats or note closest port to request)')
+    const swapHint =
+      ctx.altLoadoutPortClasses.length > 0
+        ? ` (alt ${ctx.altLoadoutPortClasses.join('/')} ports exist ONLY if player swaps loadouts first)`
+        : ''
+    portSummary.push(`No Druid/Wizard self-ports on CURRENT loadout${swapHint}`)
   }
 
   return [
     `Current character zone: ${ctx.currentZone ?? 'Unknown'}${ctx.inInstance ? ' (inside an instance - must port or zone out first)' : ''}`,
     `Player port capabilities: ${portSummary.join(' + ')}`,
-    ctx.detectedPortSpells.length > 0 ? `Observed port spells: ${ctx.detectedPortSpells.join(', ')}` : '',
+    ctx.detectedPortSpells.length > 0 ? `Active-loadout port spells: ${ctx.detectedPortSpells.join(', ')}` : '',
     ctx.travelClickies.length > 0 ? `Travel clickies owned: ${ctx.travelClickies.join(', ')}` : '',
     'Verified EverQuest Legends (Classic + Kunark era ONLY - NO Plane of Knowledge books!) port hubs:',
     '- Druid Rings: Ring/Circle of the Combines (Dreadlands -> west to Frontier Mountains/Nurga/Droga; nw to Karnors Castle; east to Burning Woods -> east to Skyfire Mountains or north to Chardok or south to Emerald Jungle -> Trakanons Teeth/Old Sebilis), Commons, Karana (North Karana), Butcher, Feerrott (near Guk), Lavastorm (near Sol B), Ro (North Ro), Misty, Steamfont, Toxxulia, Surefall Glade.',

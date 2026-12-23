@@ -10,6 +10,11 @@ import type { Mission } from '../src/shared/missions/types.ts'
 import { buildZoneMobCards, detectMentionedZone } from '../src/main/missions/zoneHunt.ts'
 import { findMatchingWalkthroughs } from '../src/main/missions/walkthroughs.ts'
 import { buildOfflineTravelPlan, extractCurrentZoneFromLines } from '../src/main/missions/travelPure.ts'
+import {
+  filterSpellsForLoadout,
+  inferExclusiveClassesFromRecentCasts
+} from '../src/main/coach/loadoutPure.ts'
+import { spellClassIndex } from '../src/main/data/spellClasses.ts'
 
 describe('Mission Builder live matcher, zone hunt, and walkthroughs', () => {
   it('tracks real EQL Dungeon Crawls, Motes, Refunds, and auto-checks looted epic items', () => {
@@ -123,8 +128,11 @@ describe('Mission Builder live matcher, zone hunt, and walkthroughs', () => {
       {
         currentZone: 'The Ruins of Sebilis',
         inInstance: true,
+        activeLoadoutClasses: ['DRU', 'MNK', 'BRD'],
+        loadoutProvenance: 'who',
         hasDruidPorts: true,
         hasWizardPorts: false,
+        altLoadoutPortClasses: [],
         detectedPortSpells: ['Ring of the Combines'],
         travelClickies: [],
         unlockedPortClasses: ['Druid']
@@ -141,8 +149,11 @@ describe('Mission Builder live matcher, zone hunt, and walkthroughs', () => {
       {
         currentZone: 'West Freeport',
         inInstance: false,
+        activeLoadoutClasses: ['WIZ', 'ENC', 'CLR'],
+        loadoutProvenance: 'user',
         hasDruidPorts: false,
         hasWizardPorts: true,
+        altLoadoutPortClasses: [],
         detectedPortSpells: ['Emerald Portal'],
         travelClickies: [],
         unlockedPortClasses: ['Wizard']
@@ -151,6 +162,45 @@ describe('Mission Builder live matcher, zone hunt, and walkthroughs', () => {
     )
     assert.ok(wizPlan)
     assert.ok(wizPlan.portsUsed[0].includes('Emerald Portal'))
+
+    const nonPortPlan = buildOfflineTravelPlan(
+      {
+        currentZone: 'The Ruins of Sebilis',
+        inInstance: true,
+        activeLoadoutClasses: ['SHM', 'SHD', 'WAR'],
+        loadoutProvenance: 'inferred',
+        hasDruidPorts: false,
+        hasWizardPorts: false,
+        altLoadoutPortClasses: ['DRU'],
+        detectedPortSpells: [],
+        travelClickies: [],
+        unlockedPortClasses: []
+      },
+      'Skyfire Mountains'
+    )
+    assert.ok(nonPortPlan)
+    assert.equal(nonPortPlan.portsUsed.length, 0)
+    assert.ok(nonPortPlan.notes?.includes('alt DRU loadout'))
+
+    const idx = spellClassIndex()
+    const inferred = inferExclusiveClassesFromRecentCasts(
+      ['Avatar X', 'Shroud of Pain', 'Vampiric Embrace VII', 'Bane of Nife VII'],
+      idx
+    )
+    assert.ok(inferred.includes('SHM'))
+    assert.ok(inferred.includes('SHD'))
+
+    const filtered = filterSpellsForLoadout(
+      ['Avatar X', 'Vampiric Embrace VII', 'Shroud of Pain', 'Ring of the Combines', 'Circle of Toxxulia'],
+      ['SHM', 'SHD', 'WAR'],
+      idx
+    )
+    assert.ok(filtered.validSpells.includes('Avatar X'))
+    assert.ok(filtered.validSpells.includes('Vampiric Embrace VII'))
+    assert.ok(filtered.validSpells.includes('Shroud of Pain'))
+    assert.ok(!filtered.validSpells.includes('Ring of the Combines'))
+    assert.ok(!filtered.validSpells.includes('Circle of Toxxulia'))
+    assert.equal(filtered.filteredOutCount, 2)
 
     const parsed = parseMissionDraftJson(
       '```json\n{"title":"Nurga","summary":"Farm","kind":"crawl","zone":"Mines of Nurga","travelPlan":{"fromZone":"The Ruins of Sebilis","toZone":"Mines of Nurga","portsUsed":["Ring of the Combines"],"legs":["Port to Dreadlands","Run west to Frontier Mountains"]},"trackers":[{"label":"Crawls","kind":"crawl"}]}\n```'
