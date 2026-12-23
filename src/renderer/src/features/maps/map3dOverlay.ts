@@ -14,6 +14,13 @@ import {
   resolveTrailSize,
   type TrailDotSize
 } from './map3dPrefs'
+import {
+  computeFogBounds,
+  isNamedMobLabel,
+  isPointExplored,
+  resolveFogRadius
+} from './mapCrawl'
+import type { FogRenderState } from './map3dWebgl'
 import type { PlacedPin } from './mobPins'
 
 export interface TrailRenderStyle {
@@ -42,6 +49,8 @@ export interface Overlay3DParams {
   trailStyle: TrailRenderStyle
   pingAgeMs: number
   zBand: readonly [number, number] | null
+  hideNameds?: boolean
+  fog?: FogRenderState
 }
 
 function drawCompass(p: Overlay3DParams): void {
@@ -74,12 +83,30 @@ function drawCompass(p: Overlay3DParams): void {
   }
 }
 
+function labelHighlighted(
+  pt: MapPoint,
+  zBand: readonly [number, number] | null,
+  fog: FogRenderState | undefined,
+  fogCtx: { spec: ReturnType<typeof resolveFogRadius>; box: ReturnType<typeof computeFogBounds> } | null
+): boolean {
+  const inBand = !zBand || (pt.z >= zBand[0] && pt.z <= zBand[1])
+  if (!inBand) return false
+  if (!fog?.enabled || !fogCtx) return true
+  return isPointExplored(pt, fog.nodes, fogCtx.spec, fogCtx.box)
+}
+
 function drawLabels(p: Overlay3DParams): void {
-  const { ctx, points, layers, zBand } = p
+  const { ctx, points, layers, zBand, hideNameds, fog } = p
   if (!layers[1]) return
   const cellW = 105
   const cellH = 22
   const taken = new Set<string>()
+  const fogCtx = fog?.enabled
+    ? (() => {
+        const spec = resolveFogRadius(fog.radiusId)
+        return { spec, box: computeFogBounds(fog.nodes, spec) }
+      })()
+    : null
 
   ctx.font = '500 11px system-ui, sans-serif'
   ctx.textAlign = 'left'
@@ -87,17 +114,15 @@ function drawLabels(p: Overlay3DParams): void {
 
   const view = viewOf(p)
   for (const pt of points) {
-    if (!layers[pt.layer]) continue
+    if (!layers[pt.layer] || (hideNameds && isNamedMobLabel(pt))) continue
     const s = projectPoint3D(pt, view)
     if (!s.visible) continue
-    const inBand = !zBand || (pt.z >= zBand[0] && pt.z <= zBand[1])
-    const gx = Math.floor(s.px / cellW)
-    const gy = Math.floor(s.py / cellH)
-    const cellKey = `${gx}:${gy}`
+    const cellKey = `${Math.floor(s.px / cellW)}:${Math.floor(s.py / cellH)}`
     if (taken.has(cellKey)) continue
     taken.add(cellKey)
 
-    ctx.fillStyle = inBand ? 'rgba(226, 232, 240, 0.88)' : 'rgba(148, 163, 184, 0.25)'
+    const bright = labelHighlighted(pt, zBand, fog, fogCtx)
+    ctx.fillStyle = bright ? 'rgba(226, 232, 240, 0.9)' : 'rgba(148, 163, 184, 0.25)'
     ctx.beginPath()
     ctx.arc(s.px, s.py, 2.2, 0, Math.PI * 2)
     ctx.fill()
@@ -106,7 +131,7 @@ function drawLabels(p: Overlay3DParams): void {
 }
 
 function drawMobPins(p: Overlay3DParams): void {
-  const { ctx, pins, selectedPinId, bounds } = p
+  const { ctx, pins, selectedPinId, bounds, hideNameds } = p
   const midZ = (bounds.minZ + bounds.maxZ) / 2
   ctx.font = '600 11px system-ui, sans-serif'
   ctx.textAlign = 'left'
@@ -115,6 +140,7 @@ function drawMobPins(p: Overlay3DParams): void {
   const view = viewOf(p)
   for (const placed of pins) {
     const isSel = placed.row.id === selectedPinId
+    if (hideNameds && !isSel) continue
     const s = projectPoint3D({ x: placed.pin.x, y: placed.pin.y, z: midZ }, view)
     if (!s.visible) continue
     ctx.fillStyle = isSel ? '#f59e0b' : '#f97316'

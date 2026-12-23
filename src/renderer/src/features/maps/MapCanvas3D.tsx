@@ -8,6 +8,7 @@ import {
   type WheelEvent,
   useCallback,
   useEffect,
+  useMemo,
   useRef,
   useState
 } from 'react'
@@ -30,8 +31,10 @@ import {
   drawWebGl3D,
   initWebGl3D,
   uploadMapGeometry3D,
+  type FogRenderState,
   type WebGl3DContext
 } from './map3dWebgl'
+import { useZoneFog } from './useZoneFog'
 import type { PlacedPin } from './mobPins'
 
 export interface MapCanvas3DProps {
@@ -55,11 +58,12 @@ interface RenderLoopArgs {
   pingStartRef: React.MutableRefObject<number>
   size: { w: number; h: number }
   prefs: Map3DPrefs
+  fog: FogRenderState
   props: MapCanvas3DProps
 }
 
 function use3DRenderLoop(a: RenderLoopArgs): void {
-  const { glCanvasRef, overlayCanvasRef, glCtxRef, camRef, pingStartRef, size, prefs, props } = a
+  const { glCanvasRef, overlayCanvasRef, glCtxRef, camRef, pingStartRef, size, prefs, fog, props } = a
   const { data, layers, zBand, pins, selectedPinId, locMarker, locTrail } = props
   useEffect(() => {
     let raf = 0
@@ -106,7 +110,9 @@ function use3DRenderLoop(a: RenderLoopArgs): void {
               size: prefs.trailSize
             },
             pingAgeMs: Date.now() - pingStartRef.current,
-            zBand: activeBand
+            zBand: activeBand,
+            hideNameds: prefs.hideNameds,
+            fog
           })
         }
       }
@@ -114,7 +120,7 @@ function use3DRenderLoop(a: RenderLoopArgs): void {
     }
     raf = requestAnimationFrame(drawFrame)
     return () => cancelAnimationFrame(raf)
-  }, [glCanvasRef, overlayCanvasRef, glCtxRef, camRef, pingStartRef, size, data, layers, pins, selectedPinId, locMarker, locTrail, prefs, zBand])
+  }, [glCanvasRef, overlayCanvasRef, glCtxRef, camRef, pingStartRef, size, data, layers, pins, selectedPinId, locMarker, locTrail, prefs, fog, zBand])
 }
 
 function use3DInteractions(
@@ -175,6 +181,23 @@ function useElementSize(ref: React.RefObject<HTMLDivElement | null>): { w: numbe
   return size
 }
 
+function useSyncedMap3DPrefs(): [Map3DPrefs, (patch: Partial<Map3DPrefs>) => void] {
+  const [prefs, setPrefs] = useState<Map3DPrefs>(loadMap3DPrefs)
+  useEffect(() => {
+    const onStorage = (): void => setPrefs(loadMap3DPrefs())
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [])
+  const patchPrefs = useCallback((patch: Partial<Map3DPrefs>) => {
+    setPrefs((prev) => {
+      const next = { ...prev, ...patch }
+      saveMap3DPrefs(next)
+      return next
+    })
+  }, [])
+  return [prefs, patchPrefs]
+}
+
 export default function MapCanvas3D(props: MapCanvas3DProps): JSX.Element {
   const { data, layers, selectedAt, locMarker, locTrail, pingNonce, onClearTrail } = props
   const hostRef = useRef<HTMLDivElement>(null)
@@ -185,20 +208,16 @@ export default function MapCanvas3D(props: MapCanvas3DProps): JSX.Element {
   const pingStartRef = useRef<number>(Date.now())
 
   const size = useElementSize(hostRef)
-  const [prefs, setPrefs] = useState<Map3DPrefs>(loadMap3DPrefs)
+  const [prefs, patchPrefs] = useSyncedMap3DPrefs()
   const [glFailed, setGlFailed] = useState(false)
+  const [exploredPct, setExploredPct] = useState(0)
+  const zoneFog = useZoneFog(data.zone, locMarker, locTrail)
+  const fog = useMemo<FogRenderState>(
+    () => ({ enabled: prefs.fogEnabled, nodes: zoneFog.nodes, radiusId: prefs.fogRadius }),
+    [prefs.fogEnabled, zoneFog.nodes, prefs.fogRadius]
+  )
 
-  const patchPrefs = useCallback((patch: Partial<Map3DPrefs>) => {
-    setPrefs((prev) => {
-      const next = { ...prev, ...patch }
-      saveMap3DPrefs(next)
-      return next
-    })
-  }, [])
-
-  useEffect(() => {
-    camRef.current = fitCamera3D(data.bounds)
-  }, [data.zone, data.bounds])
+  useEffect(() => { camRef.current = fitCamera3D(data.bounds) }, [data.zone, data.bounds])
 
   useEffect(() => {
     if (!locMarker) return
@@ -208,11 +227,8 @@ export default function MapCanvas3D(props: MapCanvas3DProps): JSX.Element {
 
   useEffect(() => {
     if (!selectedAt) return
-    camRef.current = focusCamera3D(
-      camRef.current,
-      { x: selectedAt.x, y: selectedAt.y, z: selectedAt.z ?? (data.bounds.minZ + data.bounds.maxZ) / 2 },
-      data.bounds
-    )
+    const z = selectedAt.z ?? (data.bounds.minZ + data.bounds.maxZ) / 2
+    camRef.current = focusCamera3D(camRef.current, { x: selectedAt.x, y: selectedAt.y, z }, data.bounds)
   }, [selectedAt, data.bounds])
 
   useEffect(() => {
@@ -225,10 +241,12 @@ export default function MapCanvas3D(props: MapCanvas3DProps): JSX.Element {
 
   useEffect(() => {
     const ctx = glCtxRef.current
-    if (ctx) uploadMapGeometry3D(ctx, { lines: data.lines, bounds: data.bounds, layers, colorMode: prefs.colorMode })
-  }, [data.lines, data.bounds, layers, prefs.colorMode])
+    if (!ctx) return
+    const res = uploadMapGeometry3D(ctx, { lines: data.lines, bounds: data.bounds, layers, colorMode: prefs.colorMode, fog })
+    setExploredPct(res.exploredPct)
+  }, [data.lines, data.bounds, layers, prefs.colorMode, fog])
 
-  use3DRenderLoop({ glCanvasRef, overlayCanvasRef, glCtxRef, camRef, pingStartRef, size, prefs, props })
+  use3DRenderLoop({ glCanvasRef, overlayCanvasRef, glCtxRef, camRef, pingStartRef, size, prefs, fog, props })
   const handlers = use3DInteractions(camRef, data.bounds, size.h)
 
   return (
@@ -262,6 +280,7 @@ export default function MapCanvas3D(props: MapCanvas3DProps): JSX.Element {
             prefs={prefs}
             hasLoc={locMarker !== null}
             trailCount={locTrail.length}
+            exploredPct={exploredPct}
             onPatchPrefs={patchPrefs}
             onResetNorth={() => { camRef.current = { ...camRef.current, yaw: 0 } }}
             onFit={() => { camRef.current = fitCamera3D(data.bounds) }}
@@ -271,6 +290,7 @@ export default function MapCanvas3D(props: MapCanvas3DProps): JSX.Element {
               camRef.current = focusCamera3D(camRef.current, mapFromLoc(locMarker), data.bounds)
             }}
             onClearTrail={onClearTrail}
+            onResetFog={zoneFog.resetFog}
           />
         </>
       )}

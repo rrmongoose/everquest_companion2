@@ -9,6 +9,7 @@ import {
   type Map3DPrefs,
   type TrailDotSize
 } from '../features/maps/map3dPrefs'
+import { FOG_RADIUS_PRESETS, type FogRadiusId } from '../features/maps/mapCrawl'
 import { BgAlphaSlider } from './BgAlphaSlider'
 import type { OverlayChrome } from './useOverlayChrome'
 
@@ -33,6 +34,7 @@ export interface Map3DOverlayControlsProps {
   prefs: Map3DPrefs
   followLoc: boolean
   trailCount: number
+  exploredPct: number
   bgAlpha: number
   patchChrome: OverlayChrome['patch']
   noDrag: CSSProperties
@@ -41,6 +43,59 @@ export interface Map3DOverlayControlsProps {
   onResetNorth: () => void
   onFit: () => void
   onClearTrail: () => void
+  onResetFog: () => void
+}
+
+function nextFogRadius(cur: FogRadiusId): FogRadiusId {
+  const idx = FOG_RADIUS_PRESETS.findIndex((r) => r.id === cur)
+  return FOG_RADIUS_PRESETS[(idx + 1) % FOG_RADIUS_PRESETS.length].id
+}
+
+function CrawlRow({
+  prefs,
+  exploredPct,
+  onPatchPrefs,
+  onResetFog
+}: {
+  prefs: Map3DPrefs
+  exploredPct: number
+  onPatchPrefs: (patch: Partial<Map3DPrefs>) => void
+  onResetFog: () => void
+}): JSX.Element {
+  const rad = FOG_RADIUS_PRESETS.find((r) => r.id === prefs.fogRadius) ?? FOG_RADIUS_PRESETS[1]
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexWrap: 'wrap' }}>
+      <button
+        type="button"
+        style={pillStyle(prefs.hideNameds)}
+        onClick={() => onPatchPrefs({ hideNameds: !prefs.hideNameds })}
+      >
+        {prefs.hideNameds ? 'Nameds: OFF' : 'Hide Nameds'}
+      </button>
+      <button
+        type="button"
+        style={pillStyle(prefs.fogEnabled)}
+        onClick={() => onPatchPrefs({ fogEnabled: !prefs.fogEnabled })}
+      >
+        {prefs.fogEnabled ? `Fog: ${String(exploredPct)}%` : 'Fog: OFF'}
+      </button>
+      {prefs.fogEnabled && (
+        <>
+          <button
+            type="button"
+            style={pillStyle(false)}
+            title="Cycle fog reveal radius"
+            onClick={() => onPatchPrefs({ fogRadius: nextFogRadius(prefs.fogRadius) })}
+          >
+            Fog: {rad.label}
+          </button>
+          <button type="button" style={pillStyle(false)} onClick={onResetFog}>
+            Reset fog
+          </button>
+        </>
+      )}
+    </div>
+  )
 }
 
 function nextTrailSize(cur: TrailDotSize): TrailDotSize {
@@ -165,6 +220,13 @@ export default function Map3DOverlayControls(p: Map3DOverlayControlsProps): JSX.
         <span style={{ flex: 1 }} />
         <BgAlphaSlider bgAlpha={p.bgAlpha} patch={p.patchChrome} noDrag={p.noDrag} />
       </div>
+
+      <CrawlRow
+        prefs={prefs}
+        exploredPct={p.exploredPct}
+        onPatchPrefs={onPatchPrefs}
+        onResetFog={p.onResetFog}
+      />
     </div>
   )
 }

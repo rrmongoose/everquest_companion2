@@ -10,6 +10,8 @@ import { zoneShortName } from '@shared/zones'
 import type { EqLoc } from '../features/maps/mapGeometry'
 import { parseLiveLocLogLine } from '../features/maps/map3dMath'
 import { loadMap3DPrefs, saveMap3DPrefs, type Map3DPrefs } from '../features/maps/map3dPrefs'
+import type { ExploredNode } from '../features/maps/mapCrawl'
+import { useZoneFog } from '../features/maps/useZoneFog'
 import { loadPackPrefs } from '../features/maps/useMapData'
 import { useOverlayModule } from './useOverlayModule'
 
@@ -48,6 +50,25 @@ export interface Map3DOverlayData {
   prefs: Map3DPrefs
   patchPrefs: (patch: Partial<Map3DPrefs>) => void
   clearTrail: () => void
+  exploredNodes: readonly ExploredNode[]
+  resetFog: () => void
+}
+
+function useOverlayMap3DPrefs(): [Map3DPrefs, (patch: Partial<Map3DPrefs>) => void] {
+  const [prefs, setPrefs] = useState<Map3DPrefs>(() => loadMap3DPrefs())
+  useEffect(() => {
+    const onStorage = (): void => setPrefs(loadMap3DPrefs())
+    window.addEventListener('storage', onStorage)
+    return () => window.removeEventListener('storage', onStorage)
+  }, [])
+  const patchPrefs = useCallback((patch: Partial<Map3DPrefs>) => {
+    setPrefs((prev) => {
+      const next = { ...prev, ...patch }
+      saveMap3DPrefs(next)
+      return next
+    })
+  }, [])
+  return [prefs, patchPrefs]
 }
 
 export function useMap3DOverlayData(): Map3DOverlayData {
@@ -58,22 +79,16 @@ export function useMap3DOverlayData(): Map3DOverlayData {
   const [locMarker, setLocMarker] = useState<EqLoc | null>(null)
   const [locTrail, setLocTrail] = useState<EqLoc[]>([])
   const [pingTs, setPingTs] = useState<number>(() => Date.now())
-  const [prefs, setPrefs] = useState<Map3DPrefs>(() => loadMap3DPrefs())
+  const [prefs, patchPrefs] = useOverlayMap3DPrefs()
 
   const rawZone = liveZoneRaw ?? charSnap.zone
   const zoneShort = rawZone ? zoneShortName(rawZone) : null
   const zoneTitle = rawZone ?? '3D Map'
+  const zoneFog = useZoneFog(zoneShort, locMarker, locTrail)
 
   useEffect(() => {
     if (charSnap.zone) setLiveZoneRaw(charSnap.zone)
   }, [charSnap.zone])
-
-  // Sync preferences with Maps tab across BrowserWindows via storage events.
-  useEffect(() => {
-    const onStorage = (): void => setPrefs(loadMap3DPrefs())
-    window.addEventListener('storage', onStorage)
-    return () => window.removeEventListener('storage', onStorage)
-  }, [])
 
   // Load map geometry whenever active zone changes.
   useEffect(() => {
@@ -137,14 +152,6 @@ export function useMap3DOverlayData(): Map3DOverlayData {
     })
   }, [])
 
-  const patchPrefs = useCallback((patch: Partial<Map3DPrefs>) => {
-    setPrefs((prev) => {
-      const next = { ...prev, ...patch }
-      saveMap3DPrefs(next)
-      return next
-    })
-  }, [])
-
   const clearTrail = useCallback(() => {
     setLocTrail((prev) => (prev.length > 0 ? [prev[prev.length - 1]] : []))
   }, [])
@@ -159,6 +166,8 @@ export function useMap3DOverlayData(): Map3DOverlayData {
     pingTs,
     prefs,
     patchPrefs,
-    clearTrail
+    clearTrail,
+    exploredNodes: zoneFog.nodes,
+    resetFog: zoneFog.resetFog
   }
 }

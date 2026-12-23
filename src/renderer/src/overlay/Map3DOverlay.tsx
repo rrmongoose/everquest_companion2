@@ -2,16 +2,13 @@
 // overlay/Map3DOverlay.tsx — floating always-on-top transparent 3D minimap.
 // ============================================================================
 
-import { type JSX, type PointerEvent, type WheelEvent, useCallback, useEffect, useRef, useState } from 'react'
+import { type JSX, useCallback, useEffect, useRef, useState } from 'react'
 import { formatLoc } from '../features/maps/locMarker'
 import { DEFAULT_LAYERS, mapFromLoc, type EqLoc } from '../features/maps/mapGeometry'
 import {
   buildMvp3D,
   fitCamera3D,
   focusCamera3D,
-  orbitCamera3D,
-  panCamera3D,
-  zoomCamera3D,
   type Camera3D
 } from '../features/maps/map3dMath'
 import { renderOverlay3D } from '../features/maps/map3dOverlay'
@@ -22,6 +19,7 @@ import {
   type WebGl3DContext
 } from '../features/maps/map3dWebgl'
 import Map3DOverlayControls from './Map3DOverlayControls'
+import Map3DOverlayViewport from './Map3DOverlayViewport'
 import { OverlayHeader } from './OverlayHeader'
 import { useMap3DOverlayData, type Map3DOverlayData } from './useMap3DOverlayData'
 import { useOverlayChrome } from './useOverlayChrome'
@@ -29,12 +27,6 @@ import { useOverlayChrome } from './useOverlayChrome'
 const ACCENT = '#22d3ee'
 const ACCENT_BG = 'rgba(34, 211, 238, 0.22)'
 const LOC_FLOOR_HALF_BAND = 22
-
-interface DragState {
-  mode: 'orbit' | 'pan'
-  lastX: number
-  lastY: number
-}
 
 function glideCameraTowardLoc(cam: Camera3D, loc: EqLoc): void {
   const m = mapFromLoc(loc)
@@ -117,7 +109,13 @@ function paintOverlayFrame(a: PaintArgs): void {
       size: d.prefs.trailSize
     },
     pingAgeMs: Date.now() - d.pingTs,
-    zBand
+    zBand,
+    hideNameds: d.prefs.hideNameds,
+    fog: {
+      enabled: d.prefs.fogEnabled,
+      nodes: d.exploredNodes,
+      radiusId: d.prefs.fogRadius
+    }
   })
 }
 
@@ -138,114 +136,6 @@ function useContainerSize(ref: React.RefObject<HTMLDivElement>): { w: number; h:
   return size
 }
 
-interface ViewportProps {
-  locked: boolean
-  data: Map3DOverlayData
-  followLoc: boolean
-  onSetFollow: (v: boolean) => void
-  camRef: React.MutableRefObject<Camera3D | null>
-  paintFrame: () => void
-  hostRef: React.RefObject<HTMLDivElement>
-  glCanvasRef: React.RefObject<HTMLCanvasElement>
-  overlayCanvasRef: React.RefObject<HTMLCanvasElement>
-  viewportH: number
-}
-
-function Map3DOverlayViewport(p: ViewportProps): JSX.Element {
-  const dragRef = useRef<DragState | null>(null)
-
-  const onPointerDown = (e: PointerEvent<HTMLDivElement>): void => {
-    if (p.locked || !p.camRef.current) return
-    e.currentTarget.setPointerCapture(e.pointerId)
-    const isPan = e.button === 2 || e.shiftKey || e.button === 1
-    if (isPan) p.onSetFollow(false)
-    dragRef.current = { mode: isPan ? 'pan' : 'orbit', lastX: e.clientX, lastY: e.clientY }
-  }
-
-  const onPointerMove = (e: PointerEvent<HTMLDivElement>): void => {
-    const d = dragRef.current
-    if (!d || !p.camRef.current) return
-    const dx = e.clientX - d.lastX
-    const dy = e.clientY - d.lastY
-    d.lastX = e.clientX
-    d.lastY = e.clientY
-    p.camRef.current =
-      d.mode === 'orbit'
-        ? orbitCamera3D(p.camRef.current, dx, dy)
-        : panCamera3D(p.camRef.current, dx, dy, p.viewportH)
-    p.paintFrame()
-  }
-
-  const onPointerUp = (e: PointerEvent<HTMLDivElement>): void => {
-    if (!dragRef.current) return
-    try {
-      e.currentTarget.releasePointerCapture(e.pointerId)
-    } catch {
-      // Ignore if pointer capture already ended.
-    }
-    dragRef.current = null
-  }
-
-  const onWheel = (e: WheelEvent<HTMLDivElement>): void => {
-    if (p.locked || !p.camRef.current || !p.data.mapData) return
-    const factor = e.deltaY > 0 ? 1.12 : 0.89
-    p.camRef.current = zoomCamera3D(p.camRef.current, factor, p.data.mapData.bounds)
-    p.paintFrame()
-  }
-
-  return (
-    <div
-      ref={p.hostRef}
-      onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
-      onPointerUp={onPointerUp}
-      onContextMenu={(e) => e.preventDefault()}
-      onWheel={onWheel}
-      style={{
-        position: 'relative',
-        flex: 1,
-        minHeight: 0,
-        overflow: 'hidden',
-        cursor: p.locked ? 'default' : 'grab',
-        userSelect: 'none'
-      }}
-    >
-      <canvas
-        ref={p.glCanvasRef}
-        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', display: 'block' }}
-      />
-      <canvas
-        ref={p.overlayCanvasRef}
-        style={{
-          position: 'absolute',
-          inset: 0,
-          width: '100%',
-          height: '100%',
-          display: 'block',
-          pointerEvents: 'none'
-        }}
-      />
-      {!p.data.mapData && (
-        <div
-          style={{
-            position: 'absolute',
-            inset: 0,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: 12,
-            textAlign: 'center',
-            fontSize: 11,
-            color: 'rgba(226, 232, 240, 0.72)'
-          }}
-        >
-          {p.data.loadError ?? 'Enter a zone in EverQuest to load its 3D map.'}
-        </div>
-      )}
-    </div>
-  )
-}
-
 function useOverlayRenderer(
   data: Map3DOverlayData,
   followLoc: boolean,
@@ -254,6 +144,7 @@ function useOverlayRenderer(
   glCanvasRef: React.RefObject<HTMLCanvasElement>
   overlayCanvasRef: React.RefObject<HTMLCanvasElement>
   camRef: React.MutableRefObject<Camera3D | null>
+  exploredPct: number
   paintFrame: () => void
 } {
   const glCanvasRef = useRef<HTMLCanvasElement>(null)
@@ -261,6 +152,7 @@ function useOverlayRenderer(
   const glCtxRef = useRef<WebGl3DContext | null>(null)
   const camRef = useRef<Camera3D | null>(null)
   const initialFocusDoneRef = useRef(false)
+  const [exploredPct, setExploredPct] = useState(0)
   const stateRef = useRef({ data, followLoc, size })
   stateRef.current = { data, followLoc, size }
 
@@ -283,13 +175,25 @@ function useOverlayRenderer(
 
   useEffect(() => {
     if (!glCtxRef.current || !data.mapData) return
-    uploadMapGeometry3D(glCtxRef.current, {
+    const res = uploadMapGeometry3D(glCtxRef.current, {
       lines: data.mapData.lines,
       bounds: data.mapData.bounds,
       layers: DEFAULT_LAYERS,
-      colorMode: data.prefs.colorMode
+      colorMode: data.prefs.colorMode,
+      fog: {
+        enabled: data.prefs.fogEnabled,
+        nodes: data.exploredNodes,
+        radiusId: data.prefs.fogRadius
+      }
     })
-  }, [data.mapData, data.prefs.colorMode])
+    setExploredPct(res.exploredPct)
+  }, [
+    data.mapData,
+    data.prefs.colorMode,
+    data.prefs.fogEnabled,
+    data.prefs.fogRadius,
+    data.exploredNodes
+  ])
 
   const paintFrame = useCallback(() => {
     const s = stateRef.current
@@ -314,9 +218,19 @@ function useOverlayRenderer(
     }
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
-  }, [data.mapData, data.locMarker, data.locTrail, data.prefs, data.pingTs, followLoc, size, paintFrame])
+  }, [
+    data.mapData,
+    data.locMarker,
+    data.locTrail,
+    data.exploredNodes,
+    data.prefs,
+    data.pingTs,
+    followLoc,
+    size,
+    paintFrame
+  ])
 
-  return { glCanvasRef, overlayCanvasRef, camRef, paintFrame }
+  return { glCanvasRef, overlayCanvasRef, camRef, exploredPct, paintFrame }
 }
 
 export default function Map3DOverlay(): JSX.Element {
@@ -326,7 +240,7 @@ export default function Map3DOverlay(): JSX.Element {
   const [followLoc, setFollowLoc] = useState(true)
   const hostRef = useRef<HTMLDivElement>(null)
   const size = useContainerSize(hostRef)
-  const { glCanvasRef, overlayCanvasRef, camRef, paintFrame } = useOverlayRenderer(
+  const { glCanvasRef, overlayCanvasRef, camRef, exploredPct, paintFrame } = useOverlayRenderer(
     data,
     followLoc,
     size
@@ -363,14 +277,19 @@ export default function Map3DOverlay(): JSX.Element {
         tag="3D"
         title={data.zoneTitle}
         titleColor={ACCENT}
-        tail={data.locMarker ? formatLoc(data.locMarker) : undefined}
+        tail={
+          data.prefs.fogEnabled
+            ? `${String(exploredPct)}%${data.locMarker ? ` · ${formatLoc(data.locMarker)}` : ''}`
+            : data.locMarker
+              ? formatLoc(data.locMarker)
+              : undefined
+        }
         iconAccentBg={ACCENT_BG}
         chrome={{ locked, hovering, dragRegion, noDrag, toggleLock, capture }}
       />
       <Map3DOverlayViewport
         locked={locked}
         data={data}
-        followLoc={followLoc}
         onSetFollow={setFollowLoc}
         camRef={camRef}
         paintFrame={paintFrame}
@@ -384,6 +303,7 @@ export default function Map3DOverlay(): JSX.Element {
           prefs={data.prefs}
           followLoc={followLoc}
           trailCount={data.locTrail.length}
+          exploredPct={exploredPct}
           bgAlpha={bgAlpha}
           patchChrome={patch}
           noDrag={noDrag}
@@ -401,6 +321,7 @@ export default function Map3DOverlay(): JSX.Element {
             paintFrame()
           }}
           onClearTrail={data.clearTrail}
+          onResetFog={data.resetFog}
         />
       )}
     </div>

@@ -4,6 +4,15 @@
 
 import type { MapBounds, MapLines } from '@shared/maps'
 import { elevationRgb } from './map3dMath'
+import {
+  computeFogBounds,
+  isPointExplored,
+  resolveFogRadius,
+  type ExploredNode,
+  type FogBounds,
+  type FogRadiusId,
+  type FogRadiusSpec
+} from './mapCrawl'
 import type { LayerMask } from './mapGeometry'
 
 export type Map3DColorMode = 'elevation' | 'pack'
@@ -108,11 +117,52 @@ export function initWebGl3D(canvas: HTMLCanvasElement, transparent = false): Web
   }
 }
 
+export interface FogRenderState {
+  enabled: boolean
+  nodes: readonly ExploredNode[]
+  radiusId: FogRadiusId
+}
+
 export interface UploadGeometry3DOpts {
   lines: MapLines
   bounds: MapBounds
   layers: LayerMask
   colorMode: Map3DColorMode
+  fog?: FogRenderState
+}
+
+const FOG_DIM_RGB: readonly [number, number, number] = [0.15, 0.2, 0.28]
+
+interface FogLookup {
+  nodes: readonly ExploredNode[]
+  spec: FogRadiusSpec
+  box: FogBounds | null
+}
+
+function buildFogLookup(fog?: FogRenderState): FogLookup | null {
+  if (!fog?.enabled) return null
+  const spec = resolveFogRadius(fog.radiusId)
+  return { nodes: fog.nodes, spec, box: computeFogBounds(fog.nodes, spec) }
+}
+
+function writeFloorGrid(data: Float32Array, bounds: MapBounds, gridLines: number): number {
+  const gx0 = bounds.minX
+  const gx1 = bounds.maxX
+  const gy0 = bounds.minY
+  const gy1 = bounds.maxY
+  const gz = bounds.minZ - 2
+  const gridHalf = gridLines / 2
+  let ptr = 0
+  for (let i = 0; i < gridHalf; i++) {
+    const t = i / Math.max(1, gridHalf - 1)
+    const x = gx0 + (gx1 - gx0) * t
+    const y = gy0 + (gy1 - gy0) * t
+    data.set([x, gz, gy0, 0.14, 0.19, 0.28, x, gz, gy1, 0.14, 0.19, 0.28], ptr)
+    ptr += 12
+    data.set([gx0, gz, y, 0.14, 0.19, 0.28, gx1, gz, y, 0.14, 0.19, 0.28], ptr)
+    ptr += 12
+  }
+  return ptr
 }
 
 function resolveSegmentColor(
@@ -130,10 +180,15 @@ function resolveSegmentColor(
 }
 
 /** Build & upload interleaved `[x, z, y, r, g, b]` line vertices + faint ground grid. */
-export function uploadMapGeometry3D(ctx: WebGl3DContext, opts: UploadGeometry3DOpts): void {
+export function uploadMapGeometry3D(
+  ctx: WebGl3DContext,
+  opts: UploadGeometry3DOpts
+): { exploredPct: number } {
   const { lines, bounds, layers, colorMode } = opts
   const { coords, palette, colorIndex, layer, count } = lines
   const colorCfg = { colorMode, bounds, palette }
+  const fogLookup = buildFogLookup(opts.fog)
+
   let visibleSegs = 0
   for (let i = 0; i < count; i++) {
     if (layers[layer[i]]) visibleSegs++
@@ -142,26 +197,8 @@ export function uploadMapGeometry3D(ctx: WebGl3DContext, opts: UploadGeometry3DO
   const gridLines = 18
   const totalVerts = (visibleSegs + gridLines) * 2
   const data = new Float32Array(totalVerts * 6)
-  let ptr = 0
-
-  // Subtle floor grid at minZ for spatial depth perception
-  const gx0 = bounds.minX
-  const gx1 = bounds.maxX
-  const gy0 = bounds.minY
-  const gy1 = bounds.maxY
-  const gz = bounds.minZ - 2
-  const gridHalf = gridLines / 2
-  for (let i = 0; i < gridHalf; i++) {
-    const t = i / Math.max(1, gridHalf - 1)
-    const x = gx0 + (gx1 - gx0) * t
-    const y = gy0 + (gy1 - gy0) * t
-    // North-south grid line
-    data.set([x, gz, gy0, 0.16, 0.22, 0.32, x, gz, gy1, 0.16, 0.22, 0.32], ptr)
-    ptr += 12
-    // East-west grid line
-    data.set([gx0, gz, y, 0.16, 0.22, 0.32, gx1, gz, y, 0.16, 0.22, 0.32], ptr)
-    ptr += 12
-  }
+  let ptr = writeFloorGrid(data, bounds, gridLines)
+  let exploredSegs = 0
 
   for (let i = 0; i < count; i++) {
     if (!layers[layer[i]]) continue
@@ -172,27 +209,30 @@ export function uploadMapGeometry3D(ctx: WebGl3DContext, opts: UploadGeometry3DO
     const x2 = coords[o + 3]
     const y2 = coords[o + 4]
     const z2 = coords[o + 5]
+    const revealed =
+      fogLookup === null ||
+      isPointExplored(
+        { x: (x1 + x2) * 0.5, y: (y1 + y2) * 0.5, z: (z1 + z2) * 0.5 },
+        fogLookup.nodes,
+        fogLookup.spec,
+        fogLookup.box
+      )
+    if (revealed) exploredSegs++
+
     const pIdx = colorIndex[i] * 3
-    const [r1, g1, b1] = resolveSegmentColor(colorCfg, z1, pIdx)
-    const [r2, g2, b2] = resolveSegmentColor(colorCfg, z2, pIdx)
-    data[ptr++] = x1
-    data[ptr++] = z1
-    data[ptr++] = y1
-    data[ptr++] = r1
-    data[ptr++] = g1
-    data[ptr++] = b1
-    data[ptr++] = x2
-    data[ptr++] = z2
-    data[ptr++] = y2
-    data[ptr++] = r2
-    data[ptr++] = g2
-    data[ptr++] = b2
+    const [r1, g1, b1] = revealed ? resolveSegmentColor(colorCfg, z1, pIdx) : FOG_DIM_RGB
+    const [r2, g2, b2] = revealed ? resolveSegmentColor(colorCfg, z2, pIdx) : FOG_DIM_RGB
+    data.set([x1, z1, y1, r1, g1, b1, x2, z2, y2, r2, g2, b2], ptr)
+    ptr += 12
   }
 
   const { gl } = ctx
   gl.bindBuffer(gl.ARRAY_BUFFER, ctx.buffer)
   gl.bufferData(gl.ARRAY_BUFFER, data, gl.STATIC_DRAW)
   ctx.vertexCount = totalVerts
+  const exploredPct =
+    visibleSegs > 0 ? Math.min(100, Math.round((exploredSegs / visibleSegs) * 100)) : 0
+  return { exploredPct }
 }
 
 /** Render the 3D map geometry frame via WebGL. */

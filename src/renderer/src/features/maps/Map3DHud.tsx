@@ -11,17 +11,20 @@ import {
   type Map3DPrefs,
   type TrailDotSize
 } from './map3dPrefs'
+import { FOG_RADIUS_PRESETS, type FogRadiusId } from './mapCrawl'
 import type { Map3DColorMode } from './map3dWebgl'
 
 export interface Map3DHudProps {
   prefs: Map3DPrefs
   hasLoc: boolean
   trailCount: number
+  exploredPct: number
   onPatchPrefs: (patch: Partial<Map3DPrefs>) => void
   onResetNorth: () => void
   onFit: () => void
   onFlyToLoc: () => void
   onClearTrail: () => void
+  onResetFog: () => void
 }
 
 function TrailControlsRow({
@@ -88,6 +91,62 @@ function TrailControlsRow({
         <Button size="small" variant="text" color="warning" onClick={onClearTrail} sx={{ py: 0.15, fontSize: 11 }}>
           Clear trail ({trailCount})
         </Button>
+      )}
+    </Stack>
+  )
+}
+
+function CrawlControlsRow({
+  prefs,
+  exploredPct,
+  onPatchPrefs,
+  onResetFog
+}: {
+  prefs: Map3DPrefs
+  exploredPct: number
+  onPatchPrefs: (patch: Partial<Map3DPrefs>) => void
+  onResetFog: () => void
+}): JSX.Element {
+  return (
+    <Stack direction="row" spacing={0.75} alignItems="center" flexWrap="wrap" useFlexGap>
+      <Chip
+        size="small"
+        data-testid="map3d-hide-nameds"
+        label={prefs.hideNameds ? 'Nameds: HIDDEN' : 'Hide Nameds'}
+        color={prefs.hideNameds ? 'warning' : 'default'}
+        variant={prefs.hideNameds ? 'filled' : 'outlined'}
+        onClick={() => onPatchPrefs({ hideNameds: !prefs.hideNameds })}
+        sx={{ height: 22, fontSize: 11 }}
+      />
+      <Chip
+        size="small"
+        data-testid="map3d-fog-toggle"
+        label={prefs.fogEnabled ? `Fog: ON (${String(exploredPct)}%)` : 'Fog of War: OFF'}
+        color={prefs.fogEnabled ? 'secondary' : 'default'}
+        variant={prefs.fogEnabled ? 'filled' : 'outlined'}
+        onClick={() => onPatchPrefs({ fogEnabled: !prefs.fogEnabled })}
+        sx={{ height: 22, fontSize: 11 }}
+      />
+      {prefs.fogEnabled && (
+        <>
+          <ToggleButtonGroup
+            size="small"
+            exclusive
+            value={prefs.fogRadius}
+            onChange={(_e, v: FogRadiusId | null) => {
+              if (v) onPatchPrefs({ fogRadius: v })
+            }}
+          >
+            {FOG_RADIUS_PRESETS.map((r) => (
+              <ToggleButton key={r.id} value={r.id} sx={{ py: 0.15, px: 0.7, fontSize: 11 }}>
+                {r.label}
+              </ToggleButton>
+            ))}
+          </ToggleButtonGroup>
+          <Button size="small" variant="text" color="warning" onClick={onResetFog} sx={{ py: 0.15, fontSize: 11 }}>
+            Reset fog
+          </Button>
+        </>
       )}
     </Stack>
   )
@@ -181,6 +240,13 @@ export default function Map3DHud(p: Map3DHudProps): JSX.Element {
           trailCount={p.trailCount}
           onPatchPrefs={onPatchPrefs}
           onClearTrail={p.onClearTrail}
+        />
+
+        <CrawlControlsRow
+          prefs={prefs}
+          exploredPct={p.exploredPct}
+          onPatchPrefs={onPatchPrefs}
+          onResetFog={p.onResetFog}
         />
 
         <Typography variant="caption" color="text.secondary" sx={{ fontSize: 11 }}>

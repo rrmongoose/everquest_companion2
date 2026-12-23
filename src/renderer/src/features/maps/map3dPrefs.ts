@@ -3,6 +3,7 @@
 // ============================================================================
 
 import type { Map3DColorMode } from './map3dWebgl'
+import type { FogRadiusId } from './mapCrawl'
 
 export type TrailDotSize = 'sm' | 'md' | 'lg' | 'xl'
 
@@ -43,6 +44,9 @@ export interface Map3DPrefs {
   trailEnabled: boolean
   trailColorId: string
   trailSize: TrailDotSize
+  hideNameds: boolean
+  fogEnabled: boolean
+  fogRadius: FogRadiusId
 }
 
 const STORAGE_KEY = 'eq.maps.3dPrefs.v1'
@@ -53,7 +57,10 @@ export const DEFAULT_MAP3D_PREFS: Map3DPrefs = {
   highlightLocFloor: false,
   trailEnabled: true,
   trailColorId: 'cyan',
-  trailSize: 'md'
+  trailSize: 'md',
+  hideNameds: false,
+  fogEnabled: false,
+  fogRadius: 'md'
 }
 
 export function resolveTrailColor(id: string): TrailColorPreset {
@@ -68,6 +75,10 @@ function isValidSize(v: unknown): v is TrailDotSize {
   return v === 'sm' || v === 'md' || v === 'lg' || v === 'xl'
 }
 
+function isValidFogRadius(v: unknown): v is FogRadiusId {
+  return v === 'sm' || v === 'md' || v === 'lg'
+}
+
 export function loadMap3DPrefs(): Map3DPrefs {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
@@ -79,7 +90,10 @@ export function loadMap3DPrefs(): Map3DPrefs {
       highlightLocFloor: p.highlightLocFloor === true,
       trailEnabled: p.trailEnabled !== false,
       trailColorId: typeof p.trailColorId === 'string' ? p.trailColorId : 'cyan',
-      trailSize: isValidSize(p.trailSize) ? p.trailSize : 'md'
+      trailSize: isValidSize(p.trailSize) ? p.trailSize : 'md',
+      hideNameds: p.hideNameds === true,
+      fogEnabled: p.fogEnabled === true,
+      fogRadius: isValidFogRadius(p.fogRadius) ? p.fogRadius : 'md'
     }
   } catch {
     return DEFAULT_MAP3D_PREFS
