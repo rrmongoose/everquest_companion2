@@ -10,6 +10,7 @@ import {
   type TrailDotSize
 } from '../features/maps/map3dPrefs'
 import { FOG_RADIUS_MAX, FOG_RADIUS_MIN, FOG_RADIUS_STEP } from '../features/maps/mapCrawl'
+import { nextKillMarksMode, type KillMarksMode } from '../features/maps/mapKillMarks'
 import { BgAlphaSlider } from './BgAlphaSlider'
 import type { OverlayChrome } from './useOverlayChrome'
 
@@ -46,20 +47,38 @@ export interface Map3DOverlayControlsProps {
   onFit: () => void
   onClearTrail: () => void
   onResetFog: () => void
+  killMarksCount: number
+  hasTrashKills: boolean
+  onClearTrashKills: () => void
+  onClearAllKills: () => void
+}
+
+function overlayKillsLabel(mode: KillMarksMode, count: number): string {
+  if (mode === 'off') return count > 0 ? `Kills: OFF (${String(count)})` : 'Kills: OFF'
+  if (mode === 'named') return `Kills: Named (${String(count)})`
+  return `Kills: All (${String(count)})`
 }
 
 function CrawlRow({
   prefs,
   exploredPct,
+  killMarksCount,
+  hasTrashKills,
   onPatchPrefs,
   onToggleCrawlMode,
-  onResetFog
+  onResetFog,
+  onClearTrashKills,
+  onClearAllKills
 }: {
   prefs: Map3DPrefs
   exploredPct: number
+  killMarksCount: number
+  hasTrashKills: boolean
   onPatchPrefs: (patch: Partial<Map3DPrefs>) => void
   onToggleCrawlMode: () => void
   onResetFog: () => void
+  onClearTrashKills: () => void
+  onClearAllKills: () => void
 }): JSX.Element {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexWrap: 'wrap' }}>
@@ -73,6 +92,24 @@ function CrawlRow({
       >
         {prefs.hideNameds ? 'Nameds: OFF' : 'Hide Nameds'}
       </button>
+      <button
+        type="button"
+        title="Marks your /loc when mobs die (click to cycle OFF / Named / All)"
+        style={pillStyle(prefs.killMarksMode !== 'off')}
+        onClick={() => onPatchPrefs({ killMarksMode: nextKillMarksMode(prefs.killMarksMode) })}
+      >
+        {overlayKillsLabel(prefs.killMarksMode, killMarksCount)}
+      </button>
+      {hasTrashKills && (
+        <button type="button" style={pillStyle(false)} onClick={onClearTrashKills}>
+          Cleanse trash
+        </button>
+      )}
+      {killMarksCount > 0 && (
+        <button type="button" style={pillStyle(false)} onClick={onClearAllKills}>
+          Clear kills
+        </button>
+      )}
       <button
         type="button"
         style={pillStyle(prefs.fogEnabled)}
@@ -237,9 +274,13 @@ export default function Map3DOverlayControls(p: Map3DOverlayControlsProps): JSX.
       <CrawlRow
         prefs={prefs}
         exploredPct={p.exploredPct}
+        killMarksCount={p.killMarksCount}
+        hasTrashKills={p.hasTrashKills}
         onPatchPrefs={onPatchPrefs}
         onToggleCrawlMode={p.onToggleCrawlMode}
         onResetFog={p.onResetFog}
+        onClearTrashKills={p.onClearTrashKills}
+        onClearAllKills={p.onClearAllKills}
       />
     </div>
   )

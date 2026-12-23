@@ -21,6 +21,7 @@ import {
   resolveFogRadius
 } from './mapCrawl'
 import type { FogRenderState } from './map3dWebgl'
+import type { KillMark } from './mapKillMarks'
 import type { PlacedPin } from './mobPins'
 
 export interface TrailRenderStyle {
@@ -51,6 +52,7 @@ export interface Overlay3DParams {
   zBand: readonly [number, number] | null
   hideNameds?: boolean
   fog?: FogRenderState
+  killMarks?: readonly KillMark[]
 }
 
 function drawCompass(p: Overlay3DParams): void {
@@ -277,12 +279,91 @@ function drawLocBeacon(p: Overlay3DParams): void {
   ctx.fillText(label, bx + 6, by)
 }
 
+function drawDiamond(ctx: CanvasRenderingContext2D, px: number, py: number, r: number): void {
+  ctx.beginPath()
+  ctx.moveTo(px, py - r)
+  ctx.lineTo(px + r, py)
+  ctx.lineTo(px, py + r)
+  ctx.lineTo(px - r, py)
+  ctx.closePath()
+}
+
+const NAMED_KILL_STYLE = {
+  r: 5.5,
+  fill: '#f59e0b',
+  stroke: '#fef3c7',
+  lineWidth: 1.6,
+  font: '600 11px system-ui, sans-serif',
+  textColor: '#fde68a'
+} as const
+
+const TRASH_KILL_STYLE = {
+  r: 3.8,
+  fill: '#fb7185',
+  stroke: '#ffe4e6',
+  lineWidth: 1.1,
+  font: '500 10px system-ui, sans-serif',
+  textColor: 'rgba(254, 205, 211, 0.88)'
+} as const
+
+function drawKillMarkItem(
+  p: Overlay3DParams,
+  mark: KillMark,
+  view: ProjectView3D,
+  taken: Set<string>
+): void {
+  const { ctx, zBand } = p
+  const s = projectPoint3D(mark, view)
+  if (!s.visible) return
+  const inBand = !zBand || (mark.z >= zBand[0] && mark.z <= zBand[1])
+  const st = mark.isNamed ? NAMED_KILL_STYLE : TRASH_KILL_STYLE
+
+  ctx.save()
+  ctx.globalAlpha = inBand ? 1 : 0.28
+  drawDiamond(ctx, s.px, s.py, st.r)
+  ctx.fillStyle = st.fill
+  ctx.fill()
+  ctx.strokeStyle = st.stroke
+  ctx.lineWidth = st.lineWidth
+  ctx.stroke()
+
+  const cellKey = `${Math.floor(s.px / 110)}:${Math.floor(s.py / 18)}`
+  if (!taken.has(cellKey)) {
+    taken.add(cellKey)
+    const base = mark.name.slice(0, 26)
+    const label = mark.count > 1 ? `${base} x${String(mark.count)}` : base
+    ctx.font = st.font
+    ctx.textAlign = 'left'
+    ctx.textBaseline = 'middle'
+    ctx.fillStyle = 'rgba(8, 12, 22, 0.82)'
+    ctx.fillText(label, s.px + st.r + 5, s.py + 1)
+    ctx.fillStyle = st.textColor
+    ctx.fillText(label, s.px + st.r + 4, s.py)
+  }
+  ctx.restore()
+}
+
+function drawKillMarks(p: Overlay3DParams): void {
+  const { killMarks } = p
+  if (!killMarks || killMarks.length === 0) return
+  const view = viewOf(p)
+  const taken = new Set<string>()
+  // Named kills claim label cells and stand out over trash kills.
+  for (const m of killMarks) {
+    if (m.isNamed) drawKillMarkItem(p, m, view, taken)
+  }
+  for (const m of killMarks) {
+    if (!m.isNamed) drawKillMarkItem(p, m, view, taken)
+  }
+}
+
 /** Paint the entire 2D overlay layer over the 3D WebGL frame. */
 export function renderOverlay3D(p: Overlay3DParams): void {
   p.ctx.clearRect(0, 0, p.width, p.height)
   drawCompass(p)
   drawLabels(p)
   drawMobPins(p)
+  drawKillMarks(p)
   drawLocTrail(p)
   drawLocBeacon(p)
 }

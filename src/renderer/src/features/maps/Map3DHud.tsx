@@ -13,13 +13,21 @@ import {
   type TrailDotSize
 } from './map3dPrefs'
 import { FOG_RADIUS_MAX, FOG_RADIUS_MIN, FOG_RADIUS_STEP } from './mapCrawl'
+import { nextKillMarksMode, type KillMarksMode } from './mapKillMarks'
 import type { Map3DColorMode } from './map3dWebgl'
+
+function killMarksLabel(mode: KillMarksMode, count: number): string {
+  if (mode === 'off') return count > 0 ? `Kills: OFF (${String(count)})` : 'Kills: OFF'
+  if (mode === 'named') return `Kills: Named (${String(count)})`
+  return `Kills: All (${String(count)})`
+}
 
 export interface Map3DHudProps {
   prefs: Map3DPrefs
   hasLoc: boolean
   trailCount: number
   exploredPct: number
+  killMarksCount: number
   onPatchPrefs: (patch: Partial<Map3DPrefs>) => void
   onToggleCrawlMode: () => void
   onResetNorth: () => void
@@ -27,6 +35,7 @@ export interface Map3DHudProps {
   onCenterOnMe: () => void
   onClearTrail: () => void
   onResetFog: () => void
+  onOpenCleanseKills: () => void
 }
 
 function TrailControlsRow({
@@ -98,18 +107,62 @@ function TrailControlsRow({
   )
 }
 
+function KillMarksControls({
+  mode,
+  count,
+  onCycle,
+  onOpenCleanse
+}: {
+  mode: KillMarksMode
+  count: number
+  onCycle: () => void
+  onOpenCleanse: () => void
+}): JSX.Element {
+  const active = mode !== 'off'
+  return (
+    <>
+      <Chip
+        size="small"
+        data-testid="map3d-kill-marks"
+        title="Marks your /loc when mobs die (click to cycle OFF / Named / All)"
+        label={killMarksLabel(mode, count)}
+        color={active ? 'error' : 'default'}
+        variant={active ? 'filled' : 'outlined'}
+        onClick={onCycle}
+        sx={{ height: 22, fontSize: 11 }}
+      />
+      {count > 0 && (
+        <Button
+          size="small"
+          variant="text"
+          color="warning"
+          data-testid="map3d-cleanse-kills"
+          onClick={onOpenCleanse}
+          sx={{ py: 0.15, fontSize: 11 }}
+        >
+          Cleanse
+        </Button>
+      )}
+    </>
+  )
+}
+
 function CrawlControlsRow({
   prefs,
   exploredPct,
+  killMarksCount,
   onPatchPrefs,
   onToggleCrawlMode,
-  onResetFog
+  onResetFog,
+  onOpenCleanseKills
 }: {
   prefs: Map3DPrefs
   exploredPct: number
+  killMarksCount: number
   onPatchPrefs: (patch: Partial<Map3DPrefs>) => void
   onToggleCrawlMode: () => void
   onResetFog: () => void
+  onOpenCleanseKills: () => void
 }): JSX.Element {
   return (
     <Stack direction="row" spacing={0.75} alignItems="center" flexWrap="wrap" useFlexGap>
@@ -130,6 +183,12 @@ function CrawlControlsRow({
         variant={prefs.hideNameds ? 'filled' : 'outlined'}
         onClick={() => onPatchPrefs({ hideNameds: !prefs.hideNameds })}
         sx={{ height: 22, fontSize: 11 }}
+      />
+      <KillMarksControls
+        mode={prefs.killMarksMode}
+        count={killMarksCount}
+        onCycle={() => onPatchPrefs({ killMarksMode: nextKillMarksMode(prefs.killMarksMode) })}
+        onOpenCleanse={onOpenCleanseKills}
       />
       <Chip
         size="small"
@@ -270,9 +329,11 @@ export default function Map3DHud(p: Map3DHudProps): JSX.Element {
         <CrawlControlsRow
           prefs={prefs}
           exploredPct={p.exploredPct}
+          killMarksCount={p.killMarksCount}
           onPatchPrefs={onPatchPrefs}
           onToggleCrawlMode={p.onToggleCrawlMode}
           onResetFog={p.onResetFog}
+          onOpenCleanseKills={p.onOpenCleanseKills}
         />
 
         <Typography variant="caption" color="text.secondary" sx={{ fontSize: 11 }}>

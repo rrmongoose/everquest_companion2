@@ -12,6 +12,7 @@ import {
   type Camera3D
 } from '../features/maps/map3dMath'
 import { renderOverlay3D } from '../features/maps/map3dOverlay'
+import { visibleKillMarks } from '../features/maps/mapKillMarks'
 import {
   drawWebGl3D,
   initWebGl3D,
@@ -115,7 +116,8 @@ function paintOverlayFrame(a: PaintArgs): void {
       enabled: d.prefs.fogEnabled,
       nodes: d.exploredNodes,
       radius: d.prefs.fogRadius
-    }
+    },
+    killMarks: visibleKillMarks(d.killMarks, d.prefs.killMarksMode)
   })
 }
 
@@ -223,6 +225,7 @@ function useOverlayRenderer(
     data.locMarker,
     data.locTrail,
     data.exploredNodes,
+    data.killMarks,
     data.prefs,
     data.pingTs,
     followLoc,
@@ -231,6 +234,14 @@ function useOverlayRenderer(
   ])
 
   return { glCanvasRef, overlayCanvasRef, camRef, exploredPct, paintFrame }
+}
+
+function buildOverlayTail(data: Map3DOverlayData, exploredPct: number): string | undefined {
+  const parts: string[] = []
+  if (data.prefs.crawlMode) parts.push('CRAWL')
+  if (data.prefs.fogEnabled) parts.push(`${String(exploredPct)}%`)
+  if (data.locMarker) parts.push(formatLoc(data.locMarker))
+  return parts.length > 0 ? parts.join(' · ') : undefined
 }
 
 export default function Map3DOverlay(): JSX.Element {
@@ -263,11 +274,6 @@ export default function Map3DOverlay(): JSX.Element {
     }
   }
 
-  const tailParts: string[] = []
-  if (data.prefs.crawlMode) tailParts.push('CRAWL')
-  if (data.prefs.fogEnabled) tailParts.push(`${String(exploredPct)}%`)
-  if (data.locMarker) tailParts.push(formatLoc(data.locMarker))
-
   return (
     <div
       data-testid="map3d-overlay"
@@ -289,7 +295,7 @@ export default function Map3DOverlay(): JSX.Element {
         tag="3D"
         title={data.zoneTitle}
         titleColor={ACCENT}
-        tail={tailParts.length > 0 ? tailParts.join(' · ') : undefined}
+        tail={buildOverlayTail(data, exploredPct)}
         iconAccentBg={ACCENT_BG}
         chrome={{ locked, hovering, dragRegion, noDrag, toggleLock, capture }}
       />
@@ -330,6 +336,10 @@ export default function Map3DOverlay(): JSX.Element {
           }}
           onClearTrail={data.clearTrail}
           onResetFog={data.resetFog}
+          killMarksCount={data.killMarks.length}
+          hasTrashKills={data.killMarks.some((m) => !m.isNamed)}
+          onClearTrashKills={data.clearTrashKills}
+          onClearAllKills={data.clearAllKills}
         />
       )}
     </div>

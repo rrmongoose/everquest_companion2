@@ -24,9 +24,11 @@ import {
   zoomCamera3D,
   type Camera3D
 } from './map3dMath'
+import KillMarksCleanseDialog from './KillMarksCleanseDialog'
 import Map3DHud from './Map3DHud'
 import { renderOverlay3D } from './map3dOverlay'
 import { applyCrawlModePreset, loadMap3DPrefs, saveMap3DPrefs, type Map3DPrefs } from './map3dPrefs'
+import { visibleKillMarks, type KillMark } from './mapKillMarks'
 import {
   drawWebGl3D,
   initWebGl3D,
@@ -36,6 +38,7 @@ import {
 } from './map3dWebgl'
 import { useAutoCrawl } from './useAutoCrawl'
 import { useZoneFog } from './useZoneFog'
+import { useZoneKillMarks } from './useZoneKillMarks'
 import type { PlacedPin } from './mobPins'
 
 export interface MapCanvas3DProps {
@@ -60,6 +63,7 @@ interface RenderLoopArgs {
   size: { w: number; h: number }
   prefs: Map3DPrefs
   fog: FogRenderState
+  killMarks: readonly KillMark[]
   props: MapCanvas3DProps
 }
 
@@ -87,7 +91,7 @@ function syncBackingSize(canvas: HTMLCanvasElement, pw: number, ph: number): voi
 }
 
 function use3DRenderLoop(a: RenderLoopArgs): void {
-  const { glCanvasRef, overlayCanvasRef, glCtxRef, camRef, pingStartRef, size, prefs, fog, props } = a
+  const { glCanvasRef, overlayCanvasRef, glCtxRef, camRef, pingStartRef, size, prefs, fog, killMarks, props } = a
   const { data, layers, zBand, pins, selectedPinId, locMarker, locTrail } = props
   useEffect(() => {
     let raf = 0
@@ -127,7 +131,8 @@ function use3DRenderLoop(a: RenderLoopArgs): void {
             pingAgeMs: Date.now() - pingStartRef.current,
             zBand: activeBand,
             hideNameds: prefs.hideNameds,
-            fog
+            fog,
+            killMarks
           })
         }
       }
@@ -135,7 +140,7 @@ function use3DRenderLoop(a: RenderLoopArgs): void {
     }
     raf = requestAnimationFrame(drawFrame)
     return () => cancelAnimationFrame(raf)
-  }, [glCanvasRef, overlayCanvasRef, glCtxRef, camRef, pingStartRef, size, data, layers, pins, selectedPinId, locMarker, locTrail, prefs, fog, zBand])
+  }, [glCanvasRef, overlayCanvasRef, glCtxRef, camRef, pingStartRef, size, data, layers, pins, selectedPinId, locMarker, locTrail, prefs, fog, killMarks, zBand])
 }
 
 function use3DInteractions(
@@ -251,57 +256,88 @@ function useInitialCrawlSync(
   }, [zone, setCrawlMode])
 }
 
-export default function MapCanvas3D(props: MapCanvas3DProps): JSX.Element {
-  const { data, layers, selectedAt, locMarker, locTrail, pingNonce, onClearTrail } = props
-  const hostRef = useRef<HTMLDivElement>(null)
-  const glCanvasRef = useRef<HTMLCanvasElement>(null)
-  const overlayCanvasRef = useRef<HTMLCanvasElement>(null)
-  const glCtxRef = useRef<WebGl3DContext | null>(null)
-  const camRef = useRef<Camera3D>(fitCamera3D(data.bounds))
-  const pingStartRef = useRef<number>(Date.now())
-
-  const size = useElementSize(hostRef)
-  const { prefs, patchPrefs, setCrawlMode } = useSyncedMap3DPrefs()
-  const [glFailed, setGlFailed] = useState(false)
-  const [exploredPct, setExploredPct] = useState(0)
-  const zoneFog = useZoneFog(data.zone, locMarker, locTrail)
-  const fog = useMemo<FogRenderState>(
-    () => ({ enabled: prefs.fogEnabled, nodes: zoneFog.nodes, radius: prefs.fogRadius }),
-    [prefs.fogEnabled, zoneFog.nodes, prefs.fogRadius]
-  )
-
-  useInitialCrawlSync(data.zone, setCrawlMode, zoneFog.resetFog)
-
-  useEffect(() => { camRef.current = fitCamera3D(data.bounds) }, [data.zone, data.bounds])
-
+function useMap3DCameraSync(args: {
+  camRef: React.MutableRefObject<Camera3D>
+  pingStartRef: React.MutableRefObject<number>
+  data: MapData
+  locMarker: EqLoc | null
+  pingNonce: number
+  followLoc: boolean
+  selectedAt: { x: number; y: number; z?: number } | null
+}): void {
+  const { camRef, pingStartRef, data, locMarker, pingNonce, followLoc, selectedAt } = args
+  useEffect(() => { camRef.current = fitCamera3D(data.bounds) }, [camRef, data.zone, data.bounds])
   useEffect(() => {
     if (!locMarker) return
     pingStartRef.current = Date.now()
-    if (prefs.followLoc) camRef.current = focusCamera3D(camRef.current, mapFromLoc(locMarker), data.bounds)
-  }, [pingNonce, locMarker, data.bounds, prefs.followLoc])
-
+    if (followLoc) camRef.current = focusCamera3D(camRef.current, mapFromLoc(locMarker), data.bounds)
+  }, [camRef, pingStartRef, pingNonce, locMarker, data.bounds, followLoc])
   useEffect(() => {
     if (!selectedAt) return
     const z = selectedAt.z ?? (data.bounds.minZ + data.bounds.maxZ) / 2
     camRef.current = focusCamera3D(camRef.current, { x: selectedAt.x, y: selectedAt.y, z }, data.bounds)
-  }, [selectedAt, data.bounds])
+  }, [camRef, selectedAt, data.bounds])
+}
 
+function useMap3DWebGl(args: {
+  glCanvasRef: React.RefObject<HTMLCanvasElement | null>
+  data: MapData
+  layers: LayerMask
+  colorMode: Map3DPrefs['colorMode']
+  fog: FogRenderState
+}): { glCtxRef: React.MutableRefObject<WebGl3DContext | null>; glFailed: boolean; exploredPct: number } {
+  const { glCanvasRef, data, layers, colorMode, fog } = args
+  const glCtxRef = useRef<WebGl3DContext | null>(null)
+  const [glFailed, setGlFailed] = useState(false)
+  const [exploredPct, setExploredPct] = useState(0)
   useEffect(() => {
     const canvas = glCanvasRef.current
     if (!canvas) return
     const ctx = initWebGl3D(canvas)
     if (!ctx) setGlFailed(true)
     else glCtxRef.current = ctx
-  }, [])
-
+  }, [glCanvasRef])
   useEffect(() => {
     const ctx = glCtxRef.current
     if (!ctx) return
-    const res = uploadMapGeometry3D(ctx, { lines: data.lines, bounds: data.bounds, layers, colorMode: prefs.colorMode, fog })
+    const res = uploadMapGeometry3D(ctx, { lines: data.lines, bounds: data.bounds, layers, colorMode, fog })
     setExploredPct(res.exploredPct)
-  }, [data.lines, data.bounds, layers, prefs.colorMode, fog])
+  }, [data.lines, data.bounds, layers, colorMode, fog])
+  return { glCtxRef, glFailed, exploredPct }
+}
 
-  use3DRenderLoop({ glCanvasRef, overlayCanvasRef, glCtxRef, camRef, pingStartRef, size, prefs, fog, props })
+export default function MapCanvas3D(props: MapCanvas3DProps): JSX.Element {
+  const { data, layers, selectedAt, locMarker, locTrail, pingNonce, onClearTrail } = props
+  const hostRef = useRef<HTMLDivElement>(null)
+  const glCanvasRef = useRef<HTMLCanvasElement>(null)
+  const overlayCanvasRef = useRef<HTMLCanvasElement>(null)
+  const camRef = useRef<Camera3D>(fitCamera3D(data.bounds))
+  const pingStartRef = useRef<number>(Date.now())
+
+  const size = useElementSize(hostRef)
+  const { prefs, patchPrefs, setCrawlMode } = useSyncedMap3DPrefs()
+  const [cleanseOpen, setCleanseOpen] = useState(false)
+  const zoneFog = useZoneFog(data.zone, locMarker, locTrail)
+  const zoneKills = useZoneKillMarks({
+    zoneKey: data.zone,
+    locMarker,
+    mode: prefs.killMarksMode,
+    inCrawl: prefs.crawlMode,
+    onLine: window.eq.onLine
+  })
+  const fog = useMemo<FogRenderState>(
+    () => ({ enabled: prefs.fogEnabled, nodes: zoneFog.nodes, radius: prefs.fogRadius }),
+    [prefs.fogEnabled, zoneFog.nodes, prefs.fogRadius]
+  )
+  const killMarks = useMemo(
+    () => visibleKillMarks(zoneKills.marks, prefs.killMarksMode),
+    [zoneKills.marks, prefs.killMarksMode]
+  )
+  const { glCtxRef, glFailed, exploredPct } = useMap3DWebGl({ glCanvasRef, data, layers, colorMode: prefs.colorMode, fog })
+
+  useInitialCrawlSync(data.zone, setCrawlMode, zoneFog.resetFog)
+  useMap3DCameraSync({ camRef, pingStartRef, data, locMarker, pingNonce, followLoc: prefs.followLoc, selectedAt })
+  use3DRenderLoop({ glCanvasRef, overlayCanvasRef, glCtxRef, camRef, pingStartRef, size, prefs, fog, killMarks, props })
   const onPanStart = useCallback(() => patchPrefs({ followLoc: false }), [patchPrefs])
   const handlers = use3DInteractions(camRef, data.bounds, size.h, onPanStart)
 
@@ -311,16 +347,7 @@ export default function MapCanvas3D(props: MapCanvas3DProps): JSX.Element {
       data-testid="maps-surface-3d"
       {...handlers}
       onContextMenu={(e) => e.preventDefault()}
-      sx={{
-        position: 'relative',
-        flexGrow: 1,
-        minHeight: 0,
-        overflow: 'hidden',
-        borderRadius: 1,
-        bgcolor: '#0e131d',
-        touchAction: 'none',
-        cursor: 'grab'
-      }}
+      sx={{ position: 'relative', flexGrow: 1, minHeight: 0, overflow: 'hidden', borderRadius: 1, bgcolor: '#0e131d', touchAction: 'none', cursor: 'grab' }}
     >
       {glFailed ? (
         <Box sx={{ p: 3 }}>
@@ -337,13 +364,11 @@ export default function MapCanvas3D(props: MapCanvas3DProps): JSX.Element {
             hasLoc={locMarker !== null}
             trailCount={locTrail.length}
             exploredPct={exploredPct}
+            killMarksCount={zoneKills.marks.length}
             onPatchPrefs={patchPrefs}
             onToggleCrawlMode={() => setCrawlMode(!prefs.crawlMode)}
             onResetNorth={() => { camRef.current = { ...camRef.current, yaw: 0 } }}
-            onFit={() => {
-              patchPrefs({ followLoc: false })
-              camRef.current = fitCamera3D(data.bounds)
-            }}
+            onFit={() => { patchPrefs({ followLoc: false }); camRef.current = fitCamera3D(data.bounds) }}
             onCenterOnMe={() => {
               if (!locMarker) return
               patchPrefs({ followLoc: true })
@@ -352,6 +377,17 @@ export default function MapCanvas3D(props: MapCanvas3DProps): JSX.Element {
             }}
             onClearTrail={onClearTrail}
             onResetFog={zoneFog.resetFog}
+            onOpenCleanseKills={() => setCleanseOpen(true)}
+          />
+          <KillMarksCleanseDialog
+            open={cleanseOpen}
+            zoneName={data.zone}
+            marks={zoneKills.marks}
+            onClose={() => setCleanseOpen(false)}
+            onRemoveOne={zoneKills.removeOne}
+            onClearTrash={zoneKills.clearTrash}
+            onClearOlderThan={zoneKills.clearOlderThan}
+            onClearAll={zoneKills.clearAll}
           />
         </>
       )}

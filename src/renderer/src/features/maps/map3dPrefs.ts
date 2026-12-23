@@ -4,6 +4,7 @@
 
 import type { Map3DColorMode } from './map3dWebgl'
 import { clampFogRadius, FOG_RADIUS_DEFAULT } from './mapCrawl'
+import type { KillMarksMode } from './mapKillMarks'
 
 export type TrailDotSize = 'sm' | 'md' | 'lg' | 'xl'
 
@@ -49,6 +50,7 @@ export interface Map3DPrefs {
   fogEnabled: boolean
   fogRadius: number
   followLoc: boolean
+  killMarksMode: KillMarksMode
 }
 
 const STORAGE_KEY = 'eq.maps.3dPrefs.v1'
@@ -64,7 +66,8 @@ export const DEFAULT_MAP3D_PREFS: Map3DPrefs = {
   hideNameds: false,
   fogEnabled: false,
   fogRadius: FOG_RADIUS_DEFAULT,
-  followLoc: true
+  followLoc: true,
+  killMarksMode: 'off'
 }
 
 export function resolveTrailColor(id: string): TrailColorPreset {
@@ -79,13 +82,18 @@ function isValidSize(v: unknown): v is TrailDotSize {
   return v === 'sm' || v === 'md' || v === 'lg' || v === 'xl'
 }
 
-/** Toggle Dungeon Crawl preset cleanly: ON enables Fog + hides base nameds; OFF disables both. */
+function isValidKillMode(v: unknown): v is KillMarksMode {
+  return v === 'off' || v === 'named' || v === 'all'
+}
+
+/** Toggle Dungeon Crawl preset cleanly: ON enables Fog + hides base nameds + marks kills; OFF disables Fog/Hide. */
 export function applyCrawlModePreset(prefs: Map3DPrefs, active: boolean): Map3DPrefs {
   return {
     ...prefs,
     crawlMode: active,
     fogEnabled: active,
-    hideNameds: active
+    hideNameds: active,
+    killMarksMode: active && prefs.killMarksMode === 'off' ? 'all' : prefs.killMarksMode
   }
 }
 
@@ -105,7 +113,8 @@ export function loadMap3DPrefs(): Map3DPrefs {
       hideNameds: p.hideNameds === true,
       fogEnabled: p.fogEnabled === true,
       fogRadius: clampFogRadius(p.fogRadius),
-      followLoc: p.followLoc !== false
+      followLoc: p.followLoc !== false,
+      killMarksMode: isValidKillMode(p.killMarksMode) ? p.killMarksMode : 'off'
     }
   } catch {
     return DEFAULT_MAP3D_PREFS

@@ -11,8 +11,10 @@ import type { EqLoc } from '../features/maps/mapGeometry'
 import { parseLiveLocLogLine } from '../features/maps/map3dMath'
 import { applyCrawlModePreset, loadMap3DPrefs, saveMap3DPrefs, type Map3DPrefs } from '../features/maps/map3dPrefs'
 import type { ExploredNode } from '../features/maps/mapCrawl'
+import type { KillMark } from '../features/maps/mapKillMarks'
 import { useAutoCrawl } from '../features/maps/useAutoCrawl'
 import { useZoneFog } from '../features/maps/useZoneFog'
+import { useZoneKillMarks } from '../features/maps/useZoneKillMarks'
 import { loadPackPrefs } from '../features/maps/useMapData'
 import { useOverlayModule } from './useOverlayModule'
 
@@ -54,6 +56,9 @@ export interface Map3DOverlayData {
   clearTrail: () => void
   exploredNodes: readonly ExploredNode[]
   resetFog: () => void
+  killMarks: readonly KillMark[]
+  clearTrashKills: () => void
+  clearAllKills: () => void
 }
 
 function useOverlayMap3DPrefs(): {
@@ -84,34 +89,12 @@ function useOverlayMap3DPrefs(): {
   return { prefs, patchPrefs, setCrawlMode }
 }
 
-export function useMap3DOverlayData(): Map3DOverlayData {
-  const charSnap = useOverlayModule<CharacterSnap>('character', EMPTY_CHAR)
-  const [liveZoneRaw, setLiveZoneRaw] = useState<string | null>(null)
+function useZoneMapGeometry(
+  zoneShort: ZoneShort | null,
+  rawZone: string | undefined
+): { mapData: MapData | null; loadError: string | null } {
   const [mapData, setMapData] = useState<MapData | null>(null)
   const [loadError, setLoadError] = useState<string | null>(null)
-  const [locMarker, setLocMarker] = useState<EqLoc | null>(null)
-  const [locTrail, setLocTrail] = useState<EqLoc[]>([])
-  const [pingTs, setPingTs] = useState<number>(() => Date.now())
-  const { prefs, patchPrefs, setCrawlMode } = useOverlayMap3DPrefs()
-
-  const rawZone = liveZoneRaw ?? charSnap.zone
-  const zoneShort = rawZone ? zoneShortName(rawZone) : null
-  const zoneTitle = rawZone ?? '3D Map'
-  const zoneFog = useZoneFog(zoneShort, locMarker, locTrail)
-
-  useAutoCrawl({
-    onLine: window.eqOverlay.onLine,
-    onCrawlTransition: (inCrawl, isFresh) => {
-      setCrawlMode(inCrawl)
-      if (inCrawl && isFresh) zoneFog.resetFog()
-    }
-  })
-
-  useEffect(() => {
-    if (charSnap.zone) setLiveZoneRaw(charSnap.zone)
-  }, [charSnap.zone])
-
-  // Load map geometry whenever active zone changes.
   useEffect(() => {
     let alive = true
     if (!zoneShort) {
@@ -136,6 +119,41 @@ export function useMap3DOverlayData(): Map3DOverlayData {
       alive = false
     }
   }, [zoneShort, rawZone])
+  return { mapData, loadError }
+}
+
+export function useMap3DOverlayData(): Map3DOverlayData {
+  const charSnap = useOverlayModule<CharacterSnap>('character', EMPTY_CHAR)
+  const [liveZoneRaw, setLiveZoneRaw] = useState<string | null>(null)
+  const [locMarker, setLocMarker] = useState<EqLoc | null>(null)
+  const [locTrail, setLocTrail] = useState<EqLoc[]>([])
+  const [pingTs, setPingTs] = useState<number>(() => Date.now())
+  const { prefs, patchPrefs, setCrawlMode } = useOverlayMap3DPrefs()
+
+  const rawZone = liveZoneRaw ?? charSnap.zone
+  const zoneShort = rawZone ? zoneShortName(rawZone) : null
+  const zoneTitle = rawZone ?? '3D Map'
+  const { mapData, loadError } = useZoneMapGeometry(zoneShort, rawZone)
+  const zoneFog = useZoneFog(zoneShort, locMarker, locTrail)
+  const zoneKills = useZoneKillMarks({
+    zoneKey: zoneShort,
+    locMarker,
+    mode: prefs.killMarksMode,
+    inCrawl: prefs.crawlMode,
+    onLine: window.eqOverlay.onLine
+  })
+
+  useAutoCrawl({
+    onLine: window.eqOverlay.onLine,
+    onCrawlTransition: (inCrawl, isFresh) => {
+      setCrawlMode(inCrawl)
+      if (inCrawl && isFresh) zoneFog.resetFog()
+    }
+  })
+
+  useEffect(() => {
+    if (charSnap.zone) setLiveZoneRaw(charSnap.zone)
+  }, [charSnap.zone])
 
   // Seed latest /loc (and zone fallback) on mount & zone change.
   useEffect(() => {
@@ -191,6 +209,9 @@ export function useMap3DOverlayData(): Map3DOverlayData {
     setCrawlMode,
     clearTrail,
     exploredNodes: zoneFog.nodes,
-    resetFog: zoneFog.resetFog
+    resetFog: zoneFog.resetFog,
+    killMarks: zoneKills.marks,
+    clearTrashKills: zoneKills.clearTrash,
+    clearAllKills: zoneKills.clearAll
   }
 }
