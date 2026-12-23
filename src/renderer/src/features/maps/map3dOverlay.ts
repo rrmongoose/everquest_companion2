@@ -9,7 +9,18 @@ import type { MapBounds, MapPoint } from '@shared/maps'
 import { formatLoc } from './locMarker'
 import { mapFromLoc, type EqLoc, type LayerMask, type MapCoord } from './mapGeometry'
 import { projectPoint3D, type ProjectView3D } from './map3dMath'
+import {
+  resolveTrailColor,
+  resolveTrailSize,
+  type TrailDotSize
+} from './map3dPrefs'
 import type { PlacedPin } from './mobPins'
+
+export interface TrailRenderStyle {
+  enabled: boolean
+  colorId: string
+  size: TrailDotSize
+}
 
 function viewOf(p: Overlay3DParams): ProjectView3D {
   return { zScale: p.zScale, mvp: p.mvp, width: p.width, height: p.height }
@@ -28,6 +39,7 @@ export interface Overlay3DParams {
   selectedPinId: string | null
   locMarker: EqLoc | null
   locTrail: readonly EqLoc[]
+  trailStyle: TrailRenderStyle
   pingAgeMs: number
   zBand: readonly [number, number] | null
 }
@@ -121,91 +133,119 @@ function drawMobPins(p: Overlay3DParams): void {
   }
 }
 
-function drawLocTrail(p: Overlay3DParams): void {
-  const { ctx, locTrail } = p
-  if (locTrail.length < 2) return
-  ctx.save()
-  ctx.strokeStyle = 'rgba(34, 211, 238, 0.72)'
-  ctx.lineWidth = 2
-  ctx.setLineDash([5, 4])
-  ctx.beginPath()
-  let started = false
-  const view = viewOf(p)
-  for (const loc of locTrail) {
-    const s = projectPoint3D(mapFromLoc(loc), view)
-    if (!s.visible) {
-      started = false
-      continue
-    }
-    if (!started) {
-      ctx.moveTo(s.px, s.py)
-      started = true
-    } else {
-      ctx.lineTo(s.px, s.py)
-    }
+function drawTrailDots(
+  ctx: CanvasRenderingContext2D,
+  projected: readonly { px: number; py: number; visible: boolean }[],
+  rgb: readonly [number, number, number],
+  dotRadius: number
+): void {
+  const [r, g, b] = rgb
+  const total = projected.length
+  for (let i = 0; i < total; i++) {
+    const s = projected[i]
+    if (!s.visible) continue
+    const recency = total > 1 ? 0.45 + 0.55 * (i / (total - 1)) : 1
+    ctx.fillStyle = `rgba(${r}, ${g}, ${b}, ${recency.toFixed(2)})`
+    ctx.beginPath()
+    ctx.arc(s.px, s.py, dotRadius, 0, Math.PI * 2)
+    ctx.fill()
+    ctx.strokeStyle = `rgba(255, 255, 255, ${(recency * 0.85).toFixed(2)})`
+    ctx.lineWidth = 1.4
+    ctx.stroke()
   }
-  ctx.stroke()
-  ctx.restore()
+}
+
+function drawLocTrail(p: Overlay3DParams): void {
+  const { ctx, locTrail, trailStyle } = p
+  if (!trailStyle.enabled || locTrail.length === 0) return
+  const color = resolveTrailColor(trailStyle.colorId)
+  const spec = resolveTrailSize(trailStyle.size)
+  const [r, g, b] = color.rgb
+  const view = viewOf(p)
+  const projected = locTrail.map((loc) => projectPoint3D(mapFromLoc(loc), view))
+
+  if (projected.length >= 2) {
+    ctx.save()
+    ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, 0.72)`
+    ctx.lineWidth = spec.lineWidth
+    ctx.setLineDash([6, 4])
+    ctx.beginPath()
+    let started = false
+    for (const s of projected) {
+      if (!s.visible) {
+        started = false
+        continue
+      }
+      if (!started) {
+        ctx.moveTo(s.px, s.py)
+        started = true
+      } else {
+        ctx.lineTo(s.px, s.py)
+      }
+    }
+    ctx.stroke()
+    ctx.restore()
+  }
+  drawTrailDots(ctx, projected, color.rgb, spec.dotRadius)
 }
 
 function drawLocBeacon(p: Overlay3DParams): void {
-  const { ctx, locMarker, bounds, pingAgeMs } = p
+  const { ctx, locMarker, bounds, pingAgeMs, trailStyle } = p
   if (!locMarker) return
+  const color = resolveTrailColor(trailStyle.colorId)
+  const spec = resolveTrailSize(trailStyle.size)
+  const [r, g, b] = color.rgb
   const view = viewOf(p)
   const mapPos = mapFromLoc(locMarker)
   const head = projectPoint3D(mapPos, view)
   if (!head.visible) return
 
-  // Vertical elevation drop pillar down to minZ so floor height is immediately legible
   const base = projectPoint3D({ x: mapPos.x, y: mapPos.y, z: bounds.minZ }, view)
   if (base.visible) {
-    ctx.strokeStyle = 'rgba(56, 189, 248, 0.65)'
-    ctx.lineWidth = 1.5
+    ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, 0.65)`
+    ctx.lineWidth = 1.6
     ctx.setLineDash([3, 3])
     ctx.beginPath()
     ctx.moveTo(base.px, base.py)
     ctx.lineTo(head.px, head.py)
     ctx.stroke()
     ctx.setLineDash([])
-    ctx.fillStyle = 'rgba(56, 189, 248, 0.45)'
+    ctx.fillStyle = `rgba(${r}, ${g}, ${b}, 0.5)`
     ctx.beginPath()
-    ctx.arc(base.px, base.py, 3.5, 0, Math.PI * 2)
+    ctx.arc(base.px, base.py, 4, 0, Math.PI * 2)
     ctx.fill()
   }
 
-  // Animated expanding radar ping rings
-  const cycle = ((pingAgeMs % 1400) / 1400)
-  const ringR = 8 + cycle * 26
+  const cycle = (pingAgeMs % 1400) / 1400
+  const ringR = spec.beaconRadius + 3 + cycle * 28
   const ringAlpha = Math.max(0, 1 - cycle)
-  ctx.strokeStyle = `rgba(34, 211, 238, ${ringAlpha.toFixed(2)})`
-  ctx.lineWidth = 2.5
+  ctx.strokeStyle = `rgba(${r}, ${g}, ${b}, ${ringAlpha.toFixed(2)})`
+  ctx.lineWidth = 2.6
   ctx.beginPath()
   ctx.arc(head.px, head.py, ringR, 0, Math.PI * 2)
   ctx.stroke()
 
-  // Core glowing beacon dot
-  ctx.fillStyle = '#22d3ee'
+  ctx.fillStyle = color.hex
   ctx.beginPath()
-  ctx.arc(head.px, head.py, 6, 0, Math.PI * 2)
+  ctx.arc(head.px, head.py, spec.beaconRadius, 0, Math.PI * 2)
   ctx.fill()
   ctx.strokeStyle = '#ffffff'
-  ctx.lineWidth = 2
+  ctx.lineWidth = 2.2
   ctx.stroke()
 
-  // Crisp floating label pill
   const label = `YOU: ${formatLoc(locMarker)}`
   ctx.font = '700 11px system-ui, sans-serif'
   const textW = ctx.measureText(label).width
-  const bx = head.px + 11
+  const bx = head.px + spec.beaconRadius + 7
   const by = head.py - 11
-  ctx.fillStyle = 'rgba(8, 18, 32, 0.9)'
-  ctx.strokeStyle = '#22d3ee'
-  ctx.lineWidth = 1.2
+  ctx.fillStyle = 'rgba(8, 18, 32, 0.92)'
+  ctx.strokeStyle = color.hex
+  ctx.lineWidth = 1.4
   ctx.beginPath()
   ctx.roundRect(bx, by - 10, textW + 12, 20, 4)
   ctx.fill()
   ctx.stroke()
-  ctx.fillStyle = '#e0f2fe'
+  ctx.fillStyle = '#f8fafc'
   ctx.textAlign = 'left'
   ctx.textBaseline = 'middle'
   ctx.fillText(label, bx + 6, by)

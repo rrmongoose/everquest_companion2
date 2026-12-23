@@ -1,0 +1,181 @@
+// features/maps/Map3DHud.tsx — floating 3D map & configurable breadcrumb trail HUD.
+
+import type { JSX } from 'react'
+import { Box, Button, Chip, Paper, Stack, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material'
+import ExploreIcon from '@mui/icons-material/Explore'
+import MyLocationIcon from '@mui/icons-material/MyLocation'
+import {
+  TRAIL_COLOR_PRESETS,
+  TRAIL_SIZE_PRESETS,
+  type Map3DPrefs,
+  type TrailDotSize
+} from './map3dPrefs'
+import type { Map3DColorMode } from './map3dWebgl'
+
+export interface Map3DHudProps {
+  prefs: Map3DPrefs
+  hasLoc: boolean
+  trailCount: number
+  onPatchPrefs: (patch: Partial<Map3DPrefs>) => void
+  onResetNorth: () => void
+  onFit: () => void
+  onFlyToLoc: () => void
+  onClearTrail: () => void
+}
+
+function TrailControlsRow({
+  prefs,
+  trailCount,
+  onPatchPrefs,
+  onClearTrail
+}: {
+  prefs: Map3DPrefs
+  trailCount: number
+  onPatchPrefs: (patch: Partial<Map3DPrefs>) => void
+  onClearTrail: () => void
+}): JSX.Element {
+  return (
+    <Stack direction="row" spacing={0.75} alignItems="center" flexWrap="wrap" useFlexGap>
+      <Chip
+        size="small"
+        label={prefs.trailEnabled ? 'Trail: ON' : 'Trail: OFF'}
+        color={prefs.trailEnabled ? 'info' : 'default'}
+        variant={prefs.trailEnabled ? 'filled' : 'outlined'}
+        onClick={() => onPatchPrefs({ trailEnabled: !prefs.trailEnabled })}
+        sx={{ height: 22, fontSize: 11 }}
+      />
+      <Stack direction="row" spacing={0.5} alignItems="center" aria-label="Breadcrumb color">
+        {TRAIL_COLOR_PRESETS.map((c) => {
+          const active = prefs.trailColorId === c.id
+          return (
+            <Box
+              key={c.id}
+              component="button"
+              type="button"
+              title={`Trail color: ${c.label}`}
+              aria-label={`Trail color ${c.label}`}
+              onClick={() => onPatchPrefs({ trailColorId: c.id })}
+              sx={{
+                width: 18,
+                height: 18,
+                borderRadius: '50%',
+                bgcolor: c.hex,
+                border: active ? '2.5px solid #ffffff' : '1.5px solid rgba(255,255,255,0.35)',
+                cursor: 'pointer',
+                p: 0,
+                boxShadow: active ? `0 0 8px ${c.hex}` : 'none'
+              }}
+            />
+          )
+        })}
+      </Stack>
+      <ToggleButtonGroup
+        size="small"
+        exclusive
+        value={prefs.trailSize}
+        onChange={(_e, v: TrailDotSize | null) => {
+          if (v) onPatchPrefs({ trailSize: v })
+        }}
+      >
+        {TRAIL_SIZE_PRESETS.map((s) => (
+          <ToggleButton key={s.id} value={s.id} sx={{ py: 0.15, px: 0.7, fontSize: 11 }}>
+            {s.label}
+          </ToggleButton>
+        ))}
+      </ToggleButtonGroup>
+      {trailCount > 1 && (
+        <Button size="small" variant="text" color="warning" onClick={onClearTrail} sx={{ py: 0.15, fontSize: 11 }}>
+          Clear trail ({trailCount})
+        </Button>
+      )}
+    </Stack>
+  )
+}
+
+export default function Map3DHud(p: Map3DHudProps): JSX.Element {
+  const { prefs, onPatchPrefs } = p
+  return (
+    <Paper
+      variant="outlined"
+      sx={{
+        position: 'absolute',
+        left: 10,
+        bottom: 10,
+        px: 1,
+        py: 0.75,
+        bgcolor: 'rgba(10, 15, 25, 0.88)',
+        backdropFilter: 'blur(4px)',
+        zIndex: 3
+      }}
+      onPointerDown={(e) => e.stopPropagation()}
+    >
+      <Stack spacing={0.6}>
+        <Stack direction="row" spacing={0.75} alignItems="center" flexWrap="wrap" useFlexGap>
+          <ToggleButtonGroup
+            size="small"
+            exclusive
+            value={prefs.colorMode}
+            onChange={(_e, v: Map3DColorMode | null) => {
+              if (v) onPatchPrefs({ colorMode: v })
+            }}
+          >
+            <ToggleButton value="elevation" sx={{ py: 0.25, px: 0.85, fontSize: 11 }}>
+              Elevation
+            </ToggleButton>
+            <ToggleButton value="pack" sx={{ py: 0.25, px: 0.85, fontSize: 11 }}>
+              Pack
+            </ToggleButton>
+          </ToggleButtonGroup>
+
+          <ToggleButtonGroup
+            size="small"
+            exclusive
+            value={prefs.zScale}
+            onChange={(_e, v: number | null) => {
+              if (v) onPatchPrefs({ zScale: v })
+            }}
+          >
+            {[1, 2, 3].map((s) => (
+              <ToggleButton key={s} value={s} sx={{ py: 0.25, px: 0.75, fontSize: 11 }}>
+                {s}x Z
+              </ToggleButton>
+            ))}
+          </ToggleButtonGroup>
+
+          <Button size="small" variant="text" startIcon={<ExploreIcon fontSize="small" />} onClick={p.onResetNorth} sx={{ py: 0.25, fontSize: 11 }}>
+            North
+          </Button>
+          <Button size="small" variant="text" onClick={p.onFit} sx={{ py: 0.25, fontSize: 11 }}>
+            Fit 3D
+          </Button>
+          {p.hasLoc && (
+            <>
+              <Button size="small" variant="outlined" color="info" startIcon={<MyLocationIcon fontSize="small" />} onClick={p.onFlyToLoc} sx={{ py: 0.25, fontSize: 11 }}>
+                Fly to /loc
+              </Button>
+              <Chip
+                size="small"
+                label={prefs.highlightLocFloor ? 'My Z floor: ON' : 'My Z floor: OFF'}
+                color={prefs.highlightLocFloor ? 'info' : 'default'}
+                variant={prefs.highlightLocFloor ? 'filled' : 'outlined'}
+                onClick={() => onPatchPrefs({ highlightLocFloor: !prefs.highlightLocFloor })}
+                sx={{ height: 22, fontSize: 11 }}
+              />
+            </>
+          )}
+        </Stack>
+
+        <TrailControlsRow
+          prefs={prefs}
+          trailCount={p.trailCount}
+          onPatchPrefs={onPatchPrefs}
+          onClearTrail={p.onClearTrail}
+        />
+
+        <Typography variant="caption" color="text.secondary" sx={{ fontSize: 11 }}>
+          Drag: Rotate | Right-drag or Shift+drag: Pan | Scroll: Zoom | Run /loc in EQ to ping 3D beacon
+        </Typography>
+      </Stack>
+    </Paper>
+  )
+}

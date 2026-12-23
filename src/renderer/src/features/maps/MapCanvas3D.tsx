@@ -11,9 +11,7 @@ import {
   useRef,
   useState
 } from 'react'
-import { Box, Button, Chip, Paper, Stack, ToggleButton, ToggleButtonGroup, Typography } from '@mui/material'
-import ExploreIcon from '@mui/icons-material/Explore'
-import MyLocationIcon from '@mui/icons-material/MyLocation'
+import { Box, Typography } from '@mui/material'
 import type { MapData } from '@shared/maps'
 import { mapFromLoc, type EqLoc, type LayerMask } from './mapGeometry'
 import {
@@ -25,114 +23,16 @@ import {
   zoomCamera3D,
   type Camera3D
 } from './map3dMath'
+import Map3DHud from './Map3DHud'
 import { renderOverlay3D } from './map3dOverlay'
+import { loadMap3DPrefs, saveMap3DPrefs, type Map3DPrefs } from './map3dPrefs'
 import {
   drawWebGl3D,
   initWebGl3D,
   uploadMapGeometry3D,
-  type Map3DColorMode,
   type WebGl3DContext
 } from './map3dWebgl'
 import type { PlacedPin } from './mobPins'
-
-interface HudControlsProps {
-  colorMode: Map3DColorMode
-  zScale: number
-  highlightLocFloor: boolean
-  hasLoc: boolean
-  trailCount: number
-  onColorMode: (m: Map3DColorMode) => void
-  onZScale: (s: number) => void
-  onToggleLocFloor: () => void
-  onResetNorth: () => void
-  onFit: () => void
-  onFlyToLoc: () => void
-  onClearTrail: () => void
-}
-
-function Map3DHud(p: HudControlsProps): JSX.Element {
-  return (
-    <Paper
-      variant="outlined"
-      sx={{
-        position: 'absolute',
-        left: 10,
-        bottom: 10,
-        px: 1,
-        py: 0.75,
-        bgcolor: 'rgba(10, 15, 25, 0.86)',
-        backdropFilter: 'blur(4px)',
-        zIndex: 3
-      }}
-      onPointerDown={(e) => e.stopPropagation()}
-    >
-      <Stack spacing={0.5}>
-        <Stack direction="row" spacing={0.75} alignItems="center" flexWrap="wrap" useFlexGap>
-          <ToggleButtonGroup
-            size="small"
-            exclusive
-            value={p.colorMode}
-            onChange={(_e, v: Map3DColorMode | null) => {
-              if (v) p.onColorMode(v)
-            }}
-          >
-            <ToggleButton value="elevation" sx={{ py: 0.25, px: 0.85, fontSize: 11 }}>
-              Elevation
-            </ToggleButton>
-            <ToggleButton value="pack" sx={{ py: 0.25, px: 0.85, fontSize: 11 }}>
-              Pack
-            </ToggleButton>
-          </ToggleButtonGroup>
-
-          <ToggleButtonGroup
-            size="small"
-            exclusive
-            value={p.zScale}
-            onChange={(_e, v: number | null) => {
-              if (v) p.onZScale(v)
-            }}
-          >
-            {[1, 2, 3].map((s) => (
-              <ToggleButton key={s} value={s} sx={{ py: 0.25, px: 0.75, fontSize: 11 }}>
-                {s}x Z
-              </ToggleButton>
-            ))}
-          </ToggleButtonGroup>
-
-          <Button size="small" variant="text" startIcon={<ExploreIcon fontSize="small" />} onClick={p.onResetNorth} sx={{ py: 0.25, fontSize: 11 }}>
-            North
-          </Button>
-          <Button size="small" variant="text" onClick={p.onFit} sx={{ py: 0.25, fontSize: 11 }}>
-            Fit 3D
-          </Button>
-          {p.hasLoc && (
-            <>
-              <Button size="small" variant="outlined" color="info" startIcon={<MyLocationIcon fontSize="small" />} onClick={p.onFlyToLoc} sx={{ py: 0.25, fontSize: 11 }}>
-                Fly to /loc
-              </Button>
-              <Chip
-                size="small"
-                label={p.highlightLocFloor ? 'My Z floor: ON' : 'My Z floor: OFF'}
-                color={p.highlightLocFloor ? 'info' : 'default'}
-                variant={p.highlightLocFloor ? 'filled' : 'outlined'}
-                onClick={p.onToggleLocFloor}
-                sx={{ height: 22, fontSize: 11 }}
-              />
-            </>
-          )}
-          {p.trailCount > 1 && (
-            <Button size="small" variant="text" color="warning" onClick={p.onClearTrail} sx={{ py: 0.25, fontSize: 11 }}>
-              Clear trail ({p.trailCount})
-            </Button>
-          )}
-        </Stack>
-        <Typography variant="caption" color="text.secondary" sx={{ fontSize: 11 }}>
-          Drag: Rotate | Right-drag or Shift+drag: Pan | Scroll: Zoom | Paste or run /loc to ping 3D beacon
-        </Typography>
-      </Stack>
-    </Paper>
-  )
-}
 
 export interface MapCanvas3DProps {
   data: MapData
@@ -154,13 +54,12 @@ interface RenderLoopArgs {
   camRef: React.MutableRefObject<Camera3D>
   pingStartRef: React.MutableRefObject<number>
   size: { w: number; h: number }
-  zScale: number
-  highlightLocFloor: boolean
+  prefs: Map3DPrefs
   props: MapCanvas3DProps
 }
 
 function use3DRenderLoop(a: RenderLoopArgs): void {
-  const { glCanvasRef, overlayCanvasRef, glCtxRef, camRef, pingStartRef, size, zScale, highlightLocFloor, props } = a
+  const { glCanvasRef, overlayCanvasRef, glCtxRef, camRef, pingStartRef, size, prefs, props } = a
   const { data, layers, zBand, pins, selectedPinId, locMarker, locTrail } = props
   useEffect(() => {
     let raf = 0
@@ -181,9 +80,9 @@ function use3DRenderLoop(a: RenderLoopArgs): void {
           ovCanvas.height = ph
         }
         const activeBand: readonly [number, number] | null =
-          highlightLocFloor && locMarker ? [locMarker.z - 35, locMarker.z + 35] : zBand
-        const mvp = buildMvp3D({ cam: camRef.current, zScale, width: size.w, height: size.h, bounds: data.bounds })
-        drawWebGl3D(glCtx, mvp, zScale, activeBand)
+          prefs.highlightLocFloor && locMarker ? [locMarker.z - 35, locMarker.z + 35] : zBand
+        const mvp = buildMvp3D({ cam: camRef.current, zScale: prefs.zScale, width: size.w, height: size.h, bounds: data.bounds })
+        drawWebGl3D(glCtx, mvp, prefs.zScale, activeBand)
 
         const ovCtx = ovCanvas.getContext('2d')
         if (ovCtx) {
@@ -193,7 +92,7 @@ function use3DRenderLoop(a: RenderLoopArgs): void {
             width: size.w,
             height: size.h,
             mvp,
-            zScale,
+            zScale: prefs.zScale,
             bounds: data.bounds,
             points: data.points,
             layers,
@@ -201,6 +100,11 @@ function use3DRenderLoop(a: RenderLoopArgs): void {
             selectedPinId,
             locMarker,
             locTrail,
+            trailStyle: {
+              enabled: prefs.trailEnabled,
+              colorId: prefs.trailColorId,
+              size: prefs.trailSize
+            },
             pingAgeMs: Date.now() - pingStartRef.current,
             zBand: activeBand
           })
@@ -210,7 +114,7 @@ function use3DRenderLoop(a: RenderLoopArgs): void {
     }
     raf = requestAnimationFrame(drawFrame)
     return () => cancelAnimationFrame(raf)
-  }, [glCanvasRef, overlayCanvasRef, glCtxRef, camRef, pingStartRef, size, data, layers, pins, selectedPinId, locMarker, locTrail, zScale, zBand, highlightLocFloor])
+  }, [glCanvasRef, overlayCanvasRef, glCtxRef, camRef, pingStartRef, size, data, layers, pins, selectedPinId, locMarker, locTrail, prefs, zBand])
 }
 
 function use3DInteractions(
@@ -281,10 +185,16 @@ export default function MapCanvas3D(props: MapCanvas3DProps): JSX.Element {
   const pingStartRef = useRef<number>(Date.now())
 
   const size = useElementSize(hostRef)
-  const [colorMode, setColorMode] = useState<Map3DColorMode>('elevation')
-  const [zScale, setZScale] = useState<number>(1)
-  const [highlightLocFloor, setHighlightLocFloor] = useState(false)
+  const [prefs, setPrefs] = useState<Map3DPrefs>(loadMap3DPrefs)
   const [glFailed, setGlFailed] = useState(false)
+
+  const patchPrefs = useCallback((patch: Partial<Map3DPrefs>) => {
+    setPrefs((prev) => {
+      const next = { ...prev, ...patch }
+      saveMap3DPrefs(next)
+      return next
+    })
+  }, [])
 
   useEffect(() => {
     camRef.current = fitCamera3D(data.bounds)
@@ -315,10 +225,10 @@ export default function MapCanvas3D(props: MapCanvas3DProps): JSX.Element {
 
   useEffect(() => {
     const ctx = glCtxRef.current
-    if (ctx) uploadMapGeometry3D(ctx, { lines: data.lines, bounds: data.bounds, layers, colorMode })
-  }, [data.lines, data.bounds, layers, colorMode])
+    if (ctx) uploadMapGeometry3D(ctx, { lines: data.lines, bounds: data.bounds, layers, colorMode: prefs.colorMode })
+  }, [data.lines, data.bounds, layers, prefs.colorMode])
 
-  use3DRenderLoop({ glCanvasRef, overlayCanvasRef, glCtxRef, camRef, pingStartRef, size, zScale, highlightLocFloor, props })
+  use3DRenderLoop({ glCanvasRef, overlayCanvasRef, glCtxRef, camRef, pingStartRef, size, prefs, props })
   const handlers = use3DInteractions(camRef, data.bounds, size.h)
 
   return (
@@ -349,14 +259,10 @@ export default function MapCanvas3D(props: MapCanvas3DProps): JSX.Element {
           <canvas ref={glCanvasRef} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} />
           <canvas ref={overlayCanvasRef} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }} />
           <Map3DHud
-            colorMode={colorMode}
-            zScale={zScale}
-            highlightLocFloor={highlightLocFloor}
+            prefs={prefs}
             hasLoc={locMarker !== null}
             trailCount={locTrail.length}
-            onColorMode={setColorMode}
-            onZScale={setZScale}
-            onToggleLocFloor={() => setHighlightLocFloor((v) => !v)}
+            onPatchPrefs={patchPrefs}
             onResetNorth={() => { camRef.current = { ...camRef.current, yaw: 0 } }}
             onFit={() => { camRef.current = fitCamera3D(data.bounds) }}
             onFlyToLoc={() => {
