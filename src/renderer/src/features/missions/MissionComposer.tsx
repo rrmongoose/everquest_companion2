@@ -17,9 +17,11 @@ import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome'
 import CheckIcon from '@mui/icons-material/Check'
 import ContentCopyIcon from '@mui/icons-material/ContentCopy'
 import FlagIcon from '@mui/icons-material/Flag'
+import FlightTakeoffIcon from '@mui/icons-material/FlightTakeoff'
+import PlaceIcon from '@mui/icons-material/Place'
 import SettingsIcon from '@mui/icons-material/Settings'
 import type { CoachPrefs } from '@shared/coach/types'
-import type { Mission } from '@shared/missions/types'
+import type { Mission, MissionTravelContext } from '@shared/missions/types'
 import { useCopyFeedback } from '../coach/AiResponseBox'
 
 const PROMPT_EXAMPLES = [
@@ -142,6 +144,33 @@ function PromptRow({
   )
 }
 
+function formatPortBadge(ctx: MissionTravelContext): { label: string; hasPorts: boolean } {
+  const parts = [ctx.hasDruidPorts ? 'Druid Ports' : '', ctx.hasWizardPorts ? 'Wizard Ports' : ''].filter(Boolean)
+  return { label: parts.length > 0 ? parts.join(' + ') : 'No self-ports detected', hasPorts: parts.length > 0 }
+}
+
+function TravelContextStrip({ ctx }: { ctx: MissionTravelContext | null }): JSX.Element | null {
+  if (!ctx) return null
+  const { label: portLabel, hasPorts } = formatPortBadge(ctx)
+  if (!ctx.currentZone && !hasPorts) return null
+  const zoneLabel = ctx.currentZone
+    ? `Current zone: ${ctx.currentZone}${ctx.inInstance ? ' (instance)' : ''}`
+    : null
+
+  return (
+    <Stack direction="row" spacing={0.75} alignItems="center" flexWrap="wrap" useFlexGap>
+      {zoneLabel && <Chip size="small" icon={<PlaceIcon sx={{ fontSize: 14 }} />} label={zoneLabel} variant="outlined" />}
+      <Chip
+        size="small"
+        icon={<FlightTakeoffIcon sx={{ fontSize: 14 }} />}
+        label={portLabel}
+        color={hasPorts ? 'info' : 'default'}
+        variant="outlined"
+      />
+    </Stack>
+  )
+}
+
 function ComposerHeader({ prefs, onOpenAiPrefs }: { prefs: CoachPrefs; onOpenAiPrefs: () => void }): JSX.Element {
   const aiLabel = prefs.usingBuddyDefault
     ? `Built-in AI (${prefs.model})`
@@ -208,6 +237,7 @@ export default function MissionComposer({
 }): JSX.Element {
   const [prompt, setPrompt] = useState('')
   const [zones, setZones] = useState<string[]>(['Mines of Nurga', 'Old Sebilis', "Karnor's Castle", 'Chardok'])
+  const [travelCtx, setTravelCtx] = useState<MissionTravelContext | null>(null)
   const [presetZone, setPresetZone] = useState('Mines of Nurga')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -220,6 +250,7 @@ export default function MissionComposer({
     void window.eq.missionZones().then((list) => {
       if (list.length > 0) setZones(list)
     })
+    void window.eq.missionTravelContext().then(setTravelCtx)
   }, [])
 
   const runAiBuild = (): void => {
@@ -265,6 +296,7 @@ export default function MissionComposer({
     <Paper variant="outlined" sx={{ p: 1.5 }} data-testid="mission-composer">
       <Stack spacing={1.25}>
         <ComposerHeader prefs={prefs} onOpenAiPrefs={onOpenAiPrefs} />
+        <TravelContextStrip ctx={travelCtx} />
         <Stack direction="row" spacing={0.75} flexWrap="wrap" useFlexGap>
           {PROMPT_EXAMPLES.map((ex) => (
             <Chip key={ex} size="small" variant="outlined" label={ex} onClick={() => setPrompt(ex)} />

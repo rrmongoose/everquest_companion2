@@ -1051,6 +1051,7 @@ export const IPC = {
   missionPreset: 'mission:preset',
   missionImport: 'mission:import',
   missionZones: 'mission:zones',
+  missionTravelContext: 'mission:travelContext',
 
   // ---- error harness (renderer -> main, fire-and-forget) ----
   // window.onerror / onunhandledrejection / React ErrorBoundary report here so

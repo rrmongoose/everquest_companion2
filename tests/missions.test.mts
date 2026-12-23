@@ -9,6 +9,7 @@ import { parseMissionDraftJson } from '../src/shared/missions/validate.ts'
 import type { Mission } from '../src/shared/missions/types.ts'
 import { buildZoneMobCards, detectMentionedZone } from '../src/main/missions/zoneHunt.ts'
 import { findMatchingWalkthroughs } from '../src/main/missions/walkthroughs.ts'
+import { buildOfflineTravelPlan, extractCurrentZoneFromLines } from '../src/main/missions/travelPure.ts'
 
 describe('Mission Builder live matcher, zone hunt, and walkthroughs', () => {
   it('tracks real EQL Dungeon Crawls, Motes, Refunds, and auto-checks looted epic items', () => {
@@ -108,5 +109,56 @@ describe('Mission Builder live matcher, zone hunt, and walkthroughs', () => {
     assert.equal(wt.length, 2)
     assert.ok(wt.some((w) => w.cls === 'WAR' && w.excerpt.length > 500))
     assert.ok(wt.some((w) => w.cls === 'MNK' && w.excerpt.length > 500))
+  })
+
+  it('extracts current zone ignoring bind notices and builds Wizard/Druid port-aware routes', () => {
+    const z = extractCurrentZoneFromLines([
+      '[Wed Dec 23 04:10:00 2026] You have entered The Ruins of Sebilis 4 (Refined).',
+      '[Wed Dec 23 04:11:00 2026] You have entered an area where Bind Affinity is allowed.'
+    ])
+    assert.equal(z.currentZone, 'The Ruins of Sebilis')
+    assert.equal(z.inInstance, true)
+
+    const druidPlan = buildOfflineTravelPlan(
+      {
+        currentZone: 'The Ruins of Sebilis',
+        inInstance: true,
+        hasDruidPorts: true,
+        hasWizardPorts: false,
+        detectedPortSpells: ['Ring of the Combines'],
+        travelClickies: [],
+        unlockedPortClasses: ['Druid']
+      },
+      'Mines of Nurga'
+    )
+    assert.ok(druidPlan)
+    assert.equal(druidPlan.fromZone, 'The Ruins of Sebilis')
+    assert.equal(druidPlan.toZone, 'Mines of Nurga')
+    assert.ok(druidPlan.portsUsed[0].includes('Ring of the Combines'))
+    assert.ok(druidPlan.notes?.includes('instance'))
+
+    const wizPlan = buildOfflineTravelPlan(
+      {
+        currentZone: 'West Freeport',
+        inInstance: false,
+        hasDruidPorts: false,
+        hasWizardPorts: true,
+        detectedPortSpells: ['Emerald Portal'],
+        travelClickies: [],
+        unlockedPortClasses: ['Wizard']
+      },
+      'Old Sebilis'
+    )
+    assert.ok(wizPlan)
+    assert.ok(wizPlan.portsUsed[0].includes('Emerald Portal'))
+
+    const parsed = parseMissionDraftJson(
+      '```json\n{"title":"Nurga","summary":"Farm","kind":"crawl","zone":"Mines of Nurga","travelPlan":{"fromZone":"The Ruins of Sebilis","toZone":"Mines of Nurga","portsUsed":["Ring of the Combines"],"legs":["Port to Dreadlands","Run west to Frontier Mountains"]},"trackers":[{"label":"Crawls","kind":"crawl"}]}\n```'
+    )
+    assert.equal(parsed.ok, true)
+    if (parsed.ok) {
+      assert.equal(parsed.draft.travelPlan?.legs.length, 2)
+      assert.equal(parsed.draft.travelPlan?.portsUsed[0], 'Ring of the Combines')
+    }
   })
 })

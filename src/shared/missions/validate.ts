@@ -2,7 +2,7 @@
 // shared/missions/validate.ts — parser & validator for AI-authored Mission JSON.
 // ============================================================================
 
-import type { MissionKind, MissionStep, MissionTracker, MissionTrackerKind } from './types'
+import type { MissionKind, MissionStep, MissionTracker, MissionTrackerKind, MissionTravelPlan } from './types'
 
 export interface RawAiMobTarget {
   mobName: string
@@ -17,6 +17,7 @@ export interface ParsedAiMissionDraft {
   summary: string
   kind: MissionKind
   zone?: string
+  travelPlan?: MissionTravelPlan
   trackers: MissionTracker[]
   steps: MissionStep[]
   mobTargets: RawAiMobTarget[]
@@ -156,7 +157,23 @@ function extractJsonObject(rawText: string): Record<string, unknown> | string {
   }
 }
 
+function parseTravelPlan(raw: unknown, fallbackToZone: string): MissionTravelPlan | undefined {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return undefined
+  const r = raw as Record<string, unknown>
+  const legs = strArray(r.legs, 10, 220)
+  if (legs.length === 0) return undefined
+  const notes = trimmed(r.notes, 200)
+  return {
+    fromZone: trimmed(r.fromZone, 64, 'Current Zone'),
+    toZone: trimmed(r.toZone, 64, fallbackToZone),
+    portsUsed: strArray(r.portsUsed, 6, 64),
+    legs,
+    ...(notes ? { notes } : {})
+  }
+}
+
 function parseDraftModules(obj: Record<string, unknown>, fallbackZone: string): {
+  travelPlan?: MissionTravelPlan
   trackers: MissionTracker[]
   steps: MissionStep[]
   mobTargets: RawAiMobTarget[]
@@ -165,6 +182,7 @@ function parseDraftModules(obj: Record<string, unknown>, fallbackZone: string): 
   const rawSteps = Array.isArray(obj.steps) ? obj.steps : []
   const rawMobs = Array.isArray(obj.mobTargets) ? obj.mobTargets : []
   return {
+    travelPlan: parseTravelPlan(obj.travelPlan, fallbackZone),
     trackers: rawTrackers.map((t, i) => parseTracker(t, i)).filter((t): t is MissionTracker => t !== null).slice(0, 6),
     steps: rawSteps.map((s, i) => parseStep(s, i, fallbackZone)).filter((s): s is MissionStep => s !== null).slice(0, 24),
     mobTargets: rawMobs.map((m) => parseMobTarget(m, fallbackZone)).filter((m): m is RawAiMobTarget => m !== null).slice(0, 14)
@@ -182,7 +200,7 @@ export function parseMissionDraftJson(rawText: string): ValidatedMissionDraft {
   const kindRaw = typeof obj.kind === 'string' ? obj.kind.trim().toLowerCase() : 'custom'
   const kind: MissionKind = VALID_KINDS.has(kindRaw) ? (kindRaw as MissionKind) : 'custom'
   const zone = trimmed(obj.zone, 56) || undefined
-  const { trackers, steps, mobTargets } = parseDraftModules(obj, zone ?? 'Various')
+  const { travelPlan, trackers, steps, mobTargets } = parseDraftModules(obj, zone ?? 'Various')
 
   if (trackers.length === 0 && steps.length === 0 && mobTargets.length === 0) {
     return { ok: false, error: 'Mission JSON must include at least one tracker, step, or mob target.' }
@@ -195,6 +213,7 @@ export function parseMissionDraftJson(rawText: string): ValidatedMissionDraft {
       summary: trimmed(obj.summary, 220, 'Live EverQuest Legends mission'),
       kind,
       zone,
+      ...(travelPlan ? { travelPlan } : {}),
       trackers,
       steps,
       mobTargets

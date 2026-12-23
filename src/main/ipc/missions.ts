@@ -6,9 +6,15 @@ import type {
   MissionBuildRequest,
   MissionBuildResult,
   MissionImportRequest,
-  MissionPresetRequest
+  MissionPresetRequest,
+  MissionTravelContext
 } from '../../shared/missions/types'
-import { buildAiMission, buildPresetMission, importMissionFromJson } from '../missions/builder'
+import {
+  buildAiMission,
+  buildPresetMission,
+  getMissionTravelContext,
+  importMissionFromJson
+} from '../missions/builder'
 import { POPULAR_MISSION_ZONES } from '../missions/zoneHunt'
 
 export function registerMissionsIpc(): void {
@@ -34,4 +40,5 @@ export function registerMissionsIpc(): void {
   })
 
   ipcMain.handle(IPC.missionZones, (): readonly string[] => POPULAR_MISSION_ZONES)
+  ipcMain.handle(IPC.missionTravelContext, (): MissionTravelContext => getMissionTravelContext())
 }

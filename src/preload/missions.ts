@@ -6,7 +6,8 @@ import type {
   MissionBuildRequest,
   MissionBuildResult,
   MissionImportRequest,
-  MissionPresetRequest
+  MissionPresetRequest,
+  MissionTravelContext
 } from '../shared/missions/types'
 
 export const missionsApi = {
@@ -16,5 +17,7 @@ export const missionsApi = {
     ipcRenderer.invoke(IPC.missionPreset, req),
   missionImport: (req: MissionImportRequest): Promise<MissionBuildResult> =>
     ipcRenderer.invoke(IPC.missionImport, req),
-  missionZones: (): Promise<string[]> => ipcRenderer.invoke(IPC.missionZones)
+  missionZones: (): Promise<string[]> => ipcRenderer.invoke(IPC.missionZones),
+  missionTravelContext: (): Promise<MissionTravelContext> =>
+    ipcRenderer.invoke(IPC.missionTravelContext)
 }

@@ -61,6 +61,24 @@ export interface MissionMobCard {
   drops: MissionDropItem[]
 }
 
+export interface MissionTravelPlan {
+  fromZone: string
+  toZone: string
+  portsUsed: string[]
+  legs: string[]
+  notes?: string
+}
+
+export interface MissionTravelContext {
+  currentZone: string | null
+  inInstance: boolean
+  hasWizardPorts: boolean
+  hasDruidPorts: boolean
+  detectedPortSpells: string[]
+  travelClickies: string[]
+  unlockedPortClasses: string[]
+}
+
 export interface Mission {
   id: string
   title: string
@@ -68,6 +86,7 @@ export interface Mission {
   kind: MissionKind
   status: MissionStatus
   zone?: string
+  travelPlan?: MissionTravelPlan
   startedAt: number
   endedAt?: number
   elapsedMs: number

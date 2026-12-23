@@ -12,6 +12,7 @@ import LiveTrackerStrip from './LiveTrackerStrip'
 import MissionComposer from './MissionComposer'
 import MissionMobDeck from './MissionMobDeck'
 import MissionPunchList from './MissionPunchList'
+import MissionTravelCard from './MissionTravelCard'
 import { useMissionsStore } from './missionStore'
 
 const DEFAULT_PREFS: CoachPrefs = { provider: 'none', model: '', baseUrl: '', hasApiKey: false }
@@ -139,6 +140,7 @@ export default function MissionsView({
                 onEndMission={() => store.endMission(selected.id)}
                 onAdjustTracker={(tId, d) => store.adjustTracker(selected.id, tId, d)}
               />
+              <MissionTravelCard plan={selected.travelPlan} />
               <MissionPunchList
                 steps={selected.steps}
                 onToggleStep={(stepId) => store.toggleStep(selected.id, stepId)}

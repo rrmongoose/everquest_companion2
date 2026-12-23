@@ -10,13 +10,19 @@ import type {
   MissionImportRequest,
   MissionPresetRequest,
   MissionStep,
-  MissionTracker
+  MissionTracker,
+  MissionTravelContext
 } from '../../shared/missions/types'
 import { parseMissionDraftJson } from '../../shared/missions/validate'
 import { buildCoachSnapshot } from '../coach/analyze'
 import { invokeCoachLlm } from '../coach/llm'
 import { loadInventoryDump } from '../outputs'
 import { getActiveCharacter } from '../session'
+import {
+  buildOfflineTravelPlan,
+  detectTravelContext,
+  formatTravelContextForPrompt
+} from './travel'
 import {
   buildOfflineEpicSteps,
   findMatchingWalkthroughs,
@@ -40,6 +46,13 @@ const MISSION_SYSTEM_PROMPT = [
   '  "summary": "1-sentence goal summary",',
   '  "kind": "crawl" | "quest" | "hunt" | "custom",',
   '  "zone": "Primary zone name if zone-focused (optional)",',
+  '  "travelPlan": {',
+  '    "fromZone": "Player current zone from context below",',
+  '    "toZone": "Destination zone (or first quest zone)",',
+  '    "portsUsed": ["Exact Druid/Wizard port spell or clicky used, if the player has it"],',
+  '    "legs": ["Step 1 from current zone...", "Step 2 zone connection...", "Step 3 arrive..."],',
+  '    "notes": "Optional tip (e.g. exit instance first, or closest port to request if no self-ports)"',
+  '  },',
   '  "trackers": [',
   '    { "label": "Crawls Completed", "kind": "crawl", "showRatePerHour": true },',
   '    { "label": "Motes Earned", "kind": "mote", "showRatePerHour": true },',
@@ -70,7 +83,8 @@ const MISSION_SYSTEM_PROMPT = [
   '    }',
   '  ]',
   '}',
-  'Include only the modules that fit the goal: crawl/farm goals get crawl+mote+refund trackers and notable zone mobTargets; epic/quest goals get turn-by-turn steps grouped geographically by zone + loot trackers; zone hunt goals get mobTargets + loot+mote trackers.'
+  'Include only the modules that fit the goal: crawl/farm goals get crawl+mote+refund trackers and notable zone mobTargets; epic/quest goals get turn-by-turn steps grouped geographically by zone + loot trackers; zone hunt goals get mobTargets + loot+mote trackers.',
+  'ALWAYS include "travelPlan" with an exact leg-by-leg route starting from the player\'s Current character zone, prioritizing ONLY Wizard/Druid ports or travel clickies listed as available below (Classic + Kunark era ONLY - NEVER mention Plane of Knowledge books!).'
 ].join('\n')
 
 function buildWornAndHeld(): { wornBySlot: Map<string, string>; heldSet: Set<string> } {
@@ -110,14 +124,21 @@ function nonEmpty(value: string | undefined, fallback: string): string {
   return t && t.length > 0 ? t : fallback
 }
 
+/** Return detected current zone and Druid/Wizard port capabilities for the active character. */
+export function getMissionTravelContext(): MissionTravelContext {
+  return detectTravelContext(buildCoachSnapshot())
+}
+
 /** Instant offline preset missions (work with zero AI setup). */
 export function buildPresetMission(req: MissionPresetRequest): MissionBuildResult {
   const { wornBySlot, heldSet } = buildWornAndHeld()
+  const travelCtx = detectTravelContext(buildCoachSnapshot())
   const now = Date.now()
 
   if (req.preset === 'crawl') {
     const zone = nonEmpty(req.zone, 'Mines of Nurga')
     const mobCards = buildZoneMobCards(zone, wornBySlot, heldSet, 8)
+    const travelPlan = buildOfflineTravelPlan(travelCtx, zone)
     const mission: Mission = {
       id: `m-${now.toString(36)}`,
       title: `${zone} Dungeon Crawls`,
@@ -125,6 +146,7 @@ export function buildPresetMission(req: MissionPresetRequest): MissionBuildResul
       kind: 'crawl',
       status: 'active',
       zone,
+      ...(travelPlan ? { travelPlan } : {}),
       startedAt: now,
       elapsedMs: 0,
       trackers: defaultCrawlTrackers(),
@@ -140,6 +162,7 @@ export function buildPresetMission(req: MissionPresetRequest): MissionBuildResul
     const zone = nonEmpty(req.zone, 'Old Sebilis')
     const mobCards = buildZoneMobCards(zone, wornBySlot, heldSet, 12)
     const targetItems = mobCards.flatMap((c) => c.drops.map((d) => d.name.toLowerCase())).slice(0, 12)
+    const travelPlan = buildOfflineTravelPlan(travelCtx, zone)
     const mission: Mission = {
       id: `m-${now.toString(36)}`,
       title: `${zone} Upgrade & Clicky Hunt`,
@@ -147,6 +170,7 @@ export function buildPresetMission(req: MissionPresetRequest): MissionBuildResul
       kind: 'hunt',
       status: 'active',
       zone,
+      ...(travelPlan ? { travelPlan } : {}),
       startedAt: now,
       elapsedMs: 0,
       trackers: [
@@ -164,12 +188,14 @@ export function buildPresetMission(req: MissionPresetRequest): MissionBuildResul
   const classes = req.classes?.length ? req.classes : ['WAR', 'MNK']
   const records = findWalkthroughsByClasses(classes)
   const steps = autoCheckHeldSteps(buildOfflineEpicSteps(records), heldSet)
+  const travelPlan = buildOfflineTravelPlan(travelCtx, steps[0]?.zone)
   const mission: Mission = {
     id: `m-${now.toString(36)}`,
     title: `${classes.join(' + ')} Epic Punch-List`,
     summary: `Turn-by-turn walkthrough steps pulled directly from eqlwiki.com for ${classes.join(' & ')}.`,
     kind: 'quest',
     status: 'active',
+    ...(travelPlan ? { travelPlan } : {}),
     startedAt: now,
     elapsedMs: 0,
     trackers: [{ id: 'trk-mote', label: 'Motes Earned', kind: 'mote', count: 0, showRatePerHour: true }],
@@ -184,18 +210,22 @@ export function buildPresetMission(req: MissionPresetRequest): MissionBuildResul
 function assembleMissionPrompt(promptText: string, wornBySlot: ReadonlyMap<string, string>, heldSet: ReadonlySet<string>): {
   userPrompt: string
   zone: string | null
+  travelCtx: MissionTravelContext
   copyPrompt: string
 } {
   const snap = buildCoachSnapshot()
+  const travelCtx = detectTravelContext(snap)
   const zone = detectMentionedZone(promptText)
   const zoneCards = zone ? buildZoneMobCards(zone, wornBySlot, heldSet, 14) : []
   const zoneBlock = zone ? formatZoneContextForPrompt(zone, zoneCards) : ''
   const walkthroughs = findMatchingWalkthroughs(promptText)
   const walkthroughBlock = formatWalkthroughsForPrompt(walkthroughs)
   const itemFacts = extractRelevantQuestFacts(promptText, snap.questItemsHeld)
+  const travelBlock = formatTravelContextForPrompt(travelCtx)
 
   const header = [
     `Character: ${snap.characterName ?? 'Unknown'}@${snap.server ?? 'unknown'}`,
+    travelBlock,
     snap.worn.length > 0
       ? 'Worn gear: ' + snap.worn.slice(0, 18).map((w) => `${w.slot}:${w.name}`).join(', ')
       : '',
@@ -219,38 +249,48 @@ function assembleMissionPrompt(promptText: string, wornBySlot: ReadonlyMap<strin
     .filter(Boolean)
     .join('\n\n')
 
-  return { userPrompt, zone, copyPrompt: `${MISSION_SYSTEM_PROMPT}\n\n---\n${userPrompt}` }
+  return { userPrompt, zone, travelCtx, copyPrompt: `${MISSION_SYSTEM_PROMPT}\n\n---\n${userPrompt}` }
 }
 
 interface HydrateDraftOpts {
   rawJson: string
   promptUsed: string
   zoneFallback: string | null
+  travelCtx: MissionTravelContext
   wornBySlot: ReadonlyMap<string, string>
   heldSet: ReadonlySet<string>
+}
+
+function resolveDraftTrackers(trackers: MissionTracker[], kind: Mission['kind']): MissionTracker[] {
+  if (trackers.length > 0) return trackers
+  if (kind === 'crawl') return defaultCrawlTrackers()
+  return [{ id: 'trk-mote', label: 'Motes Earned', kind: 'mote', count: 0, showRatePerHour: true }]
+}
+
+function resolveDraftMobCards(
+  d: ReturnType<typeof parseMissionDraftJson> & { ok: true },
+  zone: string | undefined,
+  wornBySlot: ReadonlyMap<string, string>,
+  heldSet: ReadonlySet<string>
+): Mission['mobCards'] {
+  const hydrated = hydrateAiMobTargets(d.draft.mobTargets, wornBySlot, heldSet)
+  if (hydrated.length > 0 || !zone) return hydrated
+  return d.draft.kind === 'crawl' || d.draft.kind === 'hunt'
+    ? buildZoneMobCards(zone, wornBySlot, heldSet, 8)
+    : hydrated
 }
 
 function hydrateDraftToMission(
   opts: HydrateDraftOpts
 ): { ok: true; mission: Mission } | { ok: false; error: string } {
-  const { rawJson, promptUsed, zoneFallback, wornBySlot, heldSet } = opts
+  const { rawJson, promptUsed, zoneFallback, travelCtx, wornBySlot, heldSet } = opts
   const parsed = parseMissionDraftJson(rawJson)
   if (!parsed.ok) return parsed
   const d = parsed.draft
   const zone = d.zone ?? zoneFallback ?? undefined
-  let mobCards = hydrateAiMobTargets(d.mobTargets, wornBySlot, heldSet)
-  if (mobCards.length === 0 && zone && (d.kind === 'crawl' || d.kind === 'hunt')) {
-    mobCards = buildZoneMobCards(zone, wornBySlot, heldSet, 8)
-  }
-  const fallbackMoteTracker: MissionTracker[] = [
-    { id: 'trk-mote', label: 'Motes Earned', kind: 'mote', count: 0, showRatePerHour: true }
-  ]
-  const trackers: MissionTracker[] =
-    d.trackers.length > 0
-      ? d.trackers
-      : d.kind === 'crawl'
-        ? defaultCrawlTrackers()
-        : fallbackMoteTracker
+  const mobCards = resolveDraftMobCards(parsed, zone, wornBySlot, heldSet)
+  const steps = autoCheckHeldSteps(d.steps, heldSet)
+  const travelPlan = d.travelPlan ?? buildOfflineTravelPlan(travelCtx, zone ?? steps[0]?.zone)
 
   const now = Date.now()
   return {
@@ -262,10 +302,11 @@ function hydrateDraftToMission(
       kind: d.kind,
       status: 'active',
       ...(zone ? { zone } : {}),
+      ...(travelPlan ? { travelPlan } : {}),
       startedAt: now,
       elapsedMs: 0,
-      trackers,
-      steps: autoCheckHeldSteps(d.steps, heldSet),
+      trackers: resolveDraftTrackers(d.trackers, d.kind),
+      steps,
       mobCards,
       lootedItems: [],
       promptUsed
@@ -279,7 +320,7 @@ export async function buildAiMission(req: MissionBuildRequest): Promise<MissionB
   if (!promptText) return { ok: false, error: 'Enter a mission goal first.' }
 
   const { wornBySlot, heldSet } = buildWornAndHeld()
-  const { userPrompt, zone, copyPrompt } = assembleMissionPrompt(promptText, wornBySlot, heldSet)
+  const { userPrompt, zone, travelCtx, copyPrompt } = assembleMissionPrompt(promptText, wornBySlot, heldSet)
   const reply = await invokeCoachLlm(MISSION_SYSTEM_PROMPT, userPrompt)
   if (!reply.ok) {
     return { ok: false, error: reply.error, copyPrompt }
@@ -289,6 +330,7 @@ export async function buildAiMission(req: MissionBuildRequest): Promise<MissionB
     rawJson: reply.text,
     promptUsed: promptText,
     zoneFallback: zone,
+    travelCtx,
     wornBySlot,
     heldSet
   })
@@ -308,10 +350,12 @@ export async function buildAiMission(req: MissionBuildRequest): Promise<MissionB
 /** Import & hydrate a Mission JSON pasted from ChatGPT / Claude / Gemini web. */
 export function importMissionFromJson(req: MissionImportRequest): MissionBuildResult {
   const { wornBySlot, heldSet } = buildWornAndHeld()
+  const travelCtx = detectTravelContext(buildCoachSnapshot())
   const hydrated = hydrateDraftToMission({
     rawJson: req.rawJson,
     promptUsed: 'Imported from web AI',
     zoneFallback: req.zoneHint ?? null,
+    travelCtx,
     wornBySlot,
     heldSet
   })

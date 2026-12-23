@@ -41,7 +41,7 @@ export const COACH_PROVIDERS: readonly CoachProviderMeta[] = [
   {
     id: 'gemini',
     label: 'Google Gemini (BYO API Key)',
-    defaultModel: 'gemini-2.5-flash',
+    defaultModel: 'gemini-3.5-flash-lite',
     defaultBaseUrl: 'https://generativelanguage.googleapis.com/v1beta',
     needsApiKey: true,
     hint: 'Fast, low-cost cloud model using your own Gemini API key.'
