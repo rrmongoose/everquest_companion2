@@ -1,0 +1,39 @@
+{{Spellpage|
+
+| spellname = Beguile Undead
+| spellicon = D
+| description = Commands an undead creature to do your bidding, temporarily bending them to your will.
+
+| classes = * [[Necromancer]] - Level 31
+| items_with_effect = 
+
+* {{:Heartstone Amulet}}
+
+| slots = 
+
+{{SpellSlotRow | 1 | Charm up to level 46 }}
+
+| skill = [[Skill Alteration | Alteration]]
+
+| mana = 170
+| range = 200
+| casting_time = 6.00
+| fizzle_time = 2.25
+| recast_time = 12.00
+| duration = 16 Min
+| target_type = Undead
+| spell_type = Detrimental
+| resist = Magic 
+
+| msg_cast_on_you =  
+| msg_cast_on_other = Someone  moans.
+| msg_wears_off =  
+
+| where_to_obtain = 
+
+<ul>
+<li>[[Necromancer#Spell Vendors|Necromancer Spell Vendors]]</li>
+</ul>
+
+
+}}

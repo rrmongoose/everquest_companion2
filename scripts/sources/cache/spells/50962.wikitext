@@ -1,0 +1,45 @@
+{{Spellpage|
+
+| spellname = Word of Shadow
+| spellicon = C
+| description = A forbidden word that causes between 52 and 58 damage to all nearby enemies.
+
+| classes = 
+
+* [[Cleric]] - Level 19 (Autogranted)
+* [[Necromancer]] - Level 20
+
+| items_with_effect = 
+
+<ul><li> {{:Fleshripper}}
+</li></ul>
+
+| slots = 
+
+{{SpellSlotRow | 1 | Decrease Hitpoints by 52 (L19) to 58 (L25) }}
+{{SpellSlotRow | 2 | Hits up to 8 targets }}
+
+| skill = [[Skill Evocation | Evocation]]
+
+| mana = 85
+| range =  
+| casting_time = 2.75
+| fizzle_time = 2.50
+| recast_time = 9.00
+| duration = Instant
+| target_type = PB AE
+| spell_type = Detrimental
+| resist = Magic (0)
+
+| msg_cast_on_you = You are wracked with pain.
+| msg_cast_on_other = Someone  writhes in pain.
+| msg_wears_off =  
+
+| where_to_obtain = 
+
+<ul>
+<li>[[Necromancer#Spell Vendors|Necromancer Spell Vendors]]</li>
+<li>[[Cleric#Spell Vendors|Cleric Spell Vendors]]</li>
+</ul>
+
+}}

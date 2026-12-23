@@ -1,0 +1,3733 @@
+{
+  "scrapedAt": "2026-12-23T08:14:07.371Z",
+  "quests": [
+    {
+      "id": "epic:brd",
+      "kind": "epic",
+      "name": "Bard Epic Quest",
+      "page": "Bard Epic Quest",
+      "reward": "Singing Short Sword",
+      "cls": "BRD",
+      "className": "Bard",
+      "rewardIconId": 882,
+      "startZone": "Dreadlands",
+      "giver": "Baldric Slezaf",
+      "zones": [
+        "Dreadlands",
+        "Various"
+      ],
+      "items": [
+        {
+          "name": "Torch of Misty",
+          "page": "Torch of Misty",
+          "iconId": 559
+        },
+        {
+          "name": "Torch of Ro",
+          "page": "Torch of Ro",
+          "iconId": 559
+        },
+        {
+          "name": "Torch of Rathe",
+          "page": "Torch of Rathe",
+          "iconId": 559
+        },
+        {
+          "name": "Proof of Speed",
+          "page": "Proof of Speed",
+          "iconId": 765
+        },
+        {
+          "name": "Maestro's Symphony Page 24 Top",
+          "page": "Maestro's Symphony Page 24 Top",
+          "iconId": 870
+        },
+        {
+          "name": "Solusek Mining Company Invoice",
+          "page": "Solusek Mining Company Invoice",
+          "iconId": 860
+        },
+        {
+          "name": "Mechanical Doll",
+          "page": "Mechanical Doll",
+          "iconId": 720
+        },
+        {
+          "name": "Note for Baenar",
+          "page": "Note for Baenar",
+          "iconId": 862
+        },
+        {
+          "name": "Note to Maligar",
+          "page": "Note to Maligar",
+          "iconId": 862
+        },
+        {
+          "name": "Maligar's Head",
+          "page": "Maligar's Head",
+          "iconId": 982,
+          "droppers": [
+            {
+              "mob": "Maligar's Enraged Doppleganger",
+              "zone": "Western Plains of Karana"
+            },
+            {
+              "mob": "Maligar",
+              "zone": "Western Plains of Karana"
+            }
+          ]
+        },
+        {
+          "name": "Mahlin's Mystical Bongos",
+          "page": "Mahlin's Mystical Bongos",
+          "iconId": 1152
+        },
+        {
+          "name": "Maestro's Symphony Page 24 Bottom",
+          "page": "Maestro's Symphony Page 24 Bottom",
+          "iconId": 860
+        },
+        {
+          "name": "Onyx Drake Gut",
+          "page": "Onyx Drake Gut",
+          "iconId": 853,
+          "droppers": [
+            {
+              "mob": "Blackwing",
+              "zone": "Rathe Mountains"
+            }
+          ]
+        },
+        {
+          "name": "Red Wurm Gut",
+          "page": "Red Wurm Gut",
+          "iconId": 853,
+          "droppers": [
+            {
+              "mob": "Nezekezena",
+              "zone": "Burning Woods"
+            },
+            {
+              "mob": "Phurzikon",
+              "zone": "Burning Woods"
+            }
+          ]
+        },
+        {
+          "name": "Chromodrac Gut",
+          "page": "Chromodrac Gut",
+          "iconId": 853,
+          "droppers": [
+            {
+              "mob": "Eldrig the Old",
+              "zone": "Skyfire Mountains"
+            }
+          ]
+        },
+        {
+          "name": "Maestro's Symphony Page 25",
+          "page": "Maestro's Symphony Page 25",
+          "iconId": 870
+        },
+        {
+          "name": "Kedge Backbone",
+          "page": "Kedge Backbone",
+          "iconId": 907,
+          "droppers": [
+            {
+              "mob": "Phinigel Autropos",
+              "zone": "Kedge Keep"
+            }
+          ]
+        },
+        {
+          "name": "Amygdalan Tendril",
+          "page": "Amygdalan Tendril",
+          "iconId": 596,
+          "droppers": [
+            {
+              "mob": "Amygdalan warrior",
+              "zone": "Plane of Fear"
+            },
+            {
+              "mob": "Amygdalan knight",
+              "zone": "Plane of Fear"
+            }
+          ]
+        },
+        {
+          "name": "Petrified Werewolf Skull",
+          "page": "Petrified Werewolf Skull",
+          "iconId": 744,
+          "droppers": [
+            {
+              "mob": "a Drolvarg warlord",
+              "zone": "Karnor's Castle"
+            }
+          ]
+        },
+        {
+          "name": "Alluring Horn",
+          "page": "Alluring Horn",
+          "iconId": 594,
+          "droppers": [
+            {
+              "mob": "Quag Maelstrom",
+              "zone": "Ocean of Tears"
+            }
+          ]
+        },
+        {
+          "name": "Note to Forpar Fizfla",
+          "page": "Note to Forpar Fizfla",
+          "iconId": 868
+        },
+        {
+          "name": "Forpar's Note to Himself",
+          "page": "Forpar's Note to Himself",
+          "iconId": 860
+        },
+        {
+          "name": "Mystical Lute Head",
+          "page": "Mystical Lute Head",
+          "iconId": 686
+        },
+        {
+          "name": "Red Dragon Scales",
+          "page": "Red Dragon Scales",
+          "iconId": 1232,
+          "droppers": [
+            {
+              "mob": "Lord Nagafen",
+              "zone": "Nagafen's Lair"
+            },
+            {
+              "mob": "Zordakalicus Ragefire",
+              "zone": "Nagafen's Lair"
+            },
+            {
+              "mob": "Nortlav the Scalekeeper",
+              "zone": "The Hole"
+            },
+            {
+              "mob": "Talendor",
+              "zone": "Skyfire Mountains"
+            }
+          ]
+        },
+        {
+          "name": "White Dragon Scales",
+          "page": "White Dragon Scales",
+          "iconId": 1088,
+          "droppers": [
+            {
+              "mob": "Lady Vox",
+              "zone": "Permafrost"
+            },
+            {
+              "mob": "Severilous",
+              "zone": "Skyfire Mountains"
+            },
+            {
+              "mob": "Talendor",
+              "zone": "Skyfire Mountains"
+            },
+            {
+              "mob": "Gorenaire",
+              "zone": "Skyfire Mountains"
+            }
+          ]
+        },
+        {
+          "name": "metal bits",
+          "page": "Metal Bits",
+          "iconId": 1031
+        },
+        {
+          "name": "Mystical Lute Body",
+          "page": "Mystical Lute Body",
+          "iconId": 686
+        },
+        {
+          "name": "Undead Dragongut Strings",
+          "page": "Undead Dragongut Strings",
+          "iconId": 853,
+          "droppers": [
+            {
+              "mob": "Trakanon",
+              "zone": "Old Sebilis"
+            }
+          ]
+        },
+        {
+          "name": "Mystical Lute",
+          "page": "Mystical Lute",
+          "iconId": 551
+        }
+      ]
+    },
+    {
+      "id": "epic:bst",
+      "kind": "epic",
+      "name": "Beastlord Epic Quest",
+      "page": "Beastlord Epic Quest",
+      "reward": "Claw of the Savage Spirit",
+      "cls": "BST",
+      "className": "Beastlord",
+      "rewardPage": "Claw of the Savage Spirit (Claw 1)",
+      "rewardIconId": 2839,
+      "zones": [],
+      "items": [
+        {
+          "name": "Ancient War Commendation",
+          "page": "Ancient War Commendation",
+          "iconId": 1002,
+          "droppers": [
+            {
+              "mob": "skeletal warlord",
+              "zone": "Karnor's Castle"
+            }
+          ]
+        },
+        {
+          "name": "Official Seal of the Khati Sha",
+          "page": "Official Seal of the Khati Sha"
+        },
+        {
+          "name": "Totem of the Ice Bear",
+          "page": "Totem of the Ice Bear",
+          "iconId": 895,
+          "droppers": [
+            {
+              "mob": "The Icebound Spirit",
+              "zone": "Permafrost"
+            }
+          ]
+        },
+        {
+          "name": "Wrapped Ice Bear Totem",
+          "page": "Wrapped Ice Bear Totem",
+          "iconId": 895
+        },
+        {
+          "name": "Gem of the Void",
+          "page": "Gem of the Void",
+          "iconId": 767,
+          "droppers": [
+            {
+              "mob": "Spectral Champion",
+              "zone": "Trakanon's Teeth"
+            },
+            {
+              "mob": "Spectral Commander",
+              "zone": "Trakanon's Teeth"
+            }
+          ]
+        },
+        {
+          "name": "Chunk of Dense Fungal Padding",
+          "page": "Chunk of Dense Fungal Padding",
+          "iconId": 773,
+          "droppers": [
+            {
+              "mob": "Myconid Adept",
+              "zone": "Old Sebilis"
+            },
+            {
+              "mob": "Myconid priest",
+              "zone": "Old Sebilis"
+            },
+            {
+              "mob": "Myconid Reaver",
+              "zone": "Old Sebilis"
+            },
+            {
+              "mob": "Myconid Spore King",
+              "zone": "Old Sebilis"
+            }
+          ]
+        },
+        {
+          "name": "Shard of Skyiron",
+          "page": "Shard of Skyiron",
+          "iconId": 1431,
+          "droppers": [
+            {
+              "mob": "Mighty Golem",
+              "zone": "City of Mist"
+            }
+          ]
+        },
+        {
+          "name": "Jagged Claw of Rending",
+          "page": "Jagged Claw of Rending",
+          "iconId": 518
+        },
+        {
+          "name": "Khati Sha Seal of War",
+          "page": "Khati Sha Seal of War",
+          "iconId": 645
+        },
+        {
+          "name": "Draz Nurakk's Head",
+          "page": "Draz Nurakk's Head",
+          "iconId": 1208,
+          "droppers": [
+            {
+              "mob": "Draz Nurakk",
+              "zone": "Kaesora"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "epic:ber",
+      "kind": "epic",
+      "name": "Berserker Epic Quest",
+      "page": "Berserker Epic Quest",
+      "reward": "Kerasian Axe of Ire",
+      "cls": "BER",
+      "className": "Berserker",
+      "rewardIconId": 1455,
+      "startZone": "Lake of Ill Omen",
+      "giver": "Keras McArik",
+      "zones": [
+        "Lake of Ill Omen",
+        "Dagnor's Cauldron"
+      ],
+      "items": [
+        {
+          "name": "Gate Potion",
+          "page": "Gate Potion",
+          "iconId": 695
+        },
+        {
+          "name": "Burning Essence of Rage",
+          "page": "Burning Essence of Rage",
+          "iconId": 1157,
+          "droppers": [
+            {
+              "mob": "Plane of Fear"
+            },
+            {
+              "mob": "Ireblind Imp",
+              "zone": "Plane of Fear"
+            }
+          ]
+        },
+        {
+          "name": "Axe of Lost Souls",
+          "page": "Axe of Lost Souls",
+          "iconId": 1164,
+          "droppers": [
+            {
+              "mob": "a black reaver",
+              "zone": "City of Mist"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "epic:clr",
+      "kind": "epic",
+      "name": "Cleric Epic Quest",
+      "page": "Cleric Epic Quest",
+      "reward": "Water Sprinkler of Nem Ankh",
+      "cls": "CLR",
+      "className": "Cleric",
+      "rewardIconId": 741,
+      "startZone": "Lake Rathetear",
+      "giver": "Shmendrik Lavawalker",
+      "zones": [
+        "Lake Rathetear",
+        "Various"
+      ],
+      "items": [
+        {
+          "name": "Oil of Fennin Ro",
+          "page": "Oil of Fennin Ro",
+          "iconId": 697
+        },
+        {
+          "name": "Lord Bergurgle's Crown",
+          "page": "Lord Bergurgle's Crown",
+          "iconId": 523,
+          "droppers": [
+            {
+              "mob": "Lord Bergurgle",
+              "zone": "Lake Rathetear"
+            },
+            {
+              "mob": "a Deepwater Goblin",
+              "zone": "Lake Rathetear"
+            },
+            {
+              "mob": "an aqua goblin",
+              "zone": "Lake Rathetear"
+            }
+          ]
+        },
+        {
+          "name": "Damaged Goblin Crown",
+          "page": "Damaged Goblin Crown",
+          "iconId": 523,
+          "droppers": [
+            {
+              "mob": "a spirit of flame",
+              "zone": "Lake Rathetear"
+            }
+          ]
+        },
+        {
+          "name": "Ornate Sea Shell",
+          "page": "Ornate Sea Shell",
+          "iconId": 1223
+        },
+        {
+          "name": "Coral Statue of Tarew",
+          "page": "Coral Statue of Tarew",
+          "iconId": 895
+        },
+        {
+          "name": "Blood Soaked Plasmatic Priest Robe",
+          "page": "Blood Soaked Plasmatic Priest Robe",
+          "iconId": 931,
+          "droppers": [
+            {
+              "mob": "a plasmatic priest",
+              "zone": "Temple of Solusek Ro"
+            }
+          ]
+        },
+        {
+          "name": "Orb of Frozen Water",
+          "page": "Orb of Frozen Water",
+          "iconId": 507
+        },
+        {
+          "name": "Lord Gimblox's Signet Ring",
+          "page": "Lord Gimblox's Signet Ring",
+          "iconId": 1148,
+          "droppers": [
+            {
+              "mob": "Lord Gimblox",
+              "zone": "Solusek's Eye"
+            }
+          ]
+        },
+        {
+          "name": "Message to Natasha",
+          "page": "Message to Natasha",
+          "iconId": 864
+        },
+        {
+          "name": "Sceptre of Ixiblat Fer",
+          "page": "Sceptre of Ixiblat Fer",
+          "iconId": 822,
+          "droppers": [
+            {
+              "mob": "Ixiblat Fer",
+              "zone": "Burning Woods"
+            }
+          ]
+        },
+        {
+          "name": "Orb of Clear Water",
+          "page": "Orb of Clear Water",
+          "iconId": 507
+        },
+        {
+          "name": "Shimmering Pearl",
+          "page": "Shimmering Pearl*",
+          "iconId": 953
+        },
+        {
+          "name": "Pearlescent Fragment",
+          "page": "Pearlescent Fragment",
+          "iconId": 953,
+          "droppers": [
+            {
+              "mob": "A Bottomless Devourer",
+              "zone": "Skyfire Mountains"
+            },
+            {
+              "mob": "A Bottomless Feaster",
+              "zone": "Skyfire Mountains"
+            },
+            {
+              "mob": "A Bottomless Gnawer",
+              "zone": "Skyfire Mountains"
+            },
+            {
+              "mob": "A Chromadrac",
+              "zone": "Skyfire Mountains"
+            }
+          ]
+        },
+        {
+          "name": "Heart of Zordak Ragefire",
+          "page": "Heart of Zordak Ragefire",
+          "iconId": 1003,
+          "droppers": [
+            {
+              "mob": "Zordakalicus Ragefire",
+              "zone": "Nagafen's Lair"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "epic:dru",
+      "kind": "epic",
+      "name": "Druid Epic Quest",
+      "page": "Druid Epic Quest",
+      "reward": "Nature Walkers Scimitar",
+      "cls": "DRU",
+      "className": "Druid",
+      "rewardIconId": 1169,
+      "startZone": "Burning Woods",
+      "giver": "Telin Darkforest",
+      "zones": [
+        "Burning Woods",
+        "Various"
+      ],
+      "items": [
+        {
+          "name": "Jade Reaver",
+          "page": "Jade Reaver",
+          "iconId": 1164,
+          "droppers": [
+            {
+              "mob": "a black reaver",
+              "zone": "City of Mist"
+            },
+            {
+              "mob": "Tzirathk",
+              "zone": "City of Mist"
+            }
+          ]
+        },
+        {
+          "name": "Shiny Tin Bowl",
+          "page": "Shiny Tin Bowl",
+          "iconId": 858
+        },
+        {
+          "name": "Worn note",
+          "page": "Worn note",
+          "iconId": 864
+        },
+        {
+          "name": "Faelin`s Ring",
+          "page": "Faelin`s Ring",
+          "iconId": 1060
+        },
+        {
+          "name": "Dark Metal Coin",
+          "page": "Dark Metal Coin",
+          "iconId": 647
+        },
+        {
+          "name": "Worn Dark Metal Coin",
+          "page": "Worn Dark Metal Coin",
+          "iconId": 647
+        },
+        {
+          "name": "Braided Grass Amulet",
+          "page": "Braided Grass Amulet",
+          "iconId": 1053
+        },
+        {
+          "name": "Fleshbound Tome",
+          "page": "Fleshbound Tome",
+          "iconId": 865,
+          "droppers": [
+            {
+              "mob": "Dark Elf Corruptor",
+              "zone": "East Karana"
+            }
+          ]
+        },
+        {
+          "name": "Earth Stained Note",
+          "page": "Earth Stained Note",
+          "iconId": 504
+        },
+        {
+          "name": "Hardened Mixture",
+          "page": "Hardened Mixture",
+          "iconId": 949
+        },
+        {
+          "name": "Chilled Tundra Root",
+          "page": "Chilled Tundra Root",
+          "iconId": 583
+        },
+        {
+          "name": "Ripened Heartfruit",
+          "page": "Ripened Heartfruit",
+          "iconId": 1037
+        },
+        {
+          "name": "Speckled Molded Mushroom",
+          "page": "Speckled Molded Mushroom",
+          "iconId": 1206
+        },
+        {
+          "name": "Sweetened Mudroot",
+          "page": "Sweetened Mudroot",
+          "iconId": 583
+        },
+        {
+          "name": "Runecrested Bowl",
+          "page": "Runecrested Bowl",
+          "iconId": 858
+        },
+        {
+          "name": "Ancient Pattern",
+          "page": "Ancient Pattern",
+          "iconId": 504
+        },
+        {
+          "name": "Crushed Pot",
+          "page": "Crushed Pot",
+          "iconId": 1031
+        },
+        {
+          "name": "Grocery List",
+          "page": "Grocery List",
+          "iconId": 504
+        },
+        {
+          "name": "Bag of Provisions",
+          "page": "Bag of Provisions",
+          "iconId": 557
+        },
+        {
+          "name": "Receipt",
+          "page": "Receipt",
+          "iconId": 867
+        },
+        {
+          "name": "Platinum Speckled Powder",
+          "page": "Platinum Speckled Powder",
+          "iconId": 739
+        },
+        {
+          "name": "Rose of Firiona",
+          "page": "Rose of Firiona",
+          "iconId": 721
+        },
+        {
+          "name": "Wood Painting",
+          "page": "Wood Painting",
+          "iconId": 652
+        },
+        {
+          "name": "Silver Chained Locket",
+          "page": "Silver Chained Locket",
+          "iconId": 1147
+        },
+        {
+          "name": "Enchanted Clay",
+          "page": "Enchanted Clay",
+          "iconId": 1135
+        },
+        {
+          "name": "Softly Glowing Stone",
+          "page": "Softly glowing stone",
+          "iconId": 960
+        },
+        {
+          "name": "Summoned: Firefly Globe",
+          "page": "Summoned: Firefly Globe",
+          "iconId": 507
+        },
+        {
+          "name": "Pulsing Green Stone",
+          "page": "Pulsing Green Stone",
+          "iconId": 957,
+          "droppers": [
+            {
+              "mob": "Venril Sathir",
+              "zone": "Veeshan's Peak"
+            },
+            {
+              "mob": "Drusella Sathir",
+              "zone": "Karnor's Castle"
+            }
+          ]
+        },
+        {
+          "name": "Warmly Glowing Stone",
+          "page": "Warmly Glowing Stone",
+          "iconId": 960
+        },
+        {
+          "name": "Chunk of Tundra",
+          "page": "Chunk of Tundra",
+          "iconId": 1095,
+          "droppers": [
+            {
+              "mob": "corrupted wooly mammoth",
+              "zone": "Everfrost Peaks"
+            }
+          ]
+        },
+        {
+          "name": "Clean Lakewater",
+          "page": "Clean Lakewater",
+          "iconId": 584,
+          "droppers": [
+            {
+              "mob": "corrupted shaman",
+              "zone": "Lake Rathetear"
+            }
+          ]
+        },
+        {
+          "name": "Ancient Rock",
+          "page": "Ancient Rock",
+          "iconId": 734,
+          "droppers": [
+            {
+              "mob": "corrupted hill giant",
+              "zone": "Rathe Mountains"
+            }
+          ]
+        },
+        {
+          "name": "Warm Pulsing Treant Heart",
+          "page": "Warm Pulsing Treant Heart",
+          "iconId": 1003
+        },
+        {
+          "name": "Cleansed Spirit of Antonica",
+          "page": "Cleansed Spirit of Antonica",
+          "iconId": 507
+        },
+        {
+          "name": "Kedge Cave Crystals",
+          "page": "Kedge Cave Crystals",
+          "iconId": 959,
+          "droppers": [
+            {
+              "mob": "corrupted seahorse",
+              "zone": "Kedge Keep"
+            }
+          ]
+        },
+        {
+          "name": "Ocean of Tears Seavines",
+          "page": "Ocean of Tears Seavines",
+          "iconId": 1200,
+          "droppers": [
+            {
+              "mob": "corrupted seafury cyclops",
+              "zone": "Ocean of Tears"
+            }
+          ]
+        },
+        {
+          "name": "Green Heartwood Branch",
+          "page": "Green Heartwood Branch",
+          "iconId": 601,
+          "droppers": [
+            {
+              "mob": "corrupted brownie",
+              "zone": "Lesser Faydark"
+            }
+          ]
+        },
+        {
+          "name": "Gleaming Unicorn Horn",
+          "page": "Gleaming Unicorn Horn",
+          "iconId": 593
+        },
+        {
+          "name": "Cleansed Spirit of Faydwer",
+          "page": "Cleansed Spirit of Faydwer",
+          "iconId": 507
+        },
+        {
+          "name": "Froglok Essence",
+          "page": "Froglok Essence",
+          "iconId": 507,
+          "droppers": [
+            {
+              "mob": "Ulump Pujluk",
+              "zone": "Swamp of No Hope"
+            }
+          ]
+        },
+        {
+          "name": "Green Tree Bark",
+          "page": "Green Tree Bark",
+          "iconId": 1233,
+          "droppers": [
+            {
+              "mob": "Corrupted Gorilla",
+              "zone": "Emerald Jungle"
+            }
+          ]
+        },
+        {
+          "name": "Pure Lakewater",
+          "page": "Pure Lakewater",
+          "iconId": 584,
+          "droppers": [
+            {
+              "mob": "corrupted barracuda",
+              "zone": "Lake of Ill Omen"
+            }
+          ]
+        },
+        {
+          "name": "Pod of Seawater",
+          "page": "Pod of Seawater",
+          "iconId": 584,
+          "droppers": [
+            {
+              "mob": "Faydedar",
+              "zone": "Lake of Ill Omen"
+            }
+          ]
+        },
+        {
+          "name": "Cleansed Spirit of Kunark",
+          "page": "Cleansed Spirit of Kunark",
+          "iconId": 507
+        }
+      ]
+    },
+    {
+      "id": "epic:enc",
+      "kind": "epic",
+      "name": "Enchanter Epic Quest",
+      "page": "Enchanter Epic Quest",
+      "reward": "Staff of the Serpent",
+      "cls": "ENC",
+      "className": "Enchanter",
+      "rewardIconId": 2865,
+      "startZone": "Erudin",
+      "giver": "Stofo Olan",
+      "zones": [
+        "Erudin",
+        "Various"
+      ],
+      "items": [
+        {
+          "name": "Mechanical Pen",
+          "page": "Mechanical Pen",
+          "iconId": 810
+        },
+        {
+          "name": "Copy of Notes",
+          "page": "Copy of Notes",
+          "iconId": 504
+        },
+        {
+          "name": "Enchanters Sack",
+          "page": "Enchanters Sack",
+          "iconId": 689
+        },
+        {
+          "name": "Ink of the Dark",
+          "page": "Ink of the Dark",
+          "iconId": 697
+        },
+        {
+          "name": "Empty Ink Vial",
+          "page": "Empty Ink Vial",
+          "iconId": 585
+        },
+        {
+          "name": "Shining Metallic Robes",
+          "page": "Shining Metallic Robes",
+          "iconId": 929,
+          "droppers": [
+            {
+              "mob": "the ghoul arch magi",
+              "zone": "Lower Guk"
+            },
+            {
+              "mob": "Yendar Starpyre",
+              "zone": "Steamfont Mountains"
+            }
+          ]
+        },
+        {
+          "name": "White Paper",
+          "page": "White Paper",
+          "iconId": 504,
+          "droppers": [
+            {
+              "mob": "Thrackin Griften",
+              "zone": "Western Plains of Karana"
+            }
+          ]
+        },
+        {
+          "name": "Quill",
+          "page": "Quill",
+          "iconId": 755
+        },
+        {
+          "name": "Piece of Parchment",
+          "page": "Piece of Parchment",
+          "iconId": 870
+        },
+        {
+          "name": "Jeb's Seal",
+          "page": "Jeb's Seal",
+          "iconId": 644
+        },
+        {
+          "name": "Xolion Rod",
+          "page": "Xolion Rod",
+          "iconId": 811,
+          "droppers": [
+            {
+              "mob": "Vessel Drozlin",
+              "zone": "East Cabilis"
+            }
+          ]
+        },
+        {
+          "name": "Innoruuk's Word",
+          "page": "Innoruuk's Word",
+          "iconId": 789,
+          "droppers": [
+            {
+              "mob": "Verina Tomb",
+              "zone": "Neriak Third Gate"
+            }
+          ]
+        },
+        {
+          "name": "Head of a Prince",
+          "page": "Head of a Prince",
+          "iconId": 1231,
+          "droppers": [
+            {
+              "mob": "Prince Selrach Di`zok",
+              "zone": "Chardok"
+            }
+          ]
+        },
+        {
+          "name": "Snow Blossoms",
+          "page": "Snow Blossoms",
+          "iconId": 721
+        },
+        {
+          "name": "Large Muddy Sandals",
+          "page": "Large Muddy Sandals",
+          "iconId": 666
+        },
+        {
+          "name": "Scribbled Parchment",
+          "page": "Scribbled Parchment",
+          "iconId": 864
+        },
+        {
+          "name": "Gift to Bozlum",
+          "page": "Gift to Bozlum",
+          "iconId": 836
+        },
+        {
+          "name": "1st Piece of Staff",
+          "page": "1st Piece of Staff",
+          "iconId": 686
+        },
+        {
+          "name": "Spoon",
+          "page": "Spoon",
+          "iconId": 618,
+          "droppers": [
+            {
+              "mob": "Cazel",
+              "zone": "Oasis of Marr"
+            }
+          ]
+        },
+        {
+          "name": "The One Key",
+          "page": "The One Key",
+          "iconId": 1077
+        },
+        {
+          "name": "Lost Scroll",
+          "page": "Lost Scroll",
+          "iconId": 861
+        },
+        {
+          "name": "Charm and Sacrifice",
+          "page": "Charm and Sacrifice",
+          "iconId": 778
+        },
+        {
+          "name": "2nd Piece of Staff",
+          "page": "2nd Piece of Staff",
+          "iconId": 686
+        },
+        {
+          "name": "Dull Diamond",
+          "page": "Dull Diamond",
+          "iconId": 966
+        },
+        {
+          "name": "Enchanted Diamond",
+          "page": "Enchanted Diamond",
+          "iconId": 966
+        },
+        {
+          "name": "Dull Sapphire",
+          "page": "Dull Sapphire",
+          "iconId": 963
+        },
+        {
+          "name": "Enchanted Sapphire",
+          "page": "Enchanted Sapphire",
+          "iconId": 963
+        },
+        {
+          "name": "Dull Ruby",
+          "page": "Dull Ruby",
+          "iconId": 964
+        },
+        {
+          "name": "Enchanted Ruby",
+          "page": "Enchanted Ruby",
+          "iconId": 964
+        },
+        {
+          "name": "Dull Emerald",
+          "page": "Dull Emerald",
+          "iconId": 958
+        },
+        {
+          "name": "Enchanted Emerald",
+          "page": "Enchanted Emerald",
+          "iconId": 958
+        },
+        {
+          "name": "3rd Piece of Staff",
+          "page": "3rd Piece of Staff",
+          "iconId": 686
+        },
+        {
+          "name": "Head of the Serpent",
+          "page": "Head of the Serpent",
+          "iconId": 698,
+          "droppers": [
+            {
+              "mob": "Wraith of a Shissar",
+              "zone": "Plane of Fear"
+            },
+            {
+              "mob": "Wraith of a Shissir",
+              "zone": "Plane of Fear"
+            }
+          ]
+        },
+        {
+          "name": "Essence of a Ghost",
+          "page": "Essence of a Ghost",
+          "iconId": 528,
+          "droppers": [
+            {
+              "mob": "the Ghost of Kindle",
+              "zone": "The Hole"
+            }
+          ]
+        },
+        {
+          "name": "Essence of a Vampire",
+          "page": "Essence of a Vampire",
+          "iconId": 1075,
+          "droppers": [
+            {
+              "mob": "a forsaken revenant",
+              "zone": "Plane of Hate"
+            },
+            {
+              "mob": "Coercer T`vala",
+              "zone": "Plane of Hate"
+            }
+          ]
+        },
+        {
+          "name": "Sands of the Mystics",
+          "page": "Sands of the Mystics",
+          "iconId": 1076,
+          "droppers": [
+            {
+              "mob": "The Tangrin",
+              "zone": "Field of Bone"
+            }
+          ]
+        },
+        {
+          "name": "4th Piece of Staff",
+          "page": "4th Piece of Staff",
+          "iconId": 686
+        },
+        {
+          "name": "Bundle of Staves",
+          "page": "Bundle of Staves",
+          "iconId": 978
+        }
+      ]
+    },
+    {
+      "id": "epic:mag",
+      "kind": "epic",
+      "name": "Magician Epic Quest",
+      "page": "Magician Epic Quest",
+      "reward": "Orb of Mastery",
+      "cls": "MAG",
+      "className": "Magician",
+      "rewardIconId": 2868,
+      "startZone": "Lake Rathetear",
+      "giver": "Rykas",
+      "zones": [
+        "Lake Rathetear",
+        "Various"
+      ],
+      "items": [
+        {
+          "name": "Token of Mastery",
+          "page": "Token of Mastery",
+          "iconId": 647
+        },
+        {
+          "name": "Torn Page of Magi`kot pg. 1",
+          "page": "Torn Page of Magi`kot pg. 1",
+          "iconId": 504,
+          "droppers": [
+            {
+              "mob": "dread wolf",
+              "zone": "Kithicor Forest"
+            },
+            {
+              "mob": "dreaded wolf",
+              "zone": "Kithicor Forest"
+            },
+            {
+              "mob": "enraged dread wolf",
+              "zone": "Kithicor Forest"
+            }
+          ]
+        },
+        {
+          "name": "Torn Page of Magi`kot pg. 2",
+          "page": "Torn Page of Magi`kot pg. 2",
+          "iconId": 504,
+          "droppers": [
+            {
+              "mob": "a dark terror",
+              "zone": "The Estate of Unrest"
+            },
+            {
+              "mob": "a tentacle terror (Unrest)",
+              "zone": "The Estate of Unrest"
+            },
+            {
+              "mob": "a tentacle terror",
+              "zone": "The Estate of Unrest"
+            }
+          ]
+        },
+        {
+          "name": "Torn Page of Magi`kot pg. 3",
+          "page": "Torn Page of Magi`kot pg. 3",
+          "iconId": 504,
+          "droppers": [
+            {
+              "mob": "a bloodthirsty ghoul",
+              "zone": "Lower Guk"
+            }
+          ]
+        },
+        {
+          "name": "Words of Magi`kot",
+          "page": "Words of Magi`kot",
+          "iconId": 504
+        },
+        {
+          "name": "Power of Wind",
+          "page": "Power of Wind",
+          "iconId": 966,
+          "droppers": [
+            {
+              "mob": "a gypsy dancer",
+              "zone": "Mistmoore Castle"
+            }
+          ]
+        },
+        {
+          "name": "Power of Fire",
+          "page": "Power of Fire",
+          "iconId": 964,
+          "droppers": [
+            {
+              "mob": "blazing elemental",
+              "zone": "Solusek's Eye"
+            },
+            {
+              "mob": "lava elemental",
+              "zone": "Solusek's Eye"
+            }
+          ]
+        },
+        {
+          "name": "Power of Water",
+          "page": "Power of Water",
+          "iconId": 963,
+          "droppers": [
+            {
+              "mob": "enraged ravener",
+              "zone": "Kaesora"
+            },
+            {
+              "mob": "famished ravener",
+              "zone": "Kaesora"
+            },
+            {
+              "mob": "Frenzied Strathbone",
+              "zone": "Kaesora"
+            },
+            {
+              "mob": "Gorged Ravener",
+              "zone": "Kaesora"
+            }
+          ]
+        },
+        {
+          "name": "Power of Earth",
+          "page": "Power of Earth",
+          "iconId": 767,
+          "droppers": [
+            {
+              "mob": "a faerie guard",
+              "zone": "Lesser Faydark"
+            },
+            {
+              "mob": "a fairy guard",
+              "zone": "Lesser Faydark"
+            }
+          ]
+        },
+        {
+          "name": "Power of the Elements",
+          "page": "Power of the Elements",
+          "iconId": 863
+        },
+        {
+          "name": "Torn Page of Mastery Earth",
+          "page": "Torn Page of Mastery Earth",
+          "iconId": 864,
+          "droppers": [
+            {
+              "mob": "a goblin magician",
+              "zone": "Najena"
+            },
+            {
+              "mob": "a magician",
+              "zone": "Najena"
+            },
+            {
+              "mob": "an injured halfling",
+              "zone": "Najena"
+            },
+            {
+              "mob": "dark-boned skeleton",
+              "zone": "Najena"
+            }
+          ]
+        },
+        {
+          "name": "Torn Page of Mastery Fire",
+          "page": "Torn Page of Mastery Fire",
+          "iconId": 864,
+          "droppers": [
+            {
+              "mob": "an alligator",
+              "zone": "Cazic Thule"
+            },
+            {
+              "mob": "a goblin magician",
+              "zone": "Najena"
+            },
+            {
+              "mob": "a magician",
+              "zone": "Najena"
+            },
+            {
+              "mob": "an injured halfling",
+              "zone": "Najena"
+            }
+          ]
+        },
+        {
+          "name": "Torn Page of Mastery Water",
+          "page": "Torn Page of Mastery Water",
+          "iconId": 864,
+          "droppers": [
+            {
+              "mob": "a magician",
+              "zone": "Najena"
+            },
+            {
+              "mob": "dark-boned skeleton",
+              "zone": "Najena"
+            },
+            {
+              "mob": "Linara Parlone",
+              "zone": "Najena"
+            },
+            {
+              "mob": "a goblin magician",
+              "zone": "Najena"
+            }
+          ]
+        },
+        {
+          "name": "Torn Page of Mastery Wind",
+          "page": "Torn Page of Mastery Wind",
+          "iconId": 864,
+          "droppers": [
+            {
+              "mob": "an alligator",
+              "zone": "Cazic Thule"
+            },
+            {
+              "mob": "a goblin magician",
+              "zone": "Najena"
+            },
+            {
+              "mob": "a magician",
+              "zone": "Najena"
+            },
+            {
+              "mob": "an injured halfling",
+              "zone": "Najena"
+            }
+          ]
+        },
+        {
+          "name": "Words of Mastery",
+          "page": "Words of Mastery",
+          "iconId": 865
+        },
+        {
+          "name": "Power of the Orb",
+          "page": "Power of the Orb",
+          "iconId": 682
+        },
+        {
+          "name": "Torch of the Elements",
+          "page": "Torch of the Elements",
+          "iconId": 559,
+          "droppers": [
+            {
+              "mob": "Neh`Ashiir",
+              "zone": "City of Mist"
+            }
+          ]
+        },
+        {
+          "name": "Burning Embers",
+          "page": "Burning Embers",
+          "iconId": 1084,
+          "droppers": [
+            {
+              "mob": "Gylton",
+              "zone": "Burning Woods"
+            },
+            {
+              "mob": "Nezekezena",
+              "zone": "Burning Woods"
+            },
+            {
+              "mob": "Phurzikon",
+              "zone": "Burning Woods"
+            }
+          ]
+        },
+        {
+          "name": "Blazing Wand",
+          "page": "Blazing Wand",
+          "iconId": 809,
+          "droppers": [
+            {
+              "mob": "Undertow",
+              "zone": "Kedge Keep"
+            }
+          ]
+        },
+        {
+          "name": "Element of Fire",
+          "page": "Element of Fire",
+          "iconId": 964
+        },
+        {
+          "name": "Staff of Elemental Mastery: Earth",
+          "page": "Staff of Elemental Mastery: Earth",
+          "iconId": 811,
+          "droppers": [
+            {
+              "mob": "Magi P`Tasa",
+              "zone": "Plane of Hate"
+            }
+          ]
+        },
+        {
+          "name": "Dirt of Underfoot",
+          "page": "Dirt of Underfoot",
+          "iconId": 767,
+          "droppers": [
+            {
+              "mob": "Slixin Klex",
+              "zone": "Burning Woods"
+            }
+          ]
+        },
+        {
+          "name": "Shovel of Ponz",
+          "page": "Shovel of Ponz",
+          "iconId": 891
+        },
+        {
+          "name": "Broom of Trilon",
+          "page": "Broom of Trilon",
+          "iconId": 889
+        },
+        {
+          "name": "Element of Earth",
+          "page": "Element of Earth",
+          "iconId": 767
+        },
+        {
+          "name": "Staff of Elemental Mastery: Water",
+          "page": "Staff of Elemental Mastery: Water",
+          "iconId": 811,
+          "droppers": [
+            {
+              "mob": "Phinigel Autropos",
+              "zone": "Kedge Keep"
+            }
+          ]
+        },
+        {
+          "name": "Tears of Erollisi",
+          "page": "Tears of Erollisi",
+          "iconId": 963,
+          "droppers": [
+            {
+              "mob": "Captain Rottgrime",
+              "zone": "Karnor's Castle"
+            }
+          ]
+        },
+        {
+          "name": "Rain of Karana",
+          "page": "Rain of Karana",
+          "iconId": 963,
+          "droppers": [
+            {
+              "mob": "Tarbul Earthstrider",
+              "zone": "Eastern Plains of Karana"
+            }
+          ]
+        },
+        {
+          "name": "Element of Water",
+          "page": "Element of Water",
+          "iconId": 963
+        },
+        {
+          "name": "Crown of Elemental Mastery",
+          "page": "Crown of Elemental Mastery",
+          "iconId": 511,
+          "droppers": [
+            {
+              "mob": "a fatestealer drake",
+              "zone": "Plane of Sky"
+            },
+            {
+              "mob": "a greater sphinx",
+              "zone": "Plane of Sky"
+            },
+            {
+              "mob": "a heartsbane drake",
+              "zone": "Plane of Sky"
+            },
+            {
+              "mob": "a windrider drake",
+              "zone": "Plane of Sky"
+            }
+          ]
+        },
+        {
+          "name": "Elemental Binder",
+          "page": "Elemental Binder",
+          "iconId": 511,
+          "droppers": [
+            {
+              "mob": "an elemental deceiver",
+              "zone": "The Hole"
+            },
+            {
+              "mob": "an elemental warrior",
+              "zone": "The Hole"
+            },
+            {
+              "mob": "an elemental channeler",
+              "zone": "The Hole"
+            },
+            {
+              "mob": "an elemental visier",
+              "zone": "The Hole"
+            }
+          ]
+        },
+        {
+          "name": "Pegasus Feather Cloak",
+          "page": "Pegasus Feather Cloak",
+          "iconId": 659,
+          "droppers": [
+            {
+              "mob": "Quillmane",
+              "zone": "Southern Karana"
+            },
+            {
+              "mob": "Keeper of Souls",
+              "zone": "Plane of Sky"
+            }
+          ]
+        },
+        {
+          "name": "Element of Wind",
+          "page": "Element of Wind",
+          "iconId": 966
+        },
+        {
+          "name": "A Broom",
+          "page": "A Broom",
+          "iconId": 889,
+          "droppers": [
+            {
+              "mob": "an alligator",
+              "zone": "Cazic Thule"
+            },
+            {
+              "mob": "a goblin magician",
+              "zone": "Najena"
+            },
+            {
+              "mob": "a magician",
+              "zone": "Najena"
+            },
+            {
+              "mob": "an injured halfling",
+              "zone": "Najena"
+            }
+          ]
+        },
+        {
+          "name": "A Shovel",
+          "page": "A Shovel",
+          "iconId": 891,
+          "droppers": [
+            {
+              "mob": "a goblin magician",
+              "zone": "Najena"
+            },
+            {
+              "mob": "a magician",
+              "zone": "Najena"
+            },
+            {
+              "mob": "An Injured Halfling",
+              "zone": "Najena"
+            },
+            {
+              "mob": "dark-boned skeleton",
+              "zone": "Najena"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "epic:mnk",
+      "kind": "epic",
+      "name": "Monk Epic Quest",
+      "page": "Monk Epic Quest",
+      "reward": "Celestial Fists",
+      "cls": "MNK",
+      "className": "Monk",
+      "rewardIconId": 971,
+      "startZone": "Erudin",
+      "giver": "Tomekeeper Danl",
+      "zones": [
+        "Erudin",
+        "Various"
+      ],
+      "items": [
+        {
+          "name": "Purple Headband",
+          "page": "Purple Headband",
+          "iconId": 936,
+          "droppers": [
+            {
+              "mob": "Phin Esrinap",
+              "zone": "Qeynos"
+            }
+          ]
+        },
+        {
+          "name": "Red Sash of Order",
+          "page": "Red Sash of Order",
+          "iconId": 935,
+          "droppers": [
+            {
+              "mob": "Thena Lonnes"
+            },
+            {
+              "mob": "Ran`Un"
+            }
+          ]
+        },
+        {
+          "name": "Code of Zan Fi",
+          "page": "Code of Zan Fi",
+          "iconId": 789,
+          "droppers": [
+            {
+              "mob": "Targin the Rock",
+              "zone": "Nagafen's Lair"
+            }
+          ]
+        },
+        {
+          "name": "The Idol",
+          "page": "The Idol",
+          "iconId": 893,
+          "droppers": [
+            {
+              "mob": "Raster of Guk",
+              "zone": "Lower Guk"
+            }
+          ]
+        },
+        {
+          "name": "Needle of the Void",
+          "page": "Needle of the Void",
+          "iconId": 810
+        },
+        {
+          "name": "Rare Robe Pattern",
+          "page": "Rare Robe Pattern",
+          "iconId": 790
+        },
+        {
+          "name": "Shadow Wolf Pelt",
+          "page": "Shadow Wolf Pelt",
+          "iconId": 556,
+          "droppers": [
+            {
+              "mob": "a shadow wolf",
+              "zone": "East Commonlands"
+            },
+            {
+              "mob": "a black wolf",
+              "zone": "Western Plains of Karana"
+            }
+          ]
+        },
+        {
+          "name": "Silk Swatch",
+          "page": "Silk Swatch",
+          "iconId": 823
+        },
+        {
+          "name": "Shadow Silk",
+          "page": "Shadow Silk",
+          "iconId": 823
+        },
+        {
+          "name": "A Metal Pipe",
+          "page": "A Metal Pipe",
+          "iconId": 601,
+          "droppers": [
+            {
+              "mob": "a drolvarg pawbuster",
+              "zone": "Karnor's Castle"
+            },
+            {
+              "mob": "an iksar betrayer",
+              "zone": "Chardok"
+            }
+          ]
+        },
+        {
+          "name": "Immortals",
+          "page": "Immortals",
+          "iconId": 865,
+          "droppers": [
+            {
+              "mob": "a lava walker (Wyvern)",
+              "zone": "Skyfire Mountains"
+            },
+            {
+              "mob": "a mature wurm",
+              "zone": "Skyfire Mountains"
+            },
+            {
+              "mob": "a shadow drake",
+              "zone": "Skyfire Mountains"
+            },
+            {
+              "mob": "a soul devourer",
+              "zone": "Skyfire Mountains"
+            }
+          ]
+        },
+        {
+          "name": "Danl's Reference",
+          "page": "Danl's Reference",
+          "iconId": 1004
+        },
+        {
+          "name": "Celestial Fists (book)",
+          "page": "Celestial Fists (book)",
+          "iconId": 865
+        },
+        {
+          "name": "Charred Scale",
+          "page": "Charred Scale",
+          "iconId": 1234,
+          "droppers": [
+            {
+              "mob": "Eejag",
+              "zone": "Lavastorm Mountains"
+            }
+          ]
+        },
+        {
+          "name": "Breath of Gwan",
+          "page": "Breath of Gwan",
+          "iconId": 1155,
+          "droppers": [
+            {
+              "mob": "Gwan",
+              "zone": "Plane of Sky"
+            }
+          ]
+        },
+        {
+          "name": "Trunt's Head",
+          "page": "Trunt's Head",
+          "iconId": 920,
+          "droppers": [
+            {
+              "mob": "Trunt",
+              "zone": "Mines of Nurga"
+            }
+          ]
+        },
+        {
+          "name": "Eye of Kaiaren",
+          "page": "Eye of Kaiaren",
+          "iconId": 917
+        },
+        {
+          "name": "Demon Fangs",
+          "page": "Demon Fangs",
+          "iconId": 801,
+          "droppers": [
+            {
+              "mob": "Xenevorash",
+              "zone": "Lake of Ill Omen"
+            }
+          ]
+        },
+        {
+          "name": "Book of Celestial Fists",
+          "page": "Book of Celestial Fists",
+          "iconId": 865
+        }
+      ]
+    },
+    {
+      "id": "epic:nec",
+      "kind": "epic",
+      "name": "Necromancer Epic Quest",
+      "page": "Necromancer Epic Quest",
+      "reward": "Scythe of the Shadowed Soul",
+      "cls": "NEC",
+      "className": "Necromancer",
+      "rewardIconId": 2869,
+      "startZone": "Nektulos Forest",
+      "giver": "Venenzi Oberzendi",
+      "zones": [
+        "Nektulos Forest",
+        "Various"
+      ],
+      "items": [
+        {
+          "name": "Scaled Symbol of the Serpent",
+          "page": "Scaled Symbol of the Serpent",
+          "iconId": 648
+        },
+        {
+          "name": "Eye of Innoruuk",
+          "page": "Eye of Innoruuk",
+          "iconId": 1130,
+          "droppers": [
+            {
+              "mob": "Lord of Ire",
+              "zone": "Plane of Hate"
+            },
+            {
+              "mob": "Lord of Loathing",
+              "zone": "Plane of Hate"
+            },
+            {
+              "mob": "Magi P`Tasa",
+              "zone": "Plane of Hate"
+            },
+            {
+              "mob": "Mistress of Scorn",
+              "zone": "Plane of Hate"
+            }
+          ]
+        },
+        {
+          "name": "Gkzzallk in a Box",
+          "page": "Gkzzallk in a Box",
+          "iconId": 836
+        },
+        {
+          "name": "Flowing Black Robe",
+          "page": "Flowing Black Robe",
+          "iconId": 1126,
+          "droppers": [
+            {
+              "mob": "Vekis",
+              "zone": "Firiona Vie"
+            },
+            {
+              "mob": "Najena (NPC)",
+              "zone": "Najena"
+            },
+            {
+              "mob": "Modani Qu`Loni",
+              "zone": "The Overthere"
+            },
+            {
+              "mob": "Siladdarae N`Riese",
+              "zone": "The Overthere"
+            }
+          ]
+        },
+        {
+          "name": "Rolling Stone Moss",
+          "page": "Rolling Stone Moss",
+          "iconId": 978
+        },
+        {
+          "name": "Manisi Herb",
+          "page": "Manisi Herb",
+          "iconId": 1196,
+          "droppers": [
+            {
+              "mob": "Grand Herbalist Mak`ha",
+              "zone": "Chardok"
+            },
+            {
+              "mob": "Royal Sarnak Herbalist",
+              "zone": "Chardok"
+            }
+          ]
+        },
+        {
+          "name": "Cloak of Spiroc Feathers",
+          "page": "Cloak of Spiroc Feathers",
+          "iconId": 658
+        },
+        {
+          "name": "Black Silk Cape",
+          "page": "Black Silk Cape",
+          "iconId": 842,
+          "droppers": [
+            {
+              "mob": "Keeper of Souls",
+              "zone": "Plane of Sky"
+            }
+          ]
+        },
+        {
+          "name": "Wind Rune Neza",
+          "page": "Wind Rune Neza",
+          "iconId": 966,
+          "droppers": [
+            {
+              "mob": "Plane of Sky"
+            }
+          ]
+        },
+        {
+          "name": "Tome of Instruction",
+          "page": "Tome of Instruction",
+          "iconId": 778
+        }
+      ]
+    },
+    {
+      "id": "epic:pal",
+      "kind": "epic",
+      "name": "Paladin Epic Quest",
+      "page": "Paladin Epic Quest",
+      "reward": "Fiery Defender",
+      "cls": "PAL",
+      "className": "Paladin",
+      "rewardIconId": 2864,
+      "startZone": "Plane of Fear",
+      "giver": "Irak Altil",
+      "zones": [
+        "Plane of Fear",
+        "Various"
+      ],
+      "items": [
+        {
+          "name": "Fiery Avenger",
+          "page": "Fiery Avenger",
+          "iconId": 519
+        },
+        {
+          "name": "SoulFire",
+          "page": "SoulFire",
+          "iconId": 519
+        },
+        {
+          "name": "Ghoulbane",
+          "page": "Ghoulbane",
+          "iconId": 519,
+          "droppers": [
+            {
+              "mob": "the froglok shin lord",
+              "zone": "Upper Guk"
+            },
+            {
+              "mob": "Joren Nobleheart",
+              "zone": "Southern Felwithe"
+            }
+          ]
+        },
+        {
+          "name": "Tainted Darksteel Breastplate",
+          "page": "Tainted Darksteel Breastplate",
+          "iconId": 624,
+          "droppers": [
+            {
+              "mob": "thought destroyer",
+              "zone": "Plane of Hate"
+            },
+            {
+              "mob": "thought corruptor",
+              "zone": "Plane of Hate"
+            }
+          ]
+        },
+        {
+          "name": "Cold Plate of Beef and Bread",
+          "page": "Cold Plate of Beef and Bread",
+          "iconId": 783
+        },
+        {
+          "name": "Pure Crystal",
+          "page": "Pure Crystal",
+          "iconId": 507
+        },
+        {
+          "name": "Gleaming Crested Breastplate",
+          "page": "Gleaming Crested Breastplate",
+          "iconId": 624
+        },
+        {
+          "name": "Tainted Darksteel Sword",
+          "page": "Tainted Darksteel Sword",
+          "iconId": 577,
+          "droppers": [
+            {
+              "mob": "Keeper of the Tombs",
+              "zone": "The Hole"
+            }
+          ]
+        },
+        {
+          "name": "Bucket of Water",
+          "page": "Bucket of Water",
+          "iconId": 1016
+        },
+        {
+          "name": "Bucket of Pure Water",
+          "page": "Bucket of Pure Water",
+          "iconId": 1016
+        },
+        {
+          "name": "Gleaming Crested Sword",
+          "page": "Gleaming Crested Sword",
+          "iconId": 577
+        },
+        {
+          "name": "Tainted Darksteel Shield",
+          "page": "Tainted Darksteel Shield",
+          "iconId": 758,
+          "droppers": [
+            {
+              "mob": "Kirak Vil",
+              "zone": "Nektulos Forest"
+            }
+          ]
+        },
+        {
+          "name": "Gleaming Crested Shield",
+          "page": "Gleaming Crested Shield",
+          "iconId": 758
+        },
+        {
+          "name": "Mark of Atonement",
+          "page": "Mark of Atonement",
+          "iconId": 645
+        }
+      ]
+    },
+    {
+      "id": "epic:rng",
+      "kind": "epic",
+      "name": "Ranger Epic Quest",
+      "page": "Ranger Epic Quest",
+      "reward": "Swiftwind",
+      "cls": "RNG",
+      "className": "Ranger",
+      "rewardIconId": 2875,
+      "startZone": "Burning Woods",
+      "giver": "Telin Darkforest",
+      "zones": [
+        "Burning Woods",
+        "Various"
+      ],
+      "items": [
+        {
+          "name": "Chilled Tundra Root",
+          "page": "Chilled Tundra Root",
+          "iconId": 583
+        },
+        {
+          "name": "Sweetened Mudroot",
+          "page": "Sweetened Mudroot",
+          "iconId": 583
+        },
+        {
+          "name": "Speckled Molded Mushroom",
+          "page": "Speckled Molded Mushroom",
+          "iconId": 1206
+        },
+        {
+          "name": "Ripened Heartfruit",
+          "page": "Ripened Heartfruit",
+          "iconId": 1037
+        },
+        {
+          "name": "Rose of Firiona",
+          "page": "Rose of Firiona",
+          "iconId": 721
+        },
+        {
+          "name": "Jade Reaver",
+          "page": "Jade Reaver",
+          "iconId": 1164,
+          "droppers": [
+            {
+              "mob": "a black reaver",
+              "zone": "City of Mist"
+            },
+            {
+              "mob": "Tzirathk",
+              "zone": "City of Mist"
+            }
+          ]
+        },
+        {
+          "name": "Pulsing Green Stone",
+          "page": "Pulsing Green Stone",
+          "iconId": 957,
+          "droppers": [
+            {
+              "mob": "Venril Sathir",
+              "zone": "Veeshan's Peak"
+            },
+            {
+              "mob": "Drusella Sathir",
+              "zone": "Karnor's Castle"
+            }
+          ]
+        },
+        {
+          "name": "Soulbound Hammer",
+          "page": "Soulbound Hammer",
+          "iconId": 567,
+          "droppers": [
+            {
+              "mob": "Jaeil the Insane",
+              "zone": "The Hole"
+            }
+          ]
+        },
+        {
+          "name": "Swirling Sphere of Color",
+          "page": "Swirling Sphere of Color",
+          "iconId": 507,
+          "droppers": [
+            {
+              "mob": "an essence tamer",
+              "zone": "Plane of Sky"
+            }
+          ]
+        },
+        {
+          "name": "Shattered Emerald of Corruption",
+          "page": "Shattered Emerald of Corruption",
+          "iconId": 958,
+          "droppers": [
+            {
+              "mob": "Ashenbone Broodmaster",
+              "zone": "Plane of Hate"
+            },
+            {
+              "mob": "Avatar of Abhorrence",
+              "zone": "Plane of Hate"
+            },
+            {
+              "mob": "Coercer T`vala",
+              "zone": "Plane of Hate"
+            },
+            {
+              "mob": "Grandmaster R`Tal",
+              "zone": "Plane of Hate"
+            }
+          ]
+        },
+        {
+          "name": "Shiny Tin Bowl",
+          "page": "Shiny Tin Bowl",
+          "iconId": 858
+        },
+        {
+          "name": "Worn note",
+          "page": "Worn note",
+          "iconId": 864
+        },
+        {
+          "name": "Faelin`s Ring",
+          "page": "Faelin`s Ring",
+          "iconId": 1060
+        },
+        {
+          "name": "Dark Metal Coin",
+          "page": "Dark Metal Coin",
+          "iconId": 647
+        },
+        {
+          "name": "Worn Dark Metal Coin",
+          "page": "Worn Dark Metal Coin",
+          "iconId": 647
+        },
+        {
+          "name": "Braided Grass Amulet",
+          "page": "Braided Grass Amulet",
+          "iconId": 1053
+        },
+        {
+          "name": "Fleshbound Tome",
+          "page": "Fleshbound Tome",
+          "iconId": 865,
+          "droppers": [
+            {
+              "mob": "Dark Elf Corruptor",
+              "zone": "East Karana"
+            }
+          ]
+        },
+        {
+          "name": "Earth Stained Note",
+          "page": "Earth Stained Note",
+          "iconId": 504
+        },
+        {
+          "name": "Hardened Mixture",
+          "page": "Hardened Mixture",
+          "iconId": 949
+        },
+        {
+          "name": "Ancient Pattern",
+          "page": "Ancient Pattern",
+          "iconId": 504
+        },
+        {
+          "name": "Platinum Speckled Powder",
+          "page": "Platinum Speckled Powder",
+          "iconId": 739
+        },
+        {
+          "name": "Enchanted Clay",
+          "page": "Enchanted Clay",
+          "iconId": 1135
+        },
+        {
+          "name": "Runecrested Bowl",
+          "page": "Runecrested Bowl",
+          "iconId": 858
+        },
+        {
+          "name": "Crushed Pot",
+          "page": "Crushed Pot",
+          "iconId": 1031
+        },
+        {
+          "name": "Grocery List",
+          "page": "Grocery List",
+          "iconId": 504
+        },
+        {
+          "name": "Bag of Provisions",
+          "page": "Bag of Provisions",
+          "iconId": 557
+        },
+        {
+          "name": "Receipt",
+          "page": "Receipt",
+          "iconId": 867
+        },
+        {
+          "name": "Wood Painting",
+          "page": "Wood Painting",
+          "iconId": 652
+        },
+        {
+          "name": "Silver Chained Locket",
+          "page": "Silver Chained Locket",
+          "iconId": 1147
+        },
+        {
+          "name": "Ancient Longsword",
+          "page": "Ancient Longsword",
+          "iconId": 590
+        },
+        {
+          "name": "Softly glowing stone",
+          "page": "Softly glowing stone",
+          "iconId": 960
+        },
+        {
+          "name": "Warmly Glowing Stone",
+          "page": "Warmly Glowing Stone",
+          "iconId": 960
+        },
+        {
+          "name": "Refined Ancient Sword",
+          "page": "Refined Ancient Sword",
+          "iconId": 590
+        },
+        {
+          "name": "Refined Mithril Blade",
+          "page": "Refined Mithril Blade",
+          "iconId": 590
+        },
+        {
+          "name": "Dwarven Smiths Hammer",
+          "page": "Dwarven Smiths Hammer",
+          "iconId": 567
+        },
+        {
+          "name": "Hammer of the Ancients",
+          "page": "Hammer of the Ancients",
+          "iconId": 567
+        },
+        {
+          "name": "Small bit of Mithril Ore",
+          "page": "Small bit of Mithril Ore",
+          "iconId": 1092
+        }
+      ]
+    },
+    {
+      "id": "epic:rog",
+      "kind": "epic",
+      "name": "Rogue Epic Quest",
+      "page": "Rogue Epic Quest",
+      "reward": "Ragebringer",
+      "cls": "ROG",
+      "className": "Rogue",
+      "rewardIconId": 1183,
+      "startZone": "Qeynos Aqueducts",
+      "giver": "Malka Rale",
+      "zones": [
+        "Qeynos Aqueducts",
+        "Various"
+      ],
+      "items": [
+        {
+          "name": "Stanos' Pouch",
+          "page": "Stanos' Pouch",
+          "iconId": 722
+        },
+        {
+          "name": "Stained Parchment Top",
+          "page": "Stained Parchment Top",
+          "iconId": 864,
+          "droppers": [
+            {
+              "mob": "Founy Jestands",
+              "zone": "North Kaladim"
+            }
+          ]
+        },
+        {
+          "name": "Stained Parchment Bottom",
+          "page": "Stained Parchment Bottom",
+          "iconId": 864,
+          "droppers": [
+            {
+              "mob": "Tani N`Mar",
+              "zone": "Neriak Third Gate"
+            }
+          ]
+        },
+        {
+          "name": "Combined Parchment",
+          "page": "Combined Parchment",
+          "iconId": 868
+        },
+        {
+          "name": "Bottle of Milk",
+          "page": "Bottle of Milk",
+          "iconId": 856,
+          "droppers": [
+            {
+              "mob": "a kejekan `amir",
+              "zone": "Stonebrunt Mountains"
+            },
+            {
+              "mob": "a kejekan miner",
+              "zone": "Stonebrunt Mountains"
+            },
+            {
+              "mob": "a kerran `amir",
+              "zone": "Kerra Island"
+            },
+            {
+              "mob": "a kerran ademzada",
+              "zone": "Kerra Island"
+            }
+          ]
+        },
+        {
+          "name": "Scribbled Parchment",
+          "page": "Scribbled Parchment",
+          "iconId": 864
+        },
+        {
+          "name": "Tattered Parchment",
+          "page": "Tattered Parchment",
+          "iconId": 868,
+          "droppers": [
+            {
+              "mob": "Jars Legola",
+              "zone": "Innothule Swamp"
+            },
+            {
+              "mob": "Rell Ostodl",
+              "zone": "Innothule Swamp"
+            },
+            {
+              "mob": "Tann Cellus",
+              "zone": "Innothule Swamp"
+            },
+            {
+              "mob": "Zepin Winsle",
+              "zone": "Innothule Swamp"
+            }
+          ]
+        },
+        {
+          "name": "Book of Souls",
+          "page": "Book of Souls",
+          "iconId": 789
+        },
+        {
+          "name": "Translated Parchment",
+          "page": "Translated Parchment",
+          "iconId": 682,
+          "droppers": [
+            {
+              "mob": "Renux Herkanor",
+              "zone": "Steamfont Mountains"
+            }
+          ]
+        },
+        {
+          "name": "Jagged Diamond Dagger",
+          "page": "Jagged Diamond Dagger",
+          "iconId": 574,
+          "droppers": [
+            {
+              "mob": "Renux Herkanor",
+              "zone": "Steamfont Mountains"
+            }
+          ]
+        },
+        {
+          "name": "Sealed Box",
+          "page": "Sealed Box",
+          "iconId": 836
+        },
+        {
+          "name": "General's Pouch",
+          "page": "General's Pouch",
+          "iconId": 722,
+          "droppers": [
+            {
+              "mob": "General V`ghera",
+              "zone": "Kithicor Forest"
+            }
+          ]
+        },
+        {
+          "name": "Cazic Quill",
+          "page": "Cazic Quill",
+          "iconId": 574,
+          "droppers": [
+            {
+              "mob": "General V`ghera",
+              "zone": "Kithicor Forest"
+            }
+          ]
+        },
+        {
+          "name": "Robe of the Kedge",
+          "page": "Robe of the Kedge",
+          "iconId": 940,
+          "droppers": [
+            {
+              "mob": "Phinigel Autropos",
+              "zone": "Kedge Keep"
+            },
+            {
+              "mob": "Coercer Q`ioul",
+              "zone": "Kithicor Forest"
+            },
+            {
+              "mob": "Advisor C`Zatl",
+              "zone": "Kithicor Forest"
+            }
+          ]
+        },
+        {
+          "name": "Robe of the Ishva",
+          "page": "Robe of the Ishva",
+          "iconId": 940,
+          "droppers": [
+            {
+              "mob": "The Ishva Mal",
+              "zone": "Splitpaw Lair"
+            },
+            {
+              "mob": "Coercer Q`ioul",
+              "zone": "Kithicor Forest"
+            }
+          ]
+        },
+        {
+          "name": "Shining Metallic Robes",
+          "page": "Shining Metallic Robes",
+          "iconId": 929,
+          "droppers": [
+            {
+              "mob": "the ghoul arch magi",
+              "zone": "Lower Guk"
+            },
+            {
+              "mob": "Yendar Starpyre",
+              "zone": "Steamfont Mountains"
+            }
+          ]
+        },
+        {
+          "name": "Robe of the Oracle",
+          "page": "Robe of the Oracle",
+          "iconId": 838,
+          "droppers": [
+            {
+              "mob": "Oracle of K`Arnon",
+              "zone": "Ocean of Tears"
+            }
+          ]
+        },
+        {
+          "name": "Fleshripper",
+          "page": "Fleshripper",
+          "iconId": 568,
+          "droppers": [
+            {
+              "mob": "Solusek kobold king",
+              "zone": "Nagafen's Lair"
+            }
+          ]
+        },
+        {
+          "name": "Painbringer",
+          "page": "Painbringer",
+          "iconId": 1165,
+          "droppers": [
+            {
+              "mob": "kobold champion",
+              "zone": "Nagafen's Lair"
+            }
+          ]
+        },
+        {
+          "name": "Mithril Two-Handed Sword",
+          "page": "Mithril Two-Handed Sword",
+          "iconId": 519,
+          "droppers": [
+            {
+              "mob": "the froglok king",
+              "zone": "Lower Guk"
+            }
+          ]
+        },
+        {
+          "name": "Gigantic Zweihander",
+          "page": "Gigantic Zweihander",
+          "iconId": 519,
+          "droppers": [
+            {
+              "mob": "Karg IceBear",
+              "zone": "Everfrost Peaks"
+            }
+          ]
+        },
+        {
+          "name": "Burning Rapier",
+          "page": "Burning Rapier",
+          "iconId": 762
+        },
+        {
+          "name": "Martune Rapier",
+          "page": "Martune Rapier",
+          "iconId": 762,
+          "droppers": [
+            {
+              "mob": "a scorn banshee",
+              "zone": "Plane of Hate"
+            },
+            {
+              "mob": "Mistress of Scorn",
+              "zone": "Plane of Hate"
+            },
+            {
+              "mob": "thought corruptor",
+              "zone": "Plane of Hate"
+            },
+            {
+              "mob": "thought destroyer",
+              "zone": "Plane of Hate"
+            }
+          ]
+        },
+        {
+          "name": "Eyerazzia",
+          "page": "Eyerazzia",
+          "iconId": 762,
+          "droppers": [
+            {
+              "mob": "a scareling",
+              "zone": "Plane of Fear"
+            }
+          ]
+        },
+        {
+          "name": "Trochilic's Skean",
+          "page": "Trochilic's Skean",
+          "iconId": 580,
+          "droppers": [
+            {
+              "mob": "Renux Herkanor",
+              "zone": "Steamfont Mountains"
+            }
+          ]
+        },
+        {
+          "name": "Ravenscale Shoulderpads",
+          "page": "Ravenscale Shoulderpads",
+          "iconId": 798,
+          "droppers": [
+            {
+              "mob": "Renux Herkanor",
+              "zone": "Steamfont Mountains"
+            }
+          ]
+        },
+        {
+          "name": "Ravenscale Mask",
+          "page": "Ravenscale Mask",
+          "iconId": 528,
+          "droppers": [
+            {
+              "mob": "Renux Herkanor",
+              "zone": "Steamfont Mountains"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "epic:shd",
+      "kind": "epic",
+      "name": "Shadow Knight Epic Quest",
+      "page": "Shadow Knight Epic Quest",
+      "reward": "Innoruuk's Curse",
+      "cls": "SHD",
+      "className": "Shadow Knight",
+      "rewardIconId": 2873,
+      "startZone": "The Overthere",
+      "giver": "Kurron Ni",
+      "zones": [
+        "The Overthere",
+        "Various"
+      ],
+      "items": [
+        {
+          "name": "Darkforge Breastplate",
+          "page": "Darkforge Breastplate",
+          "iconId": 538
+        },
+        {
+          "name": "Darkforge Greaves",
+          "page": "Darkforge Greaves",
+          "iconId": 845
+        },
+        {
+          "name": "Darkforge Helm",
+          "page": "Darkforge Helm",
+          "iconId": 523
+        },
+        {
+          "name": "Letter to Duriek",
+          "page": "Letter to Duriek",
+          "iconId": 504,
+          "droppers": [
+            {
+              "mob": "Kurron Ni",
+              "zone": "The Overthere"
+            }
+          ]
+        },
+        {
+          "name": "Cough Elixir",
+          "page": "Cough Elixir",
+          "iconId": 584
+        },
+        {
+          "name": "Dusty Tome",
+          "page": "Dusty Tome",
+          "iconId": 778,
+          "droppers": [
+            {
+              "mob": "a ratman guard",
+              "zone": "The Hole"
+            }
+          ]
+        },
+        {
+          "name": "Ghoulbane",
+          "page": "Ghoulbane",
+          "iconId": 519,
+          "droppers": [
+            {
+              "mob": "the froglok shin lord",
+              "zone": "Upper Guk"
+            },
+            {
+              "mob": "Joren Nobleheart",
+              "zone": "Southern Felwithe"
+            }
+          ]
+        },
+        {
+          "name": "Soul Leech, Dark Sword of Blood",
+          "page": "Soul Leech, Dark Sword of Blood",
+          "iconId": 519,
+          "droppers": [
+            {
+              "mob": "Cazic Thule (God)",
+              "zone": "Plane of Fear"
+            },
+            {
+              "mob": "Cazic Thule",
+              "zone": "Plane of Fear"
+            }
+          ]
+        },
+        {
+          "name": "Blade of Abrogation",
+          "page": "Blade of Abrogation",
+          "iconId": 603,
+          "droppers": [
+            {
+              "mob": "a blade storm",
+              "zone": "Plane of Sky"
+            },
+            {
+              "mob": "a gorgalask",
+              "zone": "Plane of Sky"
+            },
+            {
+              "mob": "a soul harvester",
+              "zone": "Plane of Sky"
+            },
+            {
+              "mob": "a soul tamer",
+              "zone": "Plane of Sky"
+            }
+          ]
+        },
+        {
+          "name": "Drake Spine",
+          "page": "Drake Spine",
+          "iconId": 804,
+          "droppers": [
+            {
+              "mob": "Rharzar",
+              "zone": "Rathe Mountains"
+            }
+          ]
+        },
+        {
+          "name": "Decrepit Hide",
+          "page": "Decrepit Hide",
+          "iconId": 555,
+          "droppers": [
+            {
+              "mob": "an ashenbone drake",
+              "zone": "Plane of Hate"
+            }
+          ]
+        },
+        {
+          "name": "Platinum Bar",
+          "page": "Platinum Bar",
+          "iconId": 1092,
+          "droppers": [
+            {
+              "mob": "a lost gnome",
+              "zone": "Plane of Mischief"
+            },
+            {
+              "mob": "Blich",
+              "zone": "Plane of Mischief"
+            },
+            {
+              "mob": "Brenn",
+              "zone": "Plane of Mischief"
+            },
+            {
+              "mob": "Chuckles",
+              "zone": "Plane of Mischief"
+            }
+          ]
+        },
+        {
+          "name": "Enchanted Platinum Bar",
+          "page": "Enchanted Platinum Bar",
+          "iconId": 1092
+        },
+        {
+          "name": "Decrepit Sheath",
+          "page": "Decrepit Sheath",
+          "iconId": 726
+        },
+        {
+          "name": "Seal of Kastane",
+          "page": "Seal of Kastane",
+          "iconId": 1002
+        },
+        {
+          "name": "Note to Marl",
+          "page": "Note to Marl",
+          "iconId": 866
+        },
+        {
+          "name": "Soulcase",
+          "page": "Soulcase",
+          "iconId": 958
+        },
+        {
+          "name": "Cell Key",
+          "page": "Cell Key",
+          "iconId": 1081,
+          "droppers": [
+            {
+              "mob": "a mimic",
+              "zone": "The Hole"
+            }
+          ]
+        },
+        {
+          "name": "Blood of Kyrenna",
+          "page": "Blood of Kyrenna",
+          "iconId": 1157,
+          "droppers": [
+            {
+              "mob": "Kyrenna",
+              "zone": "The Hole"
+            }
+          ]
+        },
+        {
+          "name": "Heart of Kyrenna",
+          "page": "Heart of Kyrenna",
+          "iconId": 1003,
+          "droppers": [
+            {
+              "mob": "Kyrenna",
+              "zone": "The Hole"
+            }
+          ]
+        },
+        {
+          "name": "Dark Shroud",
+          "page": "Dark Shroud",
+          "iconId": 656
+        },
+        {
+          "name": "Head of Glohnor",
+          "page": "Head of Glohnor",
+          "iconId": 982,
+          "droppers": [
+            {
+              "mob": "Mummy of Glohnor",
+              "zone": "The Hole"
+            }
+          ]
+        },
+        {
+          "name": "Glohnor wrappings",
+          "page": "Glohnor wrappings",
+          "iconId": 812,
+          "droppers": [
+            {
+              "mob": "Mummy of Glohnor",
+              "zone": "The Hole"
+            }
+          ]
+        },
+        {
+          "name": "Heart of the Innocent",
+          "page": "Heart of the Innocent",
+          "iconId": 958
+        }
+      ]
+    },
+    {
+      "id": "epic:shm",
+      "kind": "epic",
+      "name": "Shaman Epic Quest",
+      "page": "Shaman Epic Quest",
+      "reward": "Spear of Fate",
+      "cls": "SHM",
+      "className": "Shaman",
+      "rewardIconId": 2872,
+      "startZone": "Various",
+      "giver": "a lesser spirit",
+      "zones": [
+        "Various"
+      ],
+      "items": [
+        {
+          "name": "Tiny Gem",
+          "page": "Tiny Gem",
+          "iconId": 961
+        },
+        {
+          "name": "Opaque Gem",
+          "page": "Opaque Gem",
+          "iconId": 959
+        },
+        {
+          "name": "Envy",
+          "page": "Envy",
+          "iconId": 1183,
+          "droppers": [
+            {
+              "mob": "Glaron the Wicked",
+              "zone": "Rathe Mountains"
+            }
+          ]
+        },
+        {
+          "name": "Woe",
+          "page": "Woe",
+          "iconId": 580,
+          "droppers": [
+            {
+              "mob": "Glaron the Wicked",
+              "zone": "Rathe Mountains"
+            }
+          ]
+        },
+        {
+          "name": "Marr's Promise",
+          "page": "Marr's Promise",
+          "iconId": 805,
+          "droppers": [
+            {
+              "mob": "Tabien the Goodly",
+              "zone": "Rathe Mountains"
+            }
+          ]
+        },
+        {
+          "name": "Black Dire Pelt",
+          "page": "Black Dire Pelt",
+          "iconId": 556,
+          "droppers": [
+            {
+              "mob": "Black Dire",
+              "zone": "Mistmoore Castle"
+            }
+          ]
+        },
+        {
+          "name": "Icon of the High Scale",
+          "page": "Icon of the High Scale",
+          "iconId": 895
+        },
+        {
+          "name": "Child's Tear",
+          "page": "Child's Tear",
+          "iconId": 1160,
+          "droppers": [
+            {
+              "mob": "Iksar broodling",
+              "zone": "Plane of Fear"
+            }
+          ]
+        },
+        {
+          "name": "Iksar Scale",
+          "page": "Iksar Scale",
+          "iconId": 1234,
+          "droppers": [
+            {
+              "mob": "Lord Rak`Ashiir",
+              "zone": "City of Mist"
+            }
+          ]
+        },
+        {
+          "name": "Personal Diary Page",
+          "page": "Personal Diary Page",
+          "iconId": 864,
+          "droppers": [
+            {
+              "mob": "a haze golem",
+              "zone": "City of Mist"
+            },
+            {
+              "mob": "a vapor golem",
+              "zone": "City of Mist"
+            },
+            {
+              "mob": "greater spurbone",
+              "zone": "City of Mist"
+            },
+            {
+              "mob": "a fog golem",
+              "zone": "City of Mist"
+            }
+          ]
+        },
+        {
+          "name": "Crier's Scroll",
+          "page": "Crier's Scroll",
+          "iconId": 863,
+          "droppers": [
+            {
+              "mob": "a fog golem",
+              "zone": "City of Mist"
+            },
+            {
+              "mob": "a haze golem",
+              "zone": "City of Mist"
+            },
+            {
+              "mob": "a vapor golem",
+              "zone": "City of Mist"
+            },
+            {
+              "mob": "spurbone skeleton",
+              "zone": "City of Mist"
+            }
+          ]
+        },
+        {
+          "name": "Merchant's Letter",
+          "page": "Merchant's Letter",
+          "iconId": 866,
+          "droppers": [
+            {
+              "mob": "a haze golem",
+              "zone": "City of Mist"
+            },
+            {
+              "mob": "gyrating goo",
+              "zone": "City of Mist"
+            },
+            {
+              "mob": "a fog golem",
+              "zone": "City of Mist"
+            },
+            {
+              "mob": "a vapor golem",
+              "zone": "City of Mist"
+            }
+          ]
+        },
+        {
+          "name": "Written Announcement",
+          "page": "Written Announcement",
+          "iconId": 860,
+          "droppers": [
+            {
+              "mob": "a fog golem",
+              "zone": "City of Mist"
+            },
+            {
+              "mob": "a haze golem",
+              "zone": "City of Mist"
+            },
+            {
+              "mob": "a vapor golem",
+              "zone": "City of Mist"
+            },
+            {
+              "mob": "greater spurbone",
+              "zone": "City of Mist"
+            }
+          ]
+        },
+        {
+          "name": "Priest's Diary Page",
+          "page": "Priest's Diary Page",
+          "iconId": 869,
+          "droppers": [
+            {
+              "mob": "a vapor golem",
+              "zone": "City of Mist"
+            },
+            {
+              "mob": "an army behemoth",
+              "zone": "City of Mist"
+            },
+            {
+              "mob": "gyrating goo",
+              "zone": "City of Mist"
+            },
+            {
+              "mob": "a haze golem",
+              "zone": "City of Mist"
+            }
+          ]
+        },
+        {
+          "name": "Student's Log",
+          "page": "Student's Log",
+          "iconId": 865,
+          "droppers": [
+            {
+              "mob": "spectral courier",
+              "zone": "City of Mist"
+            },
+            {
+              "mob": "A spectral courier",
+              "zone": "City of Mist"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "epic:war",
+      "kind": "epic",
+      "name": "Warrior Epic Quest",
+      "page": "Warrior Epic Quest",
+      "reward": "Jagged Blade of War",
+      "cls": "WAR",
+      "className": "Warrior",
+      "rewardIconId": 1191,
+      "startZone": "East Freeport",
+      "giver": "Kargek Redblade, Wenden Blackhammer",
+      "zones": [
+        "East Freeport",
+        "Various"
+      ],
+      "items": [
+        {
+          "name": "Unjeweled Dragon Head Hilt",
+          "page": "Unjeweled Dragon Head Hilt",
+          "iconId": 6771
+        },
+        {
+          "name": "Diamond",
+          "page": "Diamond",
+          "iconId": 966,
+          "droppers": [
+            {
+              "mob": "a bottomless feaster",
+              "zone": "Skyfire Mountains"
+            },
+            {
+              "mob": "a contemplative thifling",
+              "zone": "Plane of Growth"
+            },
+            {
+              "mob": "a crystal gargoyle",
+              "zone": "Velketor's Labyrinth"
+            },
+            {
+              "mob": "a crystal sentinel",
+              "zone": "Velketor's Labyrinth"
+            }
+          ]
+        },
+        {
+          "name": "Jacinth",
+          "page": "Jacinth",
+          "iconId": 767,
+          "droppers": [
+            {
+              "mob": "a Di`Zok Cryptmaster",
+              "zone": "Chardok"
+            },
+            {
+              "mob": "a Di`Zok Dragoon",
+              "zone": "Chardok"
+            },
+            {
+              "mob": "a Reanimated Berserker",
+              "zone": "Chardok"
+            },
+            {
+              "mob": "a Scarred Overseer",
+              "zone": "Chardok"
+            }
+          ]
+        },
+        {
+          "name": "Black Sapphire",
+          "page": "Black Sapphire",
+          "iconId": 965,
+          "droppers": [
+            {
+              "mob": "The Tangrin",
+              "zone": "Field of Bone"
+            },
+            {
+              "mob": "Phinigel Autropos",
+              "zone": "Kedge Keep"
+            },
+            {
+              "mob": "Lord Nagafen",
+              "zone": "Nagafen's Lair"
+            },
+            {
+              "mob": "Allizewsaur",
+              "zone": "Ocean of Tears"
+            }
+          ]
+        },
+        {
+          "name": "Jeweled Dragon Head Hilt",
+          "page": "Jeweled Dragon Head Hilt",
+          "iconId": 1231
+        },
+        {
+          "name": "Severely Damaged Dragon Head Hilt",
+          "page": "Severely Damaged Dragon Head Hilt",
+          "iconId": 1231
+        },
+        {
+          "name": "Giant Sized Monocle",
+          "page": "Giant Sized Monocle",
+          "iconId": 507,
+          "droppers": [
+            {
+              "mob": "a mountain giant patriarch",
+              "zone": "Dreadlands"
+            }
+          ]
+        },
+        {
+          "name": "Rejesiam Ore",
+          "page": "Rejesiam Ore",
+          "iconId": 1138
+        },
+        {
+          "name": "Ball of Everliving Golem",
+          "page": "Ball of Everliving Golem",
+          "iconId": 971,
+          "droppers": [
+            {
+              "mob": "Dread",
+              "zone": "Plane of Fear"
+            },
+            {
+              "mob": "Fright",
+              "zone": "Plane of Fear"
+            },
+            {
+              "mob": "Terror",
+              "zone": "Plane of Fear"
+            }
+          ]
+        },
+        {
+          "name": "Finely Crafted Dragon Head Hilt",
+          "page": "Finely Crafted Dragon Head Hilt",
+          "iconId": 1231
+        },
+        {
+          "name": "Keg of Vox Tail Ale",
+          "page": "Keg of Vox Tail Ale",
+          "iconId": 979
+        },
+        {
+          "name": "Rebreather",
+          "page": "Rebreather",
+          "iconId": 1023
+        },
+        {
+          "name": "Block of Permafrost",
+          "page": "Block of Permafrost",
+          "iconId": 1138,
+          "droppers": [
+            {
+              "mob": "An Ice Giant (Permafrost)",
+              "zone": "Permafrost"
+            },
+            {
+              "mob": "An Ice Giant Magus",
+              "zone": "Permafrost"
+            },
+            {
+              "mob": "Lady Vox",
+              "zone": "Permafrost"
+            },
+            {
+              "mob": "an ice giant magi",
+              "zone": "Permafrost"
+            }
+          ]
+        },
+        {
+          "name": "Ancient Sword Blade",
+          "page": "Ancient Sword Blade",
+          "iconId": 890
+        },
+        {
+          "name": "Ancient Blade",
+          "page": "Ancient Blade",
+          "iconId": 890,
+          "droppers": [
+            {
+              "mob": "Queen Velazul Di`zok",
+              "zone": "Chardok"
+            }
+          ]
+        },
+        {
+          "name": "Wax Sealed Note",
+          "page": "Wax Sealed Note",
+          "iconId": 866
+        },
+        {
+          "name": "Tiny Lute",
+          "page": "Tiny Lute",
+          "iconId": 551
+        },
+        {
+          "name": "Totem of the Freezing War",
+          "page": "Totem of the Freezing War",
+          "iconId": 895
+        },
+        {
+          "name": "Heart of Frost",
+          "page": "Heart of Frost",
+          "iconId": 1003,
+          "droppers": [
+            {
+              "mob": "a goblin wizard",
+              "zone": "Permafrost"
+            }
+          ]
+        },
+        {
+          "name": "Totem of Fiery War",
+          "page": "Totem of Fiery War",
+          "iconId": 894
+        },
+        {
+          "name": "Red Dragon Scales",
+          "page": "Red Dragon Scales",
+          "iconId": 1232,
+          "droppers": [
+            {
+              "mob": "Lord Nagafen",
+              "zone": "Nagafen's Lair"
+            },
+            {
+              "mob": "Zordakalicus Ragefire",
+              "zone": "Nagafen's Lair"
+            },
+            {
+              "mob": "Nortlav the Scalekeeper",
+              "zone": "The Hole"
+            },
+            {
+              "mob": "Talendor",
+              "zone": "Skyfire Mountains"
+            }
+          ]
+        },
+        {
+          "name": "Green Dragon Scales",
+          "page": "Green Dragon Scales",
+          "iconId": 1233,
+          "droppers": [
+            {
+              "mob": "Hoshkar",
+              "zone": "Veeshan's Peak"
+            },
+            {
+              "mob": "Severilous",
+              "zone": "Skyfire Mountains"
+            },
+            {
+              "mob": "Talendor",
+              "zone": "Skyfire Mountains"
+            },
+            {
+              "mob": "Gorenaire",
+              "zone": "Skyfire Mountains"
+            }
+          ]
+        },
+        {
+          "name": "Mark of the Sword",
+          "page": "Mark of the Sword",
+          "iconId": 1007
+        },
+        {
+          "name": "Hand of the Maestro",
+          "page": "Hand of the Maestro",
+          "iconId": 918,
+          "droppers": [
+            {
+              "mob": "Maestro of Rancor",
+              "zone": "Plane of Hate"
+            },
+            {
+              "mob": "Hand of the Maestro (Mob)",
+              "zone": "Plane of Hate"
+            },
+            {
+              "mob": "A very unpleasant hand",
+              "zone": "Plane of Hate"
+            },
+            {
+              "mob": "Hand of the Maestro",
+              "zone": "Plane of Hate"
+            }
+          ]
+        },
+        {
+          "name": "Tenal`s note to Kargek",
+          "page": "Tenal`s note to Kargek",
+          "iconId": 861
+        },
+        {
+          "name": "Spiroc Wingblade",
+          "page": "Spiroc Wingblade",
+          "iconId": 588,
+          "droppers": [
+            {
+              "mob": "The Spiroc Lord",
+              "zone": "Plane of Sky"
+            }
+          ]
+        },
+        {
+          "name": "Red Scabbard",
+          "page": "Red Scabbard",
+          "iconId": 726
+        }
+      ]
+    },
+    {
+      "id": "epic:wiz",
+      "kind": "epic",
+      "name": "Wizard Epic Quest",
+      "page": "Wizard Epic Quest",
+      "reward": "Staff of the Four",
+      "cls": "WIZ",
+      "className": "Wizard",
+      "rewardIconId": 2870,
+      "startZone": "Temple of Solusek Ro",
+      "giver": "Solomen",
+      "zones": [
+        "Temple of Solusek Ro",
+        "Various"
+      ],
+      "items": [
+        {
+          "name": "Ornate Velium Pendant",
+          "page": "Ornate Velium Pendant",
+          "iconId": 1043,
+          "droppers": [
+            {
+              "mob": "Councilor Amberfeld",
+              "zone": "Icewell Keep"
+            },
+            {
+              "mob": "Councilor Coldember",
+              "zone": "Icewell Keep"
+            },
+            {
+              "mob": "Councilor Darakor",
+              "zone": "Icewell Keep"
+            },
+            {
+              "mob": "Councilor Darkfrost",
+              "zone": "Icewell Keep"
+            }
+          ]
+        },
+        {
+          "name": "Golem Sprocket",
+          "page": "Golem Sprocket",
+          "iconId": 731
+        },
+        {
+          "name": "Ro's Breath",
+          "page": "Ro's Breath",
+          "iconId": 701
+        },
+        {
+          "name": "Note from Arantir",
+          "page": "Note from Arantir",
+          "iconId": 504
+        },
+        {
+          "name": "Blue Crystal Staff",
+          "page": "Blue Crystal Staff",
+          "iconId": 602,
+          "droppers": [
+            {
+              "mob": "Phinigel Autropos",
+              "zone": "Kedge Keep"
+            }
+          ]
+        },
+        {
+          "name": "Gnarled Staff",
+          "page": "Gnarled Staff",
+          "iconId": 811,
+          "droppers": [
+            {
+              "mob": "Drusella Sathir",
+              "zone": "Karnor's Castle"
+            },
+            {
+              "mob": "Venril Sathir",
+              "zone": "Veeshan's Peak"
+            }
+          ]
+        },
+        {
+          "name": "Green Oil",
+          "page": "Green Oil",
+          "iconId": 697,
+          "droppers": [
+            {
+              "mob": "an enraged golem",
+              "zone": "Plane of Fear"
+            }
+          ]
+        },
+        {
+          "name": "Note to Arantir",
+          "page": "Note to Arantir",
+          "iconId": 504
+        },
+        {
+          "name": "Arantir's Ring",
+          "page": "Arantir's Ring",
+          "iconId": 1064
+        },
+        {
+          "name": "Cazic's Skin",
+          "page": "Cazic's Skin",
+          "iconId": 555,
+          "droppers": [
+            {
+              "mob": "Cazic Thule (God)",
+              "zone": "Plane of Fear"
+            },
+            {
+              "mob": "Cazic Thule",
+              "zone": "Plane of Fear"
+            }
+          ]
+        },
+        {
+          "name": "Mistletoe Powder",
+          "page": "Mistletoe Powder",
+          "iconId": 1075,
+          "droppers": [
+            {
+              "mob": "Tolapumj",
+              "zone": "Old Sebilis"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "key:sebilis",
+      "kind": "key",
+      "name": "Key to Old Sebilis",
+      "page": "Sebilis and Veeshan's Peak Key Quest",
+      "reward": "Trakanon Idol",
+      "rewardIconId": 894,
+      "startZone": "Trakanon's Teeth",
+      "giver": "Emperor Ganak",
+      "zones": [
+        "Trakanon's Teeth",
+        "Karnor's Castle",
+        "Tomar's Terrorfields",
+        "Old Sebilis"
+      ],
+      "items": [
+        {
+          "name": "Froglok Hunter Medallion"
+        },
+        {
+          "name": "Froglok Forager Medallion"
+        }
+      ]
+    },
+    {
+      "id": "key:vp",
+      "kind": "key",
+      "name": "Key to Veeshan's Peak",
+      "page": "Sebilis and Veeshan's Peak Key Quest",
+      "reward": "Defiled Key to the Peak",
+      "rewardIconId": 895,
+      "startZone": "Trakanon's Teeth",
+      "giver": "Emperor Ganak",
+      "zones": [
+        "Trakanon's Teeth",
+        "Karnor's Castle",
+        "Tomar's Terrorfields",
+        "Old Sebilis"
+      ],
+      "items": [
+        {
+          "name": "Medallion of the Jarsath",
+          "page": "Medallion of the Jarsath",
+          "iconId": 1002
+        },
+        {
+          "name": "Medallion of the Kylong",
+          "page": "Medallion of the Kylong",
+          "iconId": 1002
+        },
+        {
+          "name": "Medallion of the Obulus",
+          "page": "Medallion of the Obulus",
+          "iconId": 1002
+        },
+        {
+          "name": "Medallion of the Kunzar",
+          "page": "Medallion of the Kunzar",
+          "iconId": 1002,
+          "droppers": [
+            {
+              "mob": "froglok forager",
+              "zone": "Trakanon's Teeth"
+            }
+          ]
+        },
+        {
+          "name": "Key of Veeshan",
+          "page": "Key of Veeshan",
+          "iconId": 1081
+        }
+      ]
+    },
+    {
+      "id": "key:charasis",
+      "kind": "key",
+      "name": "Key to Charasis (Howling Stones)",
+      "page": "Key to Charasis Quest",
+      "reward": "Key to Charasis",
+      "rewardIconId": 1081,
+      "startZone": "Swamp of No Hope",
+      "giver": "Dugroz",
+      "zones": [
+        "Swamp of No Hope",
+        "Charasis",
+        "Kaesora"
+      ],
+      "items": [
+        {
+          "name": "Xalgozian Fang",
+          "page": "Xalgozian Fang",
+          "iconId": 575,
+          "droppers": [
+            {
+              "mob": "Kaesora"
+            },
+            {
+              "mob": "Xalgoz",
+              "zone": "Kaesora"
+            }
+          ]
+        },
+        {
+          "name": "Rotting Skeleton Femur"
+        }
+      ]
+    }
+  ]
+}

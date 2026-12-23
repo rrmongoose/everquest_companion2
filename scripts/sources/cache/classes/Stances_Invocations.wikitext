@@ -1,0 +1,807 @@
+EverQuest Legends introduces melee Stances and magic Invocations that consume Endurance and/or Mana. Some Stances consume Endurance only when their effect prevents damage or adds bonus damage. Characters may have one active Stance and one active Invocation at all times.
+
+* Characters gain all Classic Era Stances and Invocations available to their classes at level 1.
+** It has been hinted that future Stances, Invocations and Artes introduced in expansions may have unlock requirements. 
+* Stances and Invocations have a 6 second reuse timer.
+** Stance reuse timers are separate from Invocation reuse timers.
+* Stances and Invocations have largely replaced the [[Disciplines]] used in Everquest.
+** However, some melee classes have new abilities that are considered Disciplines - such as [[Rogue]] poisons.
+
+'''NOTE:''' All Stances, Invocations, and Artes marked as being part of the Kunark expansion are based on information published or discovered prior to the expansion's release and will need updated to match in game details after launch.
+
+=== Kunark Stances and Invocations ===
+
+The books required to learn the Anchored Invocation, Bifurcation Invocation, and Weapon Affinity Stance can be bought from [[a forbidden scribe]] in [[Cabilis]].
+
+If the Teachings books for Weapon Affinity Stance, Anchored Invocation or Bifurcation Invocation are missing, uncheck '''Show only items I can use''' at the bottom left of the merchant window.
+
+== Stances ==
+
+Except for Balanced Stance, all stances require endurance when their effect activates. This endurance cost is decreased by your [[Strategy]] skill.
+
+{| class="eoTable2 sortable"
+|+
+! Stance
+! Description
+! Classes
+! Era
+|-
+| Balanced
+| <section begin="Balanced" />All incoming damage is reduced by 10% and your chance to hit is increased by 10%. Endurance regen excluding out of combat bonus regen is doubled. There is no endurance cost to upkeep this stance.<section end="Balanced" />
+| BER&nbsp;BRD&nbsp;BST<br>MNK&nbsp;PAL&nbsp;RNG<br>ROG&nbsp;SHD&nbsp;WAR
+| {{Classic Short}}
+|-
+| Berserker
+| <section begin="Berserker" />Your attack speed and combat skill recharge rate are more than doubled, and both your chance to hit and your combat skill damage are increased by 25%. Every point of damage dealt consumes half that amount in endurance with a reduction based on your [[Strategy]] skill.<section end="Berserker" />
+| BER
+| {{Classic Short}}
+|-
+| Channeler
+| <section begin="Channeler" />All incoming damage is reduced by 40% and your chance to successfully channel is increased. Half of the mitigated damage is charged to both mana and endurance, with a reduction based on your [[Strategy]] skill.<section end="Channeler" />
+| CLR&nbsp;DRU&nbsp;ENC<br>MAG&nbsp;NEC&nbsp;SHM<br>WIZ
+| {{Classic Short}}
+|-
+| Defensive
+| <section begin="Defensive" />All incoming melee damage is reduced by 50% and incoming magical damage is reduced by 20%. Every point of damage reduced consumes an equal amount of endurance, with a reduction based on your [[Strategy]] skill.<section end="Defensive" />
+| PAL&nbsp;SHD&nbsp;WAR
+| {{Classic Short}}
+|-
+| Evasive
+| <section begin="Evasive" />You have a 95% chance to evade all incoming attacks. Every point of damage evaded consumes 2 endurance, with a reduction based on your [[Strategy]] skill. Evasion will fail if you have insufficient endurance, or while playing dead.<section end="Evasive" />
+| BRD&nbsp;MNK&nbsp;RNG<br>BST&nbsp;ROG
+| {{Classic Short}}
+|-
+| Mage Hunter
+| <section begin="MageHunter" />All incoming spell damage is reduced by 50% and incoming physical damage is reduced by 20%. Every point of damage reduced consumes an equal amount of endurance, with a reduction based on your [[Strategy]] skill.<section end="MageHunter" />
+| BER&nbsp;PAL&nbsp;SHD
+| {{Classic Short}}
+|-
+| Offensive
+| <section begin="Offensive" />Outgoing melee damage is increased by 100% and your chance to hit is increased by 25%. Every point of bonus damage dealt consumes an equal amount of endurance, with a reduction based on your [[Strategy]] skill.
+
+When below 25% endurance, the chance to hit bonus is reduced based on the remaining percent of endurance.
+
+Bonus damage from critical hits and similar effects do not cost endurance.<section end="Offensive" />
+| BER&nbsp;BRD&nbsp;BST<br>MNK&nbsp;PAL&nbsp;RNG<br>ROG&nbsp;SHD&nbsp;WAR
+| {{Classic Short}}
+|-
+| Ranged
+| <section begin="Ranged" />Your range damage is increased by 100% and your chance to hit is increased by 25%. Every point of bonus damage dealt consumes an equal amount of endurance, with a reduction based on your [[Strategy]] skill.
+
+When below 25% endurance, the chance to hit bonus is reduced based on the remaining percent of endurance.
+
+Bonus damage from critical hits and similar effects do not cost endurance.<section end="Ranged" />
+| BER&nbsp;MNK&nbsp;RNG<br>ROG
+| {{Classic Short}}
+|-
+| Striker
+| <section begin="Striker" />Outgoing weapon skill abilities deal 3x damage and non-weapon skill abilities deal 5x damage, and your chance to hit is increased by 25%. Every point of damage dealt consumes an equal amount of endurance, with a reduction based on your [[Strategy]] skill.
+
+When below 25% endurance, the chance to hit bonus is reduced based on the remaining percent of endurance. Bonus damage from critical hits and similar effects do not cost endurance.<section end="Striker" />
+| BER&nbsp;MNK&nbsp;ROG<br>WAR
+| {{Classic Short}}
+|-
+| Weapon Affinity
+| <section begin="WeaponAffinity" />Your weapon proc rate is doubled.<section end="WeaponAffinity" />
+| BER&nbsp;BRD&nbsp;BST<br>MNK&nbsp;PAL&nbsp;RNG<br>ROG&nbsp;SHD&nbsp;WAR
+| {{Kunark Short}}
+|}
+
+=== Stances by Class ===
+
+{| class="eoTable2" style="width:100%; max-width:100%; margin:1rem 0; table-layout:fixed;"
+|
+<div style="font-size:0.95rem; margin:0 0 0.75rem 0;">
+
+{| class="eoTable2 sortable" style="text-align:center"
+|-
+! '''Stance''' !! BER !! BRD !! BST !! CLR !! DRU !! ENC !! MAG !! MNK !! NEC !! PAL !! RNG !! ROG !! SHD !! SHM !! WAR !! WIZ
+|-
+| style="text-align:left;" | '''Balanced''' || O || O || O || || || || || O || || O || O || O || O || || O ||
+|-
+| style="text-align:left;" | '''Berserker''' || O || || || || || || || || || || || || || || ||
+|-
+| style="text-align:left;" | '''Channeler''' || || || || O || O || O || O || || O || || || || || O || || O
+|-
+| style="text-align:left;" | '''Defensive''' || || || || || || || || || || O || || || O || || O ||
+|-
+| style="text-align:left;" | '''Evasive''' || || O || O || || || || || O || || || O || O || || || ||
+|-
+| style="text-align:left;" | '''Mage Hunter''' || O || || || || || || || || || O || || || O || || ||
+|-
+| style="text-align:left;" | '''Offensive''' || O || O || O || || || || || O || || O || O || O || O || || O ||
+|-
+| style="text-align:left;" | '''Ranged''' || O || || || || || || || O || || || O || O || || || ||
+|-
+| style="text-align:left;" | '''Striker''' || O || || || || || || || O || || || || O || || || O ||
+|}
+
+</div>
+|}
+
+== Invocations ==
+
+Invocations can be added to macros: ''/doability Divine Invocation''
+
+Some Invocations are stronger based on the type of caster classes you are using.
+
+Intelligence Classes: ENC, MAG, NEC, WIZ
+
+Wisdom Classes: CLR, DRU, SHM
+
+Hybrid Classes: BST, BRD, RNG, PAL, SHD
+
+{| class="eoTable2 sortable"
+|+
+! Invocation
+! Description
+! Classes
+! Era
+|-
+| Anchored
+| <section begin="Anchored" />While casting your position can not change and casting can not be interrupted.<section end="Anchored" />
+| CLR&nbsp;DRU&nbsp;ENC<br>MAG&nbsp;NEC&nbsp;SHM<br>WIZ
+| {{Kunark Short}}
+|-
+| Arcane Mastery
+| <section begin="ArcaneMastery" />Spell cast and recovery times are reduced by 20% plus 10% per additional intelligence class. The mana cost of detrimental spells is reduced by 10% plus 5% per additional intelligence class.<section end="ArcaneMastery" />
+| ENC&nbsp;MAG&nbsp;NEC<br>SHD&nbsp;WIZ
+| {{Classic Short}}
+|-
+| Bifurcation
+| <section begin="Bifurcation" />Allows 2 pets. Summoning a pet costs no mana and takes half the cast time.
+
+Maximum mana is reduced by one third. Pets can not be summoned in combat and charm can not be used.<section end="Bifurcation" />
+| ENC&nbsp;MAG&nbsp;NEC<br>BST
+| {{Kunark Short}}
+|-
+| Divine
+| <section begin="Divine" />Spending mana will heal the group member with the lowest hp percentage by that amount.
+
+For every additional wisdom class, this will repeat with a heal for 33% of the mana spent.<section end="Divine" />
+| BST&nbsp;CLR&nbsp;DRU<br>PAL&nbsp;RNG&nbsp;SHM
+| {{Classic Short}}
+|-
+| Empower
+| <section begin="Empower" />Adds 20% plus 10% per additional non-hybrid casting class to Damage effects at the cost of 20% more mana.
+
+Adds 10% plus 5% per additional non-hybrid casting class to Healing effects at the cost of 10% more mana.<section end="Empower" />
+| CLR&nbsp;DRU&nbsp;ENC<br>MAG&nbsp;NEC&nbsp;SHM<br>WIZ
+| {{Classic Short}}
+|-
+| Inversion
+| <section begin="Inversion" />Shifts two-thirds of spell cast time into the global recovery time and 20% of the mana cost into half as much in endurance cost.<section end="Inversion" />
+| BRD&nbsp;BST&nbsp;PAL<br>CLR&nbsp;DRU&nbsp;ENC<br>MAG&nbsp;NEC&nbsp;RNG<br>SHD&nbsp;SHM&nbsp;WIZ
+| {{Classic Short}}
+|-
+| Inviolable
+| <section begin="Inviolable" />Cast spells are uninterruptible at the cost of 100% more mana and the same amount as endurance.<section end="Inviolable" />
+| BRD&nbsp;WIZ
+| {{Classic Short}}
+|-
+| Over Channel
+| <section begin="OverChannel" />Cast spells have a -150 resist adjust plus another -15 for every non-hybrid caster class at a cost of 10% of the mana cost in endurance.<section end="OverChannel" />
+| BRD&nbsp;BST&nbsp;PAL<br>CLR&nbsp;DRU&nbsp;ENC<br>MAG&nbsp;NEC&nbsp;RNG<br>SHD&nbsp;SHM&nbsp;WIZ
+| {{Classic Short}}
+|-
+| Recovery
+| <section begin="Recovery" />You regenerate mana twice as fast and spells have a 5% reduced mana cost.
+
+Out of combat regen bonus is not affected.
+
+While out of combat, the regeneration modifier of this invocation is active even if this invocation is not.<section end="Recovery" />
+| BRD&nbsp;BST&nbsp;PAL<br>CLR&nbsp;DRU&nbsp;ENC<br>MAG&nbsp;NEC&nbsp;RNG<br>SHD&nbsp;SHM&nbsp;WIZ
+| {{Classic Short}}
+|-
+| Spellblade
+| <section begin="Spellblade" />Treats the first spell-gem slot as a proc that consumes both mana and endurance on activation.
+
+40% of the spell's mana cost is paid as mana and 20% as endurance.
+
+The spell must have a reuse time less than or equal to its cast time.<section end="Spellblade" />
+| BST&nbsp;PAL&nbsp;RNG<br>SHD
+| {{Classic Short}}
+|-
+| Unyielding
+| <section begin="Unyielding" />Health regen excluding out of combat bonus regen is doubled, with a 25% resistance increase to loss of control from fear, mez, and charm. There is no mana cost to upkeep this stance.<section end="Unyielding" />
+| BER&nbsp;MNK&nbsp;ROG<br>WAR
+| {{Classic Short}}
+|}
+
+=== Invocations by Class ===
+
+{| class="eoTable2" style="width:100%; max-width:100%; margin:1rem 0; table-layout:fixed;"
+|
+<div style="font-size:0.95rem; margin:0 0 0.75rem 0;">
+
+{| class="eoTable2 sortable" style="text-align:center"
+|-
+! '''Invocation''' !! BER !! BRD !! BST !! CLR !! DRU !! ENC !! MAG !! MNK !! NEC !! PAL !! RNG !! ROG !! SHD !! SHM !! WAR !! WIZ
+|-
+| style="text-align:left;" | '''Arcane Mastery''' || || || || || || O || O || || O || || || || O || || || O
+|-
+| style="text-align:left;" | '''Divine''' || || || O || O || O || || || || || O || O || || || O || ||
+|-
+| style="text-align:left;" | '''Empowering''' || || || || O || O || O || O || || O || || || || || O || || O
+|-
+| style="text-align:left;" | '''Inviolable''' || || O || || || || || || || || || || || || || || O
+|-
+| style="text-align:left;" | '''Inversion''' || || O || O || O || O || O || O || || O || O || O || || O || O || || O
+|-
+| style="text-align:left;" | '''Over Channel''' || || O || O || O || O || O || O || || O || O || O || || O || O || || O
+|-
+| style="text-align:left;" | '''Recovery''' || || O || O || O || O || O || O || || O || O || O || || O || O || || O
+|-
+| style="text-align:left;" | '''Spellblade''' || || || O || || || || || || || O || O || || O || || ||
+|-
+| style="text-align:left;" | '''Unyielding''' || O || || || || || || || O || || || || O || || || O ||
+|}
+
+</div>
+|}
+
+== Pure Melee ==
+
+=== [[Berserker]] ===
+
+{| class="eoTable2"
+! Name
+! Description
+|-
+| Balanced Stance
+| {{#lst:Stances & Invocations|Balanced}}
+|-
+| Berserker Stance
+| {{#lst:Stances & Invocations|Berserker}}
+|-
+| Mage Hunter Stance
+| {{#lst:Stances & Invocations|MageHunter}}
+|-
+| Offensive Stance
+| {{#lst:Stances & Invocations|Offensive}}
+|-
+| Ranged Stance
+| {{#lst:Stances & Invocations|Ranged}}
+|-
+| Striker Stance
+| {{#lst:Stances & Invocations|Striker}}
+|-
+| Unyielding Invocation
+| {{#lst:Stances & Invocations|Unyielding}}
+|}
+
+=== [[Monk]] ===
+
+{| class="eoTable2"
+! Name
+! Description
+|-
+| Balanced Stance
+| {{#lst:Stances & Invocations|Balanced}}
+|-
+| Evasive Stance
+| {{#lst:Stances & Invocations|Evasive}}
+|-
+| Offensive Stance
+| {{#lst:Stances & Invocations|Offensive}}
+|-
+| Ranged Stance
+| {{#lst:Stances & Invocations|Ranged}}
+|-
+| Striker Stance
+| {{#lst:Stances & Invocations|Striker}}
+|-
+| Unyielding Invocation
+| {{#lst:Stances & Invocations|Unyielding}}
+|}
+
+=== [[Rogue]] ===
+
+{| class="eoTable2"
+! Name
+! Description
+|-
+| Balanced Stance
+| {{#lst:Stances & Invocations|Balanced}}
+|-
+| Evasive Stance
+| {{#lst:Stances & Invocations|Evasive}}
+|-
+| Offensive Stance
+| {{#lst:Stances & Invocations|Offensive}}
+|-
+| Ranged Stance
+| {{#lst:Stances & Invocations|Ranged}}
+|-
+| Striker Stance
+| {{#lst:Stances & Invocations|Striker}}
+|-
+| Unyielding Invocation
+| {{#lst:Stances & Invocations|Unyielding}}
+|}
+
+=== [[Warrior]] ===
+
+{| class="eoTable2"
+! Name
+! Description
+|-
+| Balanced Stance
+| {{#lst:Stances & Invocations|Balanced}}
+|-
+| Defensive Stance
+| {{#lst:Stances & Invocations|Defensive}}
+|-
+| Offensive Stance
+| {{#lst:Stances & Invocations|Offensive}}
+|-
+| Striker Stance
+| {{#lst:Stances & Invocations|Striker}}
+|-
+| Unyielding Invocation
+| {{#lst:Stances & Invocations|Unyielding}}
+|}
+
+== Hybrids ==
+
+=== [[Bard]] ===
+
+Bards '''MUST''' turn off songs in order to start Disciplines, failure to do so will result in the Discipline being cancelled but the cool-down will still activate.
+
+{| class="eoTable2"
+! Name
+! Description
+|-
+| Balanced Stance
+| {{#lst:Stances & Invocations|Balanced}}
+|-
+| Evasive Stance
+| {{#lst:Stances & Invocations|Evasive}}
+|-
+| Inversion Invocation
+| {{#lst:Stances & Invocations|Inversion}}
+|-
+| Inviolable Invocation
+| {{#lst:Stances & Invocations|Inviolable}}
+|-
+| Offensive Stance
+| {{#lst:Stances & Invocations|Offensive}}
+|-
+| Over Channel Invocation
+| {{#lst:Stances & Invocations|OverChannel}}
+|-
+| Recovery Invocation
+| {{#lst:Stances & Invocations|Recovery}}
+|}
+
+=== [[Beastlord]] ===
+
+{| class="eoTable2"
+! Name
+! Description
+|-
+| Balanced Stance
+| {{#lst:Stances & Invocations|Balanced}}
+|-
+| Bifurcation Invocation
+| {{#lst:Stances & Invocations|Bifurcation}}
+|-
+| Divine Invocation
+| {{#lst:Stances & Invocations|Divine}}
+|-
+| Evasive Stance
+| {{#lst:Stances & Invocations|Evasive}}
+|-
+| Inversion Invocation
+| {{#lst:Stances & Invocations|Inversion}}
+|-
+| Offensive Stance
+| {{#lst:Stances & Invocations|Offensive}}
+|-
+| Over Channel Invocation
+| {{#lst:Stances & Invocations|OverChannel}}
+|-
+| Recovery Invocation
+| {{#lst:Stances & Invocations|Recovery}}
+|-
+| Spellblade Invocation
+| {{#lst:Stances & Invocations|Spellblade}}
+|}
+
+=== [[Paladin]] ===
+
+{| class="eoTable2"
+! Name
+! Description
+|-
+| Balanced Stance
+| {{#lst:Stances & Invocations|Balanced}}
+|-
+| Defensive Stance
+| {{#lst:Stances & Invocations|Defensive}}
+|-
+| Divine Invocation
+| {{#lst:Stances & Invocations|Divine}}
+|-
+| Inversion Invocation
+| {{#lst:Stances & Invocations|Inversion}}
+|-
+| Mage Hunter Stance
+| {{#lst:Stances & Invocations|MageHunter}}
+|-
+| Offensive Stance
+| {{#lst:Stances & Invocations|Offensive}}
+|-
+| Over Channel Invocation
+| {{#lst:Stances & Invocations|OverChannel}}
+|-
+| Recovery Invocation
+| {{#lst:Stances & Invocations|Recovery}}
+|-
+| Spellblade Invocation
+| {{#lst:Stances & Invocations|Spellblade}}
+|}
+
+=== [[Ranger]] ===
+
+{| class="eoTable2"
+! Name
+! Description
+|-
+| Balanced Stance
+| {{#lst:Stances & Invocations|Balanced}}
+|-
+| Divine Invocation
+| {{#lst:Stances & Invocations|Divine}}
+|-
+| Evasive Stance
+| {{#lst:Stances & Invocations|Evasive}}
+|-
+| Inversion Invocation
+| {{#lst:Stances & Invocations|Inversion}}
+|-
+| Offensive Stance
+| {{#lst:Stances & Invocations|Offensive}}
+|-
+| Over Channel Invocation
+| {{#lst:Stances & Invocations|OverChannel}}
+|-
+| Ranged Stance
+| {{#lst:Stances & Invocations|Ranged}}
+|-
+| Recovery Invocation
+| {{#lst:Stances & Invocations|Recovery}}
+|-
+| Spellblade Invocation
+| {{#lst:Stances & Invocations|Spellblade}}
+|}
+
+=== [[Shadow Knight]] ===
+
+{| class="eoTable2"
+! Name
+! Description
+|-
+| Arcane Mastery Invocation
+| {{#lst:Stances & Invocations|ArcaneMastery}}
+|-
+| Balanced Stance
+| {{#lst:Stances & Invocations|Balanced}}
+|-
+| Defensive Stance
+| {{#lst:Stances & Invocations|Defensive}}
+|-
+| Inversion Invocation
+| {{#lst:Stances & Invocations|Inversion}}
+|-
+| Mage Hunter Stance
+| {{#lst:Stances & Invocations|MageHunter}}
+|-
+| Offensive Stance
+| {{#lst:Stances & Invocations|Offensive}}
+|-
+| Over Channel Invocation
+| {{#lst:Stances & Invocations|OverChannel}}
+|-
+| Recovery Invocation
+| {{#lst:Stances & Invocations|Recovery}}
+|-
+| Spellblade Invocation
+| {{#lst:Stances & Invocations|Spellblade}}
+|}
+
+== Priests ==
+
+=== [[Cleric]] ===
+
+{| class="eoTable2"
+! Name
+! Description
+|-
+| Anchored Invocation
+| {{#lst:Stances & Invocations|Anchored}}
+|-
+| Channeler Stance
+| {{#lst:Stances & Invocations|Channeler}}
+|-
+| Divine Invocation
+| {{#lst:Stances & Invocations|Divine}}
+|-
+| Empowering Invocation
+| {{#lst:Stances & Invocations|Empower}}
+|-
+| Inversion Invocation
+| {{#lst:Stances & Invocations|Inversion}}
+|-
+| Over Channel Invocation
+| {{#lst:Stances & Invocations|OverChannel}}
+|-
+| Recovery Invocation
+| {{#lst:Stances & Invocations|Recovery}}
+|}
+
+=== [[Druid]] ===
+
+{| class="eoTable2"
+! Name
+! Description
+|-
+| Anchored Invocation
+| {{#lst:Stances & Invocations|Anchored}}
+|-
+| Channeler Stance
+| {{#lst:Stances & Invocations|Channeler}}
+|-
+| Divine Invocation
+| {{#lst:Stances & Invocations|Divine}}
+|-
+| Empowering Invocation
+| {{#lst:Stances & Invocations|Empower}}
+|-
+| Inversion Invocation
+| {{#lst:Stances & Invocations|Inversion}}
+|-
+| Over Channel Invocation
+| {{#lst:Stances & Invocations|OverChannel}}
+|-
+| Recovery Invocation
+| {{#lst:Stances & Invocations|Recovery}}
+|}
+
+=== [[Shaman]] ===
+
+{| class="eoTable2"
+! Name
+! Description
+|-
+| Anchored Invocation
+| {{#lst:Stances & Invocations|Anchored}}
+|-
+| Channeler Stance
+| {{#lst:Stances & Invocations|Channeler}}
+|-
+| Divine Invocation
+| {{#lst:Stances & Invocations|Divine}}
+|-
+| Empowering Invocation
+| {{#lst:Stances & Invocations|Empower}}
+|-
+| Inversion Invocation
+| {{#lst:Stances & Invocations|Inversion}}
+|-
+| Over Channel Invocation
+| {{#lst:Stances & Invocations|OverChannel}}
+|-
+| Recovery Invocation
+| {{#lst:Stances & Invocations|Recovery}}
+|}
+
+== Pure Casters ==
+
+=== [[Necromancer]] ===
+
+{| class="eoTable2"
+! Name
+! Description
+|-
+| Anchored Invocation
+| {{#lst:Stances & Invocations|Anchored}}
+|-
+| Arcane Mastery Invocation
+| {{#lst:Stances & Invocations|ArcaneMastery}}
+|-
+| Bifurcation Invocation
+| {{#lst:Stances & Invocations|Bifurcation}}
+|-
+| Channeler Stance
+| {{#lst:Stances & Invocations|Channeler}}
+|-
+| Empowering Invocation
+| {{#lst:Stances & Invocations|Empower}}
+|-
+| Inversion Invocation
+| {{#lst:Stances & Invocations|Inversion}}
+|-
+| Over Channel Invocation
+| {{#lst:Stances & Invocations|OverChannel}}
+|-
+| Recovery Invocation
+| {{#lst:Stances & Invocations|Recovery}}
+|}
+
+=== [[Wizard]] ===
+
+{| class="eoTable2"
+! Name
+! Description
+|-
+| Anchored Invocation
+| {{#lst:Stances & Invocations|Anchored}}
+|-
+| Arcane Mastery Invocation
+| {{#lst:Stances & Invocations|ArcaneMastery}}
+|-
+| Channeler Stance
+| {{#lst:Stances & Invocations|Channeler}}
+|-
+| Empowering Invocation
+| {{#lst:Stances & Invocations|Empower}}
+|-
+| Inversion Invocation
+| {{#lst:Stances & Invocations|Inversion}}
+|-
+| Inviolable Invocation
+| {{#lst:Stances & Invocations|Inviolable}}
+|-
+| Over Channel Invocation
+| {{#lst:Stances & Invocations|OverChannel}}
+|-
+| Recovery Invocation
+| {{#lst:Stances & Invocations|Recovery}}
+|}
+
+=== [[Magician]] ===
+
+{| class="eoTable2"
+! Name
+! Description
+|-
+| Anchored Invocation
+| {{#lst:Stances & Invocations|Anchored}}
+|-
+| Arcane Mastery Invocation
+| {{#lst:Stances & Invocations|ArcaneMastery}}
+|-
+| Bifurcation Invocation
+| {{#lst:Stances & Invocations|Bifurcation}}
+|-
+| Channeler Stance
+| {{#lst:Stances & Invocations|Channeler}}
+|-
+| Empowering Invocation
+| {{#lst:Stances & Invocations|Empower}}
+|-
+| Inversion Invocation
+| {{#lst:Stances & Invocations|Inversion}}
+|-
+| Over Channel Invocation
+| {{#lst:Stances & Invocations|OverChannel}}
+|-
+| Recovery Invocation
+| {{#lst:Stances & Invocations|Recovery}}
+|}
+
+=== [[Enchanter]] ===
+
+{| class="eoTable2"
+! Name
+! Description
+|-
+| Anchored Invocation
+| {{#lst:Stances & Invocations|Anchored}}
+|-
+| Arcane Mastery Invocation
+| {{#lst:Stances & Invocations|ArcaneMastery}}
+|-
+| Bifurcation Invocation
+| {{#lst:Stances & Invocations|Bifurcation}}
+|-
+| Channeler Stance
+| {{#lst:Stances & Invocations|Channeler}}
+|-
+| Empowering Invocation
+| {{#lst:Stances & Invocations|Empower}}
+|-
+| Inversion Invocation
+| {{#lst:Stances & Invocations|Inversion}}
+|-
+| Over Channel Invocation
+| {{#lst:Stances & Invocations|OverChannel}}
+|-
+| Recovery Invocation
+| {{#lst:Stances & Invocations|Recovery}}
+|}
+
+== Artes ==
+
+Artes are a new type of ability being added in the ''Rulers of Kunark'' expansion. Not much is known about them yet, except that they need to be unlocked and while using an Arte both your Stance and Invocation are suppressed. This section is currently based on pre-release details and will need cleaned up once the expansion launches and more in-game details can be verified.
+
+The books that start the quests for these Artes can be found at [[a forbidden scribe]] in [[Cabilis]].
+
+{| class="eoTable2 sortable"
+|+
+! Arte
+! Description
+! Classes
+! Era
+|-
+| Summoner
+| <section begin="Summoner" />Allows multiple pets based on the number of pet classes in your loadout.<section end="Summoner" />
+| BST&nbsp;ENC&nbsp;MAG<br>NEC
+| {{Kunark Short}}
+|-
+| Triumvirate
+| <section begin="Triumvirate" />Increases accuracy by 15%, reduces damage by 15%, reduces detrimental spell resists by -35%, adds 25% chance to resist loss of control effects. Doubles HP regeneration when out of combat.<section end="Triumvirate" />
+| All Classes
+| {{Kunark Short}}
+|-
+| Unyielding
+| <section begin="Unyielding" />Reduces damage by 55% and immune to loss of control effects but movement speed reduced by 33%. Endurance costs are 5% less than defensive stance.<section end="Unyielding" />
+| BER&nbsp;MNK&nbsp;PAL<br>ROG&nbsp;SHD&nbsp;WAR
+| {{Kunark Short}}
+|}
+
+=== Artes by Class ===
+
+{| class="eoTable2" style="width:100%; max-width:100%; margin:1rem 0; table-layout:fixed;"
+|
+<div style="font-size:0.95rem; margin:0 0 0.75rem 0;">
+
+{| class="eoTable2 sortable" style="text-align:center"
+|-
+! '''Arte''' !! BER !! BRD !! BST !! CLR !! DRU !! ENC !! MAG !! MNK !! NEC !! PAL !! RNG !! ROG !! SHD !! SHM !! WAR !! WIZ
+|-
+| style="text-align:left;" | '''Summoner''' || || || O || || || O || O || || O || || || || || || ||
+|-
+| style="text-align:left;" | '''Triumvirate''' || O || O || O || O || O || O || O || O || O || O || O || O || O || O || O || O
+|-
+| style="text-align:left;" | '''Unyielding''' || O || || || || || || || O || || O || || O || O || || O ||
+|}
+
+</div>
+|}
+
+=== Checklist ===
+
+{{CheckboxList}}
+* Slay Atheling Plague (<span style=" color:#d6a100"> The Burning Woods</span>) - Summoner  #1
+* Slay Kerosh Blackhand (<span style=" color:#d6a100"> The Field of Bone</span>) - Triumvirate  #1
+* Slay Grachnist the Destroyer (<span style=" color:#d6a100"> The Warsliks Woods</span>) - Unyielding  #1
+
+* Slay the Kly Overseer (<span style=" color:#d6a100"> The Crypt of Dalnir</span>) - Triumvirate  #2
+
+* Slay Chief RokGus (<span style=" color:#d6a100"> The Temple of Droga</span>) - Unyielding  #2
+* Slay Soothsayer Dregzak (<span style=" color:#d6a100"> The Temple of Droga</span>) - Summoner  #2
+* Slay a goblin bodyguard (<span style=" color:#d6a100"> The Temple of Droga</span>) - Triumvirate  #3
+
+* Slay Xalgoz (<span style=" color:#d6a100"> Kaesora</span>) - Summoner  #3
+
+* Slay a black reaver (<span style=" color:#d6a100"> The City of Mist</span>) - Unyielding  #3
+
+* Slay the Chancellor of Di Zok (<span style=" color:#d6a100"> Lake of Ill Omen</span>) - Summoner  #4
+
+* Slay a Knight of Sathir (<span style=" color:#d6a100"> Karnor's Castle</span>) - Unyielding  #4
+* Slay a drolvarg pawbuster (<span style=" color:#d6a100"> Karnor's Castle</span>) - Triumvirate  #4
+* Slay a caller of Sathir (<span style=" color:#d6a100"> Karnor's Castle</span>) - Summoner  #5
+
+* Slay the Skeletal Procurator (<span style=" color:#d6a100"> Howling Stones</span>) - Unyielding  #5
+
+* Slay Tzirathk (<span style=" color:#d6a100"> The City of Mist</span>) - Triumvirate  #5
+
+* Slay the myconid spore king (<span style=" color:#d6a100"> The Ruins of Sebilis</span>) - Triumvirate  #6
+* Slay Baron Yosig (<span style=" color:#d6a100"> The Ruins of Sebilis</span>) - Unyielding  #6
+* Slay Emperor Chottal (<span style=" color:#d6a100"> The Ruins of Sebilis</span>) - Summoner  #6
+{{end}}
+
+
+[[Category:Character]]
