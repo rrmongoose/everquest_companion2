@@ -136,6 +136,20 @@ export interface ReleaseNote {
  */
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    version: '2.8.0',
+    date: '2026-12-23',
+    entries: [
+      {
+        kind: 'new',
+        text: 'Added an audible alarm option on the Timers tab with an Alarm ON/OFF toggle, volume control, and Test button. Choose from Chime, Bell, Klaxon, or Voice alerts with optional early-warning lead times (At 0s, 15s, 30s, or 60s early) and a per-mob mute bell on each running clock.'
+      },
+      {
+        kind: 'new',
+        text: 'Timer alarms stay active in the background regardless of which tab is open or while tabbed into EverQuest, showing a brief alert banner and re-arming automatically on your next kill.'
+      }
+    ]
+  },
+  {
     version: '2.7.0',
     date: '2026-12-23',
     entries: [
