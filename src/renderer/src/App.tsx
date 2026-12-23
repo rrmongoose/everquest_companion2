@@ -575,7 +575,7 @@ export default function App(): JSX.Element {
       {/* The three always-mounted celebration watches, the two snackbars they open, and the alert
           player — all of it below this component rather than inside it, so a push to any of the
           four modules they read re-renders THEM and not the app. See AppCelebrations. */}
-      <AppCelebrations />
+      <AppCelebrations onOpenLoot={routing.openLoot} />
 
       <LogSwitchNudge />
 

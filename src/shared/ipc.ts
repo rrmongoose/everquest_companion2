@@ -1053,6 +1053,10 @@ export const IPC = {
   missionZones: 'mission:zones',
   missionTravelContext: 'mission:travelContext',
 
+  // ---- Loot & Bag Audit (Out-of-Era & Duplicate Alerts) ----
+  lootAuditRun: 'lootAudit:run',
+  lootAuditCheck: 'lootAudit:check',
+
   // ---- error harness (renderer -> main, fire-and-forget) ----
   // window.onerror / onunhandledrejection / React ErrorBoundary report here so
   // renderer crashes land in errors.log + dev stdout and never leave a blank window.

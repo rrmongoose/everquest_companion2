@@ -44,6 +44,7 @@ import { questKey } from '../features/posky/keys'
 // The third always-mounted celebration watch (docs/plans/levelup-whats-new.md §2): a LIVE ding
 // fires the level-up toast, counting what it unlocked against the loadout AT THE DING'S ts.
 import { useLevelUpToast } from '../features/leveling/useLevelUpToast'
+import LiveLootAlertBanner from '../features/loot/LiveLootAlertBanner'
 
 const bossData = getBossData()
 
@@ -152,7 +153,11 @@ function useAppCelebrations(
  * keeping it at App's root would have left one more always-live listener on the outermost
  * component — the exact thing this component exists to get away from.
  */
-export default function AppCelebrations(): JSX.Element {
+export default function AppCelebrations({
+  onOpenLoot
+}: {
+  onOpenLoot?: (item: string) => void
+}): JSX.Element {
   // App-wide "raid target defeated" toast — fires on any tab.
   const [defeatToast, setDefeatToast] = useState<TargetStatus | null>(null)
   // App-wide "quest complete" toast — fires on any tab the instant a Sky turn-in
@@ -168,6 +173,7 @@ export default function AppCelebrations(): JSX.Element {
     <>
       {/* Always-mounted: plays fired alert sounds regardless of the active tab. */}
       <AlertPlayer />
+      <LiveLootAlertBanner onOpenLoot={onOpenLoot ?? (() => undefined)} />
       <CelebrationToasts
         defeatToast={defeatToast}
         questToast={questToast}

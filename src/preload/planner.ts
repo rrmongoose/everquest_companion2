@@ -18,6 +18,7 @@
 import { ipcRenderer } from 'electron'
 import { IPC } from '../shared/ipc'
 import { coachApi } from './coach'
+import { lootAuditApi } from './lootAudit'
 import { missionsApi } from './missions'
 import type { ExaltPlan, PlannerDonor, PlannerItemHit } from '../shared/planner/types'
 import type { PlannerInventory } from '../shared/planner/inventorySlots'
@@ -28,6 +29,7 @@ import type { WishList } from '../shared/planner/wishlist'
 
 export const plannerApi = {
   ...coachApi,
+  ...lootAuditApi,
   ...missionsApi,
   // ---- exaltation planner (docs/plans/exaltation-planner.md §4.1, §6) ----
 

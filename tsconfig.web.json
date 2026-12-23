@@ -65,6 +65,7 @@
     // …and `engine.ts` (the data server's brokered byte channel, JOS-484), likewise.
     "src/preload/engine.ts",
     "src/preload/coach.ts",
+    "src/preload/lootAudit.ts",
     "src/preload/missions.ts"
   ]
 }

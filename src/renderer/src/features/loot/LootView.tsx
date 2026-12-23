@@ -56,6 +56,7 @@ import { LootNotices, LootSourceToggle, LootSummary, LootToolbar, useLootSort, t
 import { EngineClientContext } from '../../lib/useView'
 import { EngineLootLedger } from './EngineLootLedger'
 import { NotablePickupsStrip, useNotableStrip } from './NotablePickupsStrip'
+import LootAuditPanel from './LootAuditPanel'
 import { useLootRows } from './useLootRows'
 // HOW FAST THE SLICE IS PAYING (JOS-261) — the aggregate loot-per-hour the caption states, joined
 // against the same `progression` snapshot the slice was resolved from.
@@ -357,14 +358,11 @@ export default function LootView(props: LootViewProps = {}): JSX.Element {
   const scrollRef = useRef<HTMLDivElement>(null)
   const detail = useLootDetail(props, scrollRef)
 
-  const selected = detail.selected
-  if (selected !== null) {
-    const p = { item: selected, events: sliced, slice, detail, nav: props.nav, invByKey }
-    return <LootDetailTakeover {...p} />
+  if (detail.selected !== null) {
+    return <LootDetailTakeover item={detail.selected} events={sliced} slice={slice} detail={detail} nav={props.nav} invByKey={invByKey} />
   }
 
-  const served = { client: engineClient, source, setSource, knowledgeByKey, onSelect: detail.open }
-  const engine = engineLedger(served)
+  const engine = engineLedger({ client: engineClient, source, setSource, knowledgeByKey, onSelect: detail.open })
   if (engine !== null) return engine
 
   return (
@@ -407,6 +405,7 @@ export default function LootView(props: LootViewProps = {}): JSX.Element {
       />
 
       <NotablePickupsStrip {...strip} onSelect={detail.open} />
+      <LootAuditPanel onSelect={detail.open} />
 
       {/* The states-not-errors. `owned` is only ever non-empty in the UNGROUPED ledger under a
           search: grouped, those rows are IN the table, and with an empty box the set is the
