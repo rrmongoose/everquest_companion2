@@ -52,12 +52,14 @@
 // carve-outs anywhere.
 
 import { type JSX } from 'react'
-import { Box, Paper, Stack, Typography } from '@mui/material'
+import { Box, Button, Paper, Stack, Typography } from '@mui/material'
+import TerminalIcon from '@mui/icons-material/Terminal'
 import type { SheetCellView } from '@shared/characterSheet'
 // The `/outputfile` registry (JOS-44) owns the command string and — since JOS-185 — the steps
 // that make the dump complete. This tab never re-types either of them.
 import { outputKind } from '@shared/outputs/kinds'
 import OutputFileLine from '../../components/OutputFileLine'
+import { useOpenSyncMacro } from '../../lib/syncMacroContext'
 import CarryAll from './CarryAll'
 import CharacterIdentity from './CharacterIdentity'
 import GearStats from './GearStats'
@@ -74,14 +76,28 @@ const INVENTORY = outputKind('inventory')
  * later rewrites).
  */
 function InstructionsCard(): JSX.Element {
+  const openSyncMacro = useOpenSyncMacro()
   return (
     <Paper variant="outlined" data-testid="character-sheet-help" sx={{ p: 1.5 }}>
-      <Stack spacing={0.5}>
-        <Typography variant="subtitle2">Fill this in from the game</Typography>
-        <Typography variant="body2" color="text.secondary">
-          Type <b>/outputfile inventory</b> in EverQuest. Every slot below fills with what you are
-          wearing, straight away - leave this tab open and watch it happen.
-        </Typography>
+      <Stack spacing={1} alignItems="flex-start">
+        <Stack spacing={0.5}>
+          <Typography variant="subtitle2">Fill this in from the game</Typography>
+          <Typography variant="body2" color="text.secondary">
+            Type <b>/outputfile inventory</b> in EverQuest. Every slot below fills with what you are
+            wearing, straight away - leave this tab open and watch it happen.
+          </Typography>
+        </Stack>
+        {openSyncMacro && (
+          <Button
+            size="small"
+            variant="outlined"
+            startIcon={<TerminalIcon fontSize="small" />}
+            onClick={openSyncMacro}
+            data-testid="character-sheet-macro-btn"
+          >
+            Generate EQ Sync Macro
+          </Button>
+        )}
       </Stack>
     </Paper>
   )

@@ -62,6 +62,7 @@ import DevTriageView from './devTriage'
 import CharacterView from './features/character/CharacterView'
 import { SpellDrill } from './features/spells/SpellPage'
 import { SpellLinkProvider } from './lib/spellLink'
+import { SyncMacroProvider } from './lib/syncMacroContext'
 import { OWNER_TOOLS } from './devFlags'
 import { useFeedbackDialog, type FeedbackPrefill } from './features/feedback/useFeedback'
 // Usage analytics (docs/plans/usage-analytics.md). The notice is mounted unconditionally and
@@ -505,7 +506,8 @@ export default function App(): JSX.Element {
   const hasCharacters = characters.length > 0
 
   return (
-    <Box sx={{ display: 'flex', flexDirection: 'column', height: '100vh', overflow: 'hidden' }}>
+    <SyncMacroProvider character={character}>
+      <Box sx={{ display: 'flex', flexDirection: 'column', height: '100vh', overflow: 'hidden' }}>
       <CssBaseline />
 
       {/* The single frameless title bar: brand + live dot + character selector +
@@ -558,6 +560,7 @@ export default function App(): JSX.Element {
           (JOS-73). Both are slim bars rather than modals, and both render nothing most launches.
           See BottomStrips above. */}
       <BottomStrips prefs={prefsRouting} />
-    </Box>
+      </Box>
+    </SyncMacroProvider>
   )
 }

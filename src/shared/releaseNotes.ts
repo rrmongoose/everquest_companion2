@@ -136,6 +136,16 @@ export interface ReleaseNote {
  */
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    version: '2.1.0',
+    date: '2026-12-23',
+    entries: [
+      {
+        kind: 'new',
+        text: 'Added a one-click EverQuest Sync Macro generator in the left nav, on every /outputfile freshness bar, and on the Character tab. Copies a 5-line EQ Social hotkey for inventory, achievements, /who, /log on, and /pet who leader, plus an optional [Socials] INI block.'
+      }
+    ]
+  },
+  {
     version: '2.0.0',
     date: '2026-12-23',
     entries: [

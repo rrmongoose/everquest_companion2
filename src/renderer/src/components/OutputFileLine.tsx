@@ -66,6 +66,7 @@ import {
   outputLoadedLabel,
   outputUpdatedMillis
 } from '../lib/outputFreshness'
+import { useOpenSyncMacro } from '../lib/syncMacroContext'
 
 /** How often the age re-renders. Coarse, matching `formatAge`'s own resolution (UpdateChip). */
 const AGE_TICK_MS = 60_000
@@ -284,6 +285,7 @@ export default function OutputFileLine({
 }: OutputFileLineProps): JSX.Element {
   const [now, setNow] = useState(() => Date.now())
   const [showSteps, setShowSteps] = useState(false)
+  const openSyncMacro = useOpenSyncMacro()
   useEffect(() => {
     const t = setInterval(() => setNow(Date.now()), AGE_TICK_MS)
     return () => {
@@ -328,6 +330,9 @@ export default function OutputFileLine({
             becomes "loaded just now", in place, with no toast to read and dismiss. */}
         {onRefresh !== undefined && (
           <Control label="Refresh" onClick={onRefresh} sx={chrome.toggle} testId={sub(testId, 'refresh')} />
+        )}
+        {openSyncMacro !== undefined && (
+          <Control label="Macro" onClick={openSyncMacro} sx={chrome.toggle} testId={sub(testId, 'macro')} />
         )}
         {/* The steps toggle sits BEFORE the age and never shrinks: it is a control, and the
             why-clause remains the one group allowed to give up room (the compact-bar contract). */}

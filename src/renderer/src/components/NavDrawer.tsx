@@ -15,6 +15,7 @@ import MapIcon from '@mui/icons-material/Map'
 import SpaceDashboardIcon from '@mui/icons-material/SpaceDashboard'
 import CheckroomIcon from '@mui/icons-material/Checkroom'
 import FeedbackIcon from '@mui/icons-material/Feedback'
+import TerminalIcon from '@mui/icons-material/Terminal'
 // Dev-only, and its import goes with it: MUI's icon packages declare `sideEffects: false`, so
 // an icon whose only use sits inside a `false &&` branch is tree-shaken out with the branch.
 import RuleFolderIcon from '@mui/icons-material/RuleFolder'
@@ -22,6 +23,7 @@ import UpdateChip from './UpdateChip'
 import { OWNER_TOOLS } from '../devFlags'
 import type { PrefsRouting } from '../appRouting'
 import { GEAR_AREA_VIEWS, VIEW_LABELS, loadGearTab, type View } from '../appViews'
+import { useOpenSyncMacro } from '../lib/syncMacroContext'
 
 export const DRAWER_WIDTH = 220
 
@@ -161,6 +163,7 @@ export default function NavDrawer({
    *  than taking one opaque callback per section a future row might want. */
   prefs: PrefsRouting
 }): JSX.Element {
+  const openSyncMacro = useOpenSyncMacro()
   return (
     <Drawer
       variant="permanent"
@@ -223,6 +226,14 @@ export default function NavDrawer({
       <Box sx={{ mt: 'auto' }}>
         <Divider />
         <List disablePadding>
+          {openSyncMacro && (
+            <ListItemButton data-testid="nav-sync-macro" onClick={openSyncMacro}>
+              <ListItemIcon>
+                <TerminalIcon />
+              </ListItemIcon>
+              <ListItemText primary="Sync macro" />
+            </ListItemButton>
+          )}
           {/* Send feedback (Task #65): a dialog, so it is a plain action row — no `selected`
               state to own, because nothing in the nav stays "on" while it is open. */}
           <ListItemButton data-testid="nav-feedback" onClick={onSendFeedback}>
