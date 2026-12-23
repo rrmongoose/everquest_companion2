@@ -79,6 +79,8 @@
 
 import { Box, Button, IconButton, LinearProgress, Stack, Typography } from '@mui/material'
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined'
+import NotificationsActiveIcon from '@mui/icons-material/NotificationsActive'
+import NotificationsOffOutlinedIcon from '@mui/icons-material/NotificationsOffOutlined'
 import { useState, type JSX } from 'react'
 import {
   RESPAWN_CONFIRM_TITLE,
@@ -306,13 +308,19 @@ function NameAndClock({
   nowMs,
   r,
   t,
-  onUnwatch
+  onUnwatch,
+  alarmEnabled,
+  alarmMuted,
+  onToggleAlarm
 }: {
   row: RespawnRow
   nowMs: number
   r: RespawnReading
   t: RowTone
   onUnwatch?: (key: string) => void
+  alarmEnabled?: boolean
+  alarmMuted?: boolean
+  onToggleAlarm?: (key: string) => void
 }): JSX.Element {
   return (
     <Stack direction="row" spacing={1} alignItems="baseline" sx={{ minWidth: 0 }}>
@@ -335,6 +343,24 @@ function NameAndClock({
       >
         {respawnClockLabel(row, nowMs, fmtDuration)}
       </Typography>
+      {onToggleAlarm !== undefined && alarmEnabled && (
+        <IconButton
+          size="small"
+          data-testid="respawn-row-alarm"
+          aria-label={alarmMuted ? `Unmute alarm for ${row.display}` : `Mute alarm for ${row.display}`}
+          sx={{ p: 0.25, color: alarmMuted ? 'text.disabled' : 'warning.main', alignSelf: 'center' }}
+          onClick={(e) => {
+            e.stopPropagation()
+            onToggleAlarm(row.key)
+          }}
+        >
+          {alarmMuted ? (
+            <NotificationsOffOutlinedIcon sx={{ fontSize: 15 }} />
+          ) : (
+            <NotificationsActiveIcon sx={{ fontSize: 15 }} />
+          )}
+        </IconButton>
+      )}
       {/* Last, so the countdown keeps its place on every row and the control never sits between the
           name and the number the eye is looking for. */}
       {onUnwatch !== undefined && (
@@ -344,13 +370,37 @@ function NameAndClock({
   )
 }
 
-export function RespawnRowBar({
+function ZoneAndDuration({
   row,
-  nowMs,
-  onConfirmSighting,
-  onUnwatch,
-  onSetCustom
+  basis,
+  onEdit
 }: {
+  row: RespawnRow
+  basis: string
+  onEdit?: () => void
+}): JSX.Element {
+  return (
+    <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 0.25 }}>
+      <Typography
+        variant="caption"
+        sx={{
+          flex: 1,
+          minWidth: 0,
+          color: 'text.secondary',
+          overflow: 'hidden',
+          textOverflow: 'ellipsis',
+          whiteSpace: 'nowrap'
+        }}
+      >
+        {row.zone.length > 0 ? row.zone : 'unknown zone'}
+        {basis.length > 0 ? ` · ${basis}` : ''}
+      </Typography>
+      <DurationUnit row={row} {...(onEdit === undefined ? {} : { onEdit })} />
+    </Stack>
+  )
+}
+
+export interface RespawnRowBarProps {
   row: RespawnRow
   nowMs: number
   /** Absent on a surface with no way to write (nothing today) — the button then does not exist. */
@@ -362,7 +412,21 @@ export function RespawnRowBar({
    * spent this on a bare seconds field; round 9 spends it on the modal, and it is the SAME write.
    */
   onSetCustom?: (key: string, display: string, sec?: number) => void
-}): JSX.Element {
+  alarmEnabled?: boolean
+  alarmMuted?: boolean
+  onToggleAlarm?: (key: string) => void
+}
+
+export function RespawnRowBar({
+  row,
+  nowMs,
+  onConfirmSighting,
+  onUnwatch,
+  onSetCustom,
+  alarmEnabled,
+  alarmMuted,
+  onToggleAlarm
+}: RespawnRowBarProps): JSX.Element {
   const r = respawnReading(row, nowMs)
   const hasEstimate = row.estimateMs !== undefined
   const basis = respawnBasisLabel(row)
@@ -423,35 +487,21 @@ export function RespawnRowBar({
             borderRadius: 0.5
           }}
         >
-            <NameAndClock row={row} nowMs={nowMs} r={r} t={t} onUnwatch={onUnwatch} />
-          <Stack direction="row" spacing={1} alignItems="center" sx={{ mt: 0.25 }}>
-            {/* Where it died, and (only when it is not the norm) what the clock counts from. The RUNG
-                is no longer here: round 9 moved it into the duration unit it describes. */}
-            <Typography
-              variant="caption"
-              sx={{
-                flex: 1,
-                minWidth: 0,
-                color: 'text.secondary',
-                overflow: 'hidden',
-                textOverflow: 'ellipsis',
-                whiteSpace: 'nowrap'
-              }}
-            >
-              {row.zone.length > 0 ? row.zone : 'unknown zone'}
-              {basis.length > 0 ? ` · ${basis}` : ''}
-            </Typography>
-            <DurationUnit
+            <NameAndClock
               row={row}
-              {...(onSetCustom === undefined
-                ? {}
-                : {
-                    onEdit: () => {
-                      setEditing(true)
-                    }
-                  })}
+              nowMs={nowMs}
+              r={r}
+              t={t}
+              onUnwatch={onUnwatch}
+              alarmEnabled={alarmEnabled}
+              alarmMuted={alarmMuted}
+              onToggleAlarm={onToggleAlarm}
             />
-          </Stack>
+          <ZoneAndDuration
+            row={row}
+            basis={basis}
+            {...(onSetCustom === undefined ? {} : { onEdit: () => setEditing(true) })}
+          />
           <WorkingLine row={row} />
           {r.seen && <SeenRow row={row} nowMs={nowMs} onConfirmSighting={onConfirmSighting} />}
           <ClockBar hasEstimate={hasEstimate} r={r} t={t} />

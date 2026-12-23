@@ -45,6 +45,7 @@ import { questKey } from '../features/posky/keys'
 // fires the level-up toast, counting what it unlocked against the loadout AT THE DING'S ts.
 import { useLevelUpToast } from '../features/leveling/useLevelUpToast'
 import LiveLootAlertBanner from '../features/loot/LiveLootAlertBanner'
+import RespawnAlarmWatcher from '../features/timers/RespawnAlarmWatcher'
 
 const bossData = getBossData()
 
@@ -174,6 +175,7 @@ export default function AppCelebrations({
       {/* Always-mounted: plays fired alert sounds regardless of the active tab. */}
       <AlertPlayer />
       <LiveLootAlertBanner onOpenLoot={onOpenLoot ?? (() => undefined)} />
+      <RespawnAlarmWatcher />
       <CelebrationToasts
         defeatToast={defeatToast}
         questToast={questToast}

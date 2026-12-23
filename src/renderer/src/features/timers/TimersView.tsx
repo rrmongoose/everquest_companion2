@@ -104,6 +104,13 @@ import Tooltip from '../../lib/Tooltip'
 import { MOB_CARD_SLOT_PROPS, MobCard } from '../../lib/hoverCards'
 import { mainMobLookup } from './mobLookup'
 import { RespawnRowBar } from './RespawnRowBar'
+import TimerAlarmBar from './TimerAlarmBar'
+import {
+  loadTimerAlarmPrefs,
+  saveTimerAlarmPrefs,
+  toggleMutedMobKey,
+  type TimerAlarmPrefs
+} from './timerAlarms'
 import { RESPAWN_TOGGLE_SX, UnwatchButton } from './UnwatchButton'
 import {
   useConfirmSighting,
@@ -240,7 +247,9 @@ function ClocksPanel({
   zoneName,
   onConfirmSighting,
   onUnwatch,
-  onSetCustom
+  onSetCustom,
+  alarmPrefs,
+  onToggleAlarm
 }: {
   rows: RespawnRow[]
   nowMs: number
@@ -252,6 +261,8 @@ function ClocksPanel({
   onUnwatch: (key: string) => void
   /** Round 7: rung 1, typed on the clock — the other half of what the retired list used to hold. */
   onSetCustom: (key: string, display: string, sec?: number) => void
+  alarmPrefs: TimerAlarmPrefs
+  onToggleAlarm: (key: string) => void
 }): JSX.Element {
   if (rows.length === 0) {
     return (
@@ -277,6 +288,9 @@ function ClocksPanel({
           onConfirmSighting={onConfirmSighting}
           onUnwatch={onUnwatch}
           onSetCustom={onSetCustom}
+          alarmEnabled={alarmPrefs.enabled}
+          alarmMuted={alarmPrefs.mutedKeys.includes(row.key.trim().toLowerCase())}
+          onToggleAlarm={onToggleAlarm}
         />
       ))}
     </Stack>
@@ -410,6 +424,14 @@ export default function TimersView(): JSX.Element {
   const unwatch = useUnwatch()
   const prefs = snap.prefs
   const [scope, setScope] = useState<Scope>('zone')
+  const [alarmPrefs, setAlarmPrefs] = useState<TimerAlarmPrefs>(() => loadTimerAlarmPrefs())
+
+  const onPatchAlarm = useCallback((patch: Partial<TimerAlarmPrefs>) => {
+    setAlarmPrefs((prev) => saveTimerAlarmPrefs({ ...prev, ...patch }))
+  }, [])
+  const onToggleRowAlarm = useCallback((key: string) => {
+    setAlarmPrefs((prev) => saveTimerAlarmPrefs(toggleMutedMobKey(prev, key)))
+  }, [])
 
   // THE WATCH LIST, READ AT CLICK TIME RATHER THAN CLOSED OVER (JOS-206's "stable props"). Both
   // writers below edit one entry of a list they must not otherwise disturb, so they need the
@@ -451,7 +473,14 @@ export default function TimersView(): JSX.Element {
         <Typography variant="h6">Timers</Typography>
         {snap.zone.length > 0 && <Chip size="small" label={snap.zone} variant="outlined" />}
       </Stack>
-      <Box sx={{ mb: 2, mt: 1.5 }}>
+      <Stack
+        direction="row"
+        spacing={1.5}
+        alignItems="center"
+        flexWrap="wrap"
+        useFlexGap
+        sx={{ mb: 2, mt: 1.5 }}
+      >
         <ScopeSwitch
           scope={scope}
           onScope={setScope}
@@ -459,7 +488,8 @@ export default function TimersView(): JSX.Element {
           here={hereRows.length}
           total={snap.rows.length}
         />
-      </Box>
+        <TimerAlarmBar prefs={alarmPrefs} onPatch={onPatchAlarm} />
+      </Stack>
 
       <Stack direction={{ xs: 'column', md: 'row' }} spacing={3} alignItems="flex-start">
         <Box sx={{ flex: 1, minWidth: 0 }}>
@@ -474,6 +504,8 @@ export default function TimersView(): JSX.Element {
             onConfirmSighting={confirmSighting}
             onUnwatch={unwatch}
             onSetCustom={onSetCustom}
+            alarmPrefs={alarmPrefs}
+            onToggleAlarm={onToggleRowAlarm}
           />
         </Box>
 
