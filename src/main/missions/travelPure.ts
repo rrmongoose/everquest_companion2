@@ -64,6 +64,7 @@ function pickPortsForGuide(
   const prefersWizard =
     guide.canonical === 'Old Sebilis' ||
     guide.canonical === 'City of Mist' ||
+    guide.canonical === 'Skyfire Mountains' ||
     guide.canonical === "Veeshan's Peak" ||
     guide.canonical === 'Howling Stones'
 
@@ -155,7 +156,7 @@ export function formatTravelContextForPrompt(ctx: MissionTravelContext): string 
     ctx.detectedPortSpells.length > 0 ? `Observed port spells: ${ctx.detectedPortSpells.join(', ')}` : '',
     ctx.travelClickies.length > 0 ? `Travel clickies owned: ${ctx.travelClickies.join(', ')}` : '',
     'Verified EverQuest Legends (Classic + Kunark era ONLY - NO Plane of Knowledge books!) port hubs:',
-    '- Druid Rings: Ring/Circle of the Combines (Dreadlands -> west to Frontier Mountains/Nurga/Droga, nw to Karnors, east to Burning Woods/Chardok), Commons, Karana (North Karana), Butcher, Feerrott (near Guk), Lavastorm (near Sol B), Ro (North Ro), Misty, Steamfont, Toxxulia, Surefall Glade.',
+    '- Druid Rings: Ring/Circle of the Combines (Dreadlands -> west to Frontier Mountains/Nurga/Droga; nw to Karnors Castle; east to Burning Woods -> east to Skyfire Mountains or north to Chardok or south to Emerald Jungle -> Trakanons Teeth/Old Sebilis), Commons, Karana (North Karana), Butcher, Feerrott (near Guk), Lavastorm (near Sol B), Ro (North Ro), Misty, Steamfont, Toxxulia, Surefall Glade.',
     '- Wizard Spires: Combine/Dreadlands Portal, Emerald Portal (Emerald Jungle -> south to Trakanons Teeth/Old Sebilis, west to City of Mist), Skyfire Portal (Skyfire -> Veeshans Peak, west to Burning Woods/Chardok, north to Overthere/Howling Stones), Common Portal, North/West Karana, Faydark (GFay), Tox, Nektulos, North Ro, Cazic-Thule (Feerrott).'
   ]
     .filter(Boolean)

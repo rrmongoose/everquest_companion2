@@ -94,12 +94,8 @@ function parseTracker(raw: unknown, idx: number): MissionTracker | null {
   }
 }
 
-function parseStep(raw: unknown, idx: number, fallbackZone: string): MissionStep | null {
-  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
-  const r = raw as Record<string, unknown>
-  const title = trimmed(r.title, 110)
-  if (!title) return null
-  const zone = trimmed(r.zone, 56, fallbackZone)
+function parseStepOptionals(r: Record<string, unknown>): Partial<MissionStep> {
+  const out: Partial<MissionStep> = {}
   const questTag = trimmed(r.questTag, 40)
   const travel = trimmed(r.travel, 180)
   const npc = trimmed(r.npc, 80)
@@ -107,18 +103,26 @@ function parseStep(raw: unknown, idx: number, fallbackZone: string): MissionStep
   const dialog = trimmed(r.dialog, 200)
   const notes = trimmed(r.notes, 220)
   const requiredItems = strArray(r.requiredItems, 8, 80)
+  if (questTag) out.questTag = questTag
+  if (travel) out.travel = travel
+  if (npc) out.npc = npc
+  if (loc) out.loc = loc
+  if (dialog) out.dialog = dialog
+  if (notes) out.notes = notes
+  if (requiredItems.length) out.requiredItems = requiredItems
+  return out
+}
 
+function parseStep(raw: unknown, idx: number, fallbackZone: string): MissionStep | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
+  const r = raw as Record<string, unknown>
+  const title = trimmed(r.title ?? r.text ?? r.summary ?? r.description, 110)
+  if (!title) return null
   return {
     id: `step-${idx}-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 20)}`,
     title,
-    ...(questTag ? { questTag } : {}),
-    zone,
-    ...(travel ? { travel } : {}),
-    ...(npc ? { npc } : {}),
-    ...(loc ? { loc } : {}),
-    ...(dialog ? { dialog } : {}),
-    ...(requiredItems.length ? { requiredItems } : {}),
-    ...(notes ? { notes } : {}),
+    zone: trimmed(r.zone, 56, fallbackZone),
+    ...parseStepOptionals(r),
     done: false
   }
 }
@@ -126,7 +130,7 @@ function parseStep(raw: unknown, idx: number, fallbackZone: string): MissionStep
 function parseMobTarget(raw: unknown, fallbackZone: string): RawAiMobTarget | null {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
   const r = raw as Record<string, unknown>
-  const mobName = trimmed(r.mobName, 80)
+  const mobName = trimmed(r.mobName ?? r.name, 80)
   if (!mobName) return null
   const camp = trimmed(r.camp, 60)
   return {
@@ -138,23 +142,32 @@ function parseMobTarget(raw: unknown, fallbackZone: string): RawAiMobTarget | nu
   }
 }
 
-function extractJsonObject(rawText: string): Record<string, unknown> | string {
-  const fenced = FENCED_JSON_RE.exec(rawText)
-  const str = fenced?.[1]?.trim() ?? (() => {
-    const a = rawText.indexOf('{')
-    const b = rawText.lastIndexOf('}')
-    return a >= 0 && b > a ? rawText.slice(a, b + 1) : ''
-  })()
-  if (!str) return 'No JSON mission block found in the AI response.'
+function tryParseJsonObj(candidate: string): Record<string, unknown> | null {
+  const cleaned = candidate.trim().replace(/,\s*([}\]])/g, '$1')
+  if (!cleaned) return null
   try {
-    const parsed: unknown = JSON.parse(str)
-    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
-      return 'Mission JSON must be an object.'
-    }
-    return parsed as Record<string, unknown>
+    const parsed: unknown = JSON.parse(cleaned)
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed)
+      ? (parsed as Record<string, unknown>)
+      : null
   } catch {
-    return 'Could not parse JSON in the mission block.'
+    return null
   }
+}
+
+function extractJsonObject(rawText: string): Record<string, unknown> | string {
+  const fenced = FENCED_JSON_RE.exec(rawText)?.[1]
+  if (fenced) {
+    const obj = tryParseJsonObj(fenced)
+    if (obj) return obj
+  }
+  const a = rawText.indexOf('{')
+  const b = rawText.lastIndexOf('}')
+  if (a >= 0 && b > a) {
+    const obj = tryParseJsonObj(rawText.slice(a, b + 1))
+    if (obj) return obj
+  }
+  return 'Could not parse JSON in the mission block.'
 }
 
 function parseTravelPlan(raw: unknown, fallbackToZone: string): MissionTravelPlan | undefined {
@@ -202,7 +215,7 @@ export function parseMissionDraftJson(rawText: string): ValidatedMissionDraft {
   const zone = trimmed(obj.zone, 56) || undefined
   const { travelPlan, trackers, steps, mobTargets } = parseDraftModules(obj, zone ?? 'Various')
 
-  if (trackers.length === 0 && steps.length === 0 && mobTargets.length === 0) {
+  if (!travelPlan && trackers.length === 0 && steps.length === 0 && mobTargets.length === 0) {
     return { ok: false, error: 'Mission JSON must include at least one tracker, step, or mob target.' }
   }
 

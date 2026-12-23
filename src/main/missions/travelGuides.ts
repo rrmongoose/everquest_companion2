@@ -164,6 +164,28 @@ export const ZONE_ROUTE_GUIDES: readonly ZoneRouteGuide[] = [
     ]
   },
   {
+    aliases: ['skyfire mountains', 'skyfire'],
+    canonical: 'Skyfire Mountains',
+    druidPort: {
+      spell: 'Ring of the Combines',
+      landZone: 'The Dreadlands',
+      legs: [
+        'Cast Ring of the Combines (Druid) to The Dreadlands spires.',
+        'Run east across Dreadlands into Burning Woods.',
+        'Run east across Burning Woods to the Skyfire Mountains zone line.'
+      ]
+    },
+    wizardPort: {
+      spell: 'Skyfire Portal / Skyfire Gate',
+      landZone: 'Skyfire Mountains',
+      legs: ['Cast Skyfire Portal / Skyfire Gate (Wizard) directly into Skyfire Mountains.']
+    },
+    overlandLegs: [
+      'Travel to The Overthere (Kunark boat from Butcherblock -> Timorous Deep -> Overthere, or Worker Sledgemallet).',
+      'Zone south from The Overthere directly into Skyfire Mountains.'
+    ]
+  },
+  {
     aliases: ["veeshan's peak", 'veeshans peak'],
     canonical: "Veeshan's Peak",
     druidPort: {

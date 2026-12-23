@@ -65,6 +65,7 @@ interface ProviderCallParams {
   system: string
   user: string
   history: readonly CoachChatTurn[]
+  jsonMode?: boolean
 }
 
 async function callOpenAiCompat(
@@ -99,13 +100,15 @@ async function callGemini(
     })),
     { role: 'user', parts: [{ text: p.user }] }
   ]
+  const generationConfig: Record<string, unknown> = { temperature: 0.3 }
+  if (p.jsonMode) generationConfig.responseMimeType = 'application/json'
   const res = await fetchJson(
     url,
     {},
     {
       systemInstruction: { parts: [{ text: p.system }] },
       contents,
-      generationConfig: { temperature: 0.3 }
+      generationConfig
     }
   )
   if (!res.ok) return res
@@ -150,7 +153,8 @@ async function callAnthropic(
 export async function invokeCoachLlm(
   system: string,
   user: string,
-  history: readonly CoachChatTurn[] = []
+  history: readonly CoachChatTurn[] = [],
+  jsonMode = false
 ): Promise<LlmCallResult> {
   const prefs = getCoachPrefs()
   if (prefs.provider === 'none') {
@@ -175,7 +179,8 @@ export async function invokeCoachLlm(
     apiKey,
     system,
     user,
-    history: history.slice(-10)
+    history: history.slice(-10),
+    jsonMode
   }
 
   let res: { ok: true; text: string } | { ok: false; error: string }

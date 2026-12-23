@@ -17,29 +17,81 @@ import {
 
 export { buildOfflineTravelPlan, extractCurrentZoneFromLines, formatTravelContextForPrompt }
 
-const TAIL_BYTES = 350_000
-const CAST_LINE_RE = /You begin casting (.+?)\./
+const ZONE_CHUNK_BYTES = 2_000_000
+const MAX_ZONE_SCAN_BYTES = 24_000_000
+const MAX_PORT_SCAN_BYTES = 24_000_000
+const CAST_LINE_GLOBAL_RE = /You begin casting ([^\r\n.]+)\./g
 const TRAVEL_CLICKY_RE =
   /sledgemallet|skullcap|journeyman'?s? boots|pegasus feather cloak|ring of shadows|traveler'?s? boots|potion of .*gate|philter of major translocation/i
 
-function readRecentLogLines(logPath: string | undefined): string[] {
-  if (!logPath || !existsSync(logPath)) return []
+interface CachedLogTravel {
+  logPath: string
+  size: number
+  currentZone: string | null
+  inInstance: boolean
+  castSpells: string[]
+}
+
+let cachedScan: CachedLogTravel | null = null
+
+function readFileSlice(fd: number, start: number, length: number): string {
+  const buf = Buffer.alloc(length)
+  const read = readSync(fd, buf, 0, length, start)
+  return buf.toString('utf8', 0, read)
+}
+
+function scanLatestZoneBackwards(fd: number, size: number): { currentZone: string | null; inInstance: boolean } {
+  let end = size
+  let scanned = 0
+  while (end > 0 && scanned < MAX_ZONE_SCAN_BYTES) {
+    const start = Math.max(0, end - ZONE_CHUNK_BYTES)
+    const slice = readFileSlice(fd, start, end - start)
+    const lines = slice.split(/\r?\n/)
+    const found = extractCurrentZoneFromLines(start > 0 ? lines.slice(1) : lines)
+    if (found.currentZone) return found
+    scanned += end - start
+    end = start
+  }
+  return { currentZone: null, inInstance: false }
+}
+
+function scanCastSpells(fd: number, size: number): string[] {
+  const start = Math.max(0, size - MAX_PORT_SCAN_BYTES)
+  const text = readFileSlice(fd, start, size - start)
+  const seen = new Set<string>()
+  let m: RegExpExecArray | null
+  CAST_LINE_GLOBAL_RE.lastIndex = 0
+  while ((m = CAST_LINE_GLOBAL_RE.exec(text)) !== null) {
+    const spell = m[1].trim()
+    if (spell) seen.add(spell)
+  }
+  return [...seen]
+}
+
+function readLogTravelData(logPath: string | undefined): {
+  currentZone: string | null
+  inInstance: boolean
+  castSpells: string[]
+} {
+  if (!logPath || !existsSync(logPath)) {
+    return { currentZone: null, inInstance: false, castSpells: [] }
+  }
   try {
     const size = statSync(logPath).size
-    const start = Math.max(0, size - TAIL_BYTES)
-    const length = size - start
-    if (length <= 0) return []
-    const buf = Buffer.alloc(length)
+    if (cachedScan?.logPath === logPath && cachedScan.size === size) {
+      return cachedScan
+    }
     const fd = openSync(logPath, 'r')
     try {
-      readSync(fd, buf, 0, length, start)
+      const { currentZone, inInstance } = scanLatestZoneBackwards(fd, size)
+      const castSpells = scanCastSpells(fd, size)
+      cachedScan = { logPath, size, currentZone, inInstance, castSpells }
+      return cachedScan
     } finally {
       closeSync(fd)
     }
-    const lines = buf.toString('utf8').split(/\r?\n/)
-    return start > 0 ? lines.slice(1) : lines
   } catch {
-    return []
+    return { currentZone: null, inInstance: false, castSpells: [] }
   }
 }
 
@@ -65,15 +117,11 @@ function readOptionalSpellbookNames(name: string | undefined, server: string | u
 
 function collectKnownSpellNames(
   snap: CoachSnapshot,
-  lines: readonly string[],
+  castSpells: readonly string[],
   name: string | undefined,
   server: string | undefined
 ): string[] {
-  const out: string[] = []
-  for (const line of lines) {
-    const m = CAST_LINE_RE.exec(line)
-    if (m?.[1]) out.push(m[1].trim())
-  }
+  const out: string[] = [...castSpells]
   for (const loadout of snap.loadouts) {
     for (const g of loadout.gems) out.push(g.name)
   }
@@ -85,10 +133,9 @@ function collectKnownSpellNames(
 /** Detect current zone, Druid/Wizard port availability, and travel clickies for the active char. */
 export function detectTravelContext(snap: CoachSnapshot): MissionTravelContext {
   const active = getActiveCharacter()
-  const lines = readRecentLogLines(active?.logPath)
-  const { currentZone, inInstance } = extractCurrentZoneFromLines(lines)
+  const { currentZone, inInstance, castSpells } = readLogTravelData(active?.logPath)
 
-  const spellNames = collectKnownSpellNames(snap, lines, active?.name, active?.server)
+  const spellNames = collectKnownSpellNames(snap, castSpells, active?.name, active?.server)
   const { druidSpells, wizardSpells } = classifyPortSpells(spellNames)
   const unlocked = snap.achievements?.unlockedClasses ?? []
   const unlockedPortClasses = unlocked.filter((c) => /^(druid|wizard)$/i.test(c))

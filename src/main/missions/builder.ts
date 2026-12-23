@@ -321,7 +321,7 @@ export async function buildAiMission(req: MissionBuildRequest): Promise<MissionB
 
   const { wornBySlot, heldSet } = buildWornAndHeld()
   const { userPrompt, zone, travelCtx, copyPrompt } = assembleMissionPrompt(promptText, wornBySlot, heldSet)
-  const reply = await invokeCoachLlm(MISSION_SYSTEM_PROMPT, userPrompt)
+  const reply = await invokeCoachLlm(MISSION_SYSTEM_PROMPT, userPrompt, [], true)
   if (!reply.ok) {
     return { ok: false, error: reply.error, copyPrompt }
   }
