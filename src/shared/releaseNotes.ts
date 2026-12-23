@@ -136,6 +136,28 @@ export interface ReleaseNote {
  */
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    version: '2.7.0',
+    date: '2026-12-23',
+    entries: [
+      {
+        kind: 'new',
+        text: 'Added an interactive 3D Map mode on the Maps tab with a 2D/3D toggle. Orbit, pan, zoom, switch between Elevation heatmap and Pack colors, exaggerate vertical height (1x, 2x, or 3x Z), and highlight your current elevation floor to read multi-level dungeons at a glance.'
+      },
+      {
+        kind: 'new',
+        text: 'Running /loc in EverQuest now drops an animated pulsing 3D beacon with an elevation pillar directly onto the 3D map. Your latest /loc in the current zone loads automatically on startup and you can fly the camera straight to your position with one click.'
+      },
+      {
+        kind: 'new',
+        text: 'Added a configurable 3D breadcrumb trail that tracks each /loc ping as you explore a zone. Toggle the trail on or off, pick from five neon color swatches, resize breadcrumb dots and the beacon (S, M, L, or XL), and clear the trail anytime from the HUD.'
+      },
+      {
+        kind: 'fixed',
+        text: 'Restored live log line streaming across the app so live /loc pings on Maps, live crawl and mote counters on Missions, and instant Duplicate or Out-of-Era Loot Alerts update in real time as you play.'
+      }
+    ]
+  },
+  {
     version: '2.6.0',
     date: '2026-12-23',
     entries: [
