@@ -76,6 +76,25 @@ function CoachProviderFields({
   )
 }
 
+function CoachHeader({ prefs }: { prefs: CoachPrefs }): JSX.Element {
+  return (
+    <>
+      <Typography variant="body2" color="text.secondary">
+        The Coach tab always works offline for local macro analysis and 1-click prompt copying.
+        Optionally connect a local Ollama server (free) or your own API key to run coaching
+        directly inside the app. Only compact, scrubbed character digests are sent - never raw logs
+        or chat.
+      </Typography>
+      {prefs.usingBuddyDefault && (
+        <Alert severity="success" variant="outlined" sx={{ py: 0.25 }}>
+          Built-in Buddy AI is active ({prefs.provider} / {prefs.model}) - ready to use with zero
+          setup! Choose a different provider below if you ever want to override it with your own key.
+        </Alert>
+      )}
+    </>
+  )
+}
+
 export function CoachSetting(): JSX.Element {
   const [prefs, setPrefs] = useState<CoachPrefs | null>(null)
   const [model, setModel] = useState('')
@@ -93,11 +112,7 @@ export function CoachSetting(): JSX.Element {
   }, [])
 
   if (!prefs) {
-    return (
-      <Typography variant="caption" color="text.secondary">
-        Loading AI Coach settings...
-      </Typography>
-    )
+    return <Typography variant="caption" color="text.secondary">Loading AI Coach settings...</Typography>
   }
 
   const meta = coachProviderMeta(prefs.provider)
@@ -110,12 +125,7 @@ export function CoachSetting(): JSX.Element {
 
   return (
     <Stack spacing={1.5} data-testid="prefs-coach">
-      <Typography variant="body2" color="text.secondary">
-        The Coach tab always works offline for local macro analysis and 1-click prompt copying.
-        Optionally connect a local Ollama server (free) or your own API key to run coaching
-        directly inside the app. Only compact, scrubbed character digests are sent - never raw logs
-        or chat.
-      </Typography>
+      <CoachHeader prefs={prefs} />
 
       <TextField
         select

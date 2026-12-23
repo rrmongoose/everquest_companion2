@@ -10,7 +10,7 @@
 //
 // Only ever sends compact, scrubbed prompt packets built by shared/coach/prompts.ts.
 
-import { coachProviderMeta, type CoachProvider } from '../../shared/coach/types'
+import { coachProviderMeta, type CoachChatTurn, type CoachProvider } from '../../shared/coach/types'
 import { getCoachApiKey, getCoachPrefs } from './store'
 
 const REQUEST_TIMEOUT_MS = 45_000
@@ -64,6 +64,7 @@ interface ProviderCallParams {
   apiKey: string
   system: string
   user: string
+  history: readonly CoachChatTurn[]
 }
 
 async function callOpenAiCompat(
@@ -71,13 +72,15 @@ async function callOpenAiCompat(
 ): Promise<{ ok: true; text: string } | { ok: false; error: string }> {
   const headers: Record<string, string> = {}
   if (p.apiKey) headers.Authorization = `Bearer ${p.apiKey}`
+  const messages = [
+    { role: 'system', content: p.system },
+    ...p.history.map((h) => ({ role: h.role, content: h.text })),
+    { role: 'user', content: p.user }
+  ]
   const res = await fetchJson(`${trimTrailingSlash(p.baseUrl)}/chat/completions`, headers, {
     model: p.model,
     temperature: 0.3,
-    messages: [
-      { role: 'system', content: p.system },
-      { role: 'user', content: p.user }
-    ]
+    messages
   })
   if (!res.ok) return res
   const data = res.data as { choices?: { message?: { content?: string } }[] }
@@ -89,12 +92,19 @@ async function callGemini(
   p: ProviderCallParams
 ): Promise<{ ok: true; text: string } | { ok: false; error: string }> {
   const url = `${trimTrailingSlash(p.baseUrl)}/models/${encodeURIComponent(p.model)}:generateContent?key=${encodeURIComponent(p.apiKey)}`
+  const contents = [
+    ...p.history.map((h) => ({
+      role: h.role === 'assistant' ? 'model' : 'user',
+      parts: [{ text: h.text }]
+    })),
+    { role: 'user', parts: [{ text: p.user }] }
+  ]
   const res = await fetchJson(
     url,
     {},
     {
       systemInstruction: { parts: [{ text: p.system }] },
-      contents: [{ role: 'user', parts: [{ text: p.user }] }],
+      contents,
       generationConfig: { temperature: 0.3 }
     }
   )
@@ -108,6 +118,10 @@ async function callGemini(
 async function callAnthropic(
   p: ProviderCallParams
 ): Promise<{ ok: true; text: string } | { ok: false; error: string }> {
+  const messages = [
+    ...p.history.map((h) => ({ role: h.role, content: h.text })),
+    { role: 'user', content: p.user }
+  ]
   const res = await fetchJson(
     `${trimTrailingSlash(p.baseUrl)}/messages`,
     {
@@ -116,10 +130,10 @@ async function callAnthropic(
     },
     {
       model: p.model,
-      max_tokens: 1400,
+      max_tokens: 1800,
       temperature: 0.3,
       system: p.system,
-      messages: [{ role: 'user', content: p.user }]
+      messages
     }
   )
   if (!res.ok) return res
@@ -132,8 +146,12 @@ async function callAnthropic(
   return text ? { ok: true, text } : { ok: false, error: 'Claude returned an empty response.' }
 }
 
-/** Invoke whichever AI Coach provider the user configured in Preferences. */
-export async function invokeCoachLlm(system: string, user: string): Promise<LlmCallResult> {
+/** Invoke whichever AI Coach provider the user configured in Preferences (or Buddy default). */
+export async function invokeCoachLlm(
+  system: string,
+  user: string,
+  history: readonly CoachChatTurn[] = []
+): Promise<LlmCallResult> {
   const prefs = getCoachPrefs()
   if (prefs.provider === 'none') {
     return {
@@ -156,7 +174,8 @@ export async function invokeCoachLlm(system: string, user: string): Promise<LlmC
     model: prefs.model || meta.defaultModel,
     apiKey,
     system,
-    user
+    user,
+    history: history.slice(-10)
   }
 
   let res: { ok: true; text: string } | { ok: false; error: string }

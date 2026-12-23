@@ -1,9 +1,47 @@
+import { existsSync, readFileSync } from 'fs'
 import { resolve } from 'path'
 import { defineConfig } from 'electron-vite'
 import react from '@vitejs/plugin-react'
 
+function applyEnvLine(raw: string, out: Record<string, string>): void {
+  const line = raw.trim()
+  if (!line || line.startsWith('#')) return
+  const eq = line.indexOf('=')
+  if (eq <= 0) return
+  const k = line.slice(0, eq).trim()
+  const v = line.slice(eq + 1).trim().replace(/^['"]|['"]$/g, '')
+  if (k in out && !out[k]) out[k] = v
+}
+
+function readBuddyEnv(): Record<string, string> {
+  const out: Record<string, string> = {
+    EQ_BUDDY_AI_PROVIDER: process.env.EQ_BUDDY_AI_PROVIDER ?? '',
+    EQ_BUDDY_AI_MODEL: process.env.EQ_BUDDY_AI_MODEL ?? '',
+    EQ_BUDDY_AI_BASE_URL: process.env.EQ_BUDDY_AI_BASE_URL ?? '',
+    EQ_BUDDY_AI_KEY: process.env.EQ_BUDDY_AI_KEY ?? ''
+  }
+  const envFile = resolve(__dirname, '.env.local')
+  if (!existsSync(envFile)) return out
+  try {
+    for (const raw of readFileSync(envFile, 'utf8').split(/\r?\n/)) {
+      applyEnvLine(raw, out)
+    }
+  } catch {
+    // Missing or unreadable .env.local simply leaves Buddy defaults empty.
+  }
+  return out
+}
+
+const buddyEnv = readBuddyEnv()
+
 export default defineConfig({
   main: {
+    define: {
+      __EQ_BUDDY_AI_PROVIDER__: JSON.stringify(buddyEnv.EQ_BUDDY_AI_PROVIDER),
+      __EQ_BUDDY_AI_MODEL__: JSON.stringify(buddyEnv.EQ_BUDDY_AI_MODEL),
+      __EQ_BUDDY_AI_BASE_URL__: JSON.stringify(buddyEnv.EQ_BUDDY_AI_BASE_URL),
+      __EQ_BUDDY_AI_KEY__: JSON.stringify(buddyEnv.EQ_BUDDY_AI_KEY)
+    },
     // `include` EXTERNALIZES four devDependencies that would otherwise be BUNDLED.
     //
     // externalizeDepsPlugin externalizes `dependencies` only, which is right: a devDependency

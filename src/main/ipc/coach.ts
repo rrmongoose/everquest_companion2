@@ -5,7 +5,11 @@
 import { ipcMain } from 'electron'
 import { IPC } from '../../shared/ipc'
 import { buildCoachPrompt } from '../../shared/coach/prompts'
-import { extractMacrosFromText, parseAndValidateAlertJson } from '../../shared/coach/validate'
+import {
+  extractMacrosFromText,
+  parseAndValidateAlertJson,
+  parseAndValidateQuestLogJson
+} from '../../shared/coach/validate'
 import type {
   CoachAskRequest,
   CoachAskResult,
@@ -36,13 +40,14 @@ export function registerCoachIpc(): void {
     }
     const snapshot = buildCoachSnapshot()
     const prompt = buildCoachPrompt(snapshot, req)
-    const reply = await invokeCoachLlm(prompt.system, prompt.user)
+    const reply = await invokeCoachLlm(prompt.system, prompt.user, req.history ?? [])
     if (!reply.ok) return reply
 
     const macros = extractMacrosFromText(reply.text)
     const packId = getDefaultSoundPackId() ?? DEFAULT_ALERT_PACK_ID
     const alertDraft =
       req.task === 'alert' ? parseAndValidateAlertJson(reply.text, packId, 'alert') : undefined
+    const questLog = req.task === 'quests' ? parseAndValidateQuestLogJson(reply.text) : undefined
 
     return {
       ok: true,
@@ -50,7 +55,8 @@ export function registerCoachIpc(): void {
       model: reply.model,
       text: reply.text,
       macros,
-      ...(alertDraft ? { alertDraft } : {})
+      ...(alertDraft ? { alertDraft } : {}),
+      ...(questLog ? { questLog } : {})
     }
   })
 

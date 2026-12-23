@@ -14,6 +14,9 @@ release/
 .vite/
 devlog.txt
 *.tsbuildinfo
+# Private local Buddy Build env (contains optional personal AI API key — NEVER commit).
+.env.local
+.env.*.local
 
 # THE ENGINE (engine/, JOS-459). `target/` is cargo's build directory — hundreds of MB of object
 # files and dependency builds, machine-specific and fully regenerable. `Cargo.lock` is deliberately

@@ -4,7 +4,12 @@
 
 import type { AlertDef, AlertTrigger, AlertTriggerPrimitive, LogEventKind } from '../alertTypes'
 import { EQ_SOCIAL_MAX_LINES } from '../outputs/syncMacro'
-import type { ExtractedMacro, ValidatedAlertDraft } from './types'
+import type {
+  ExtractedMacro,
+  GeneratedQuestEntry,
+  ValidatedAlertDraft,
+  ValidatedQuestLog
+} from './types'
 
 const VALID_EVENT_KINDS = new Set<string>([
   'zone', 'loot', 'offer', 'trade', 'level', 'aaGain', 'aaSpend', 'aaPotion',
@@ -237,4 +242,52 @@ export function parseAndValidateAlertJson(
     def,
     summary: `${def.name} -> ${summarizeTrigger(def.trigger)} (${modeLabel}, ${Math.round((def.cooldownMs ?? 3000) / 1000)}s cooldown)`
   }
+}
+
+function trimmedStr(raw: unknown, maxLen: number, fallback = ''): string {
+  return typeof raw === 'string' && raw.trim() ? raw.trim().slice(0, maxLen) : fallback
+}
+
+function normalizeQuestEntry(raw: unknown, idx: number): GeneratedQuestEntry | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null
+  const r = raw as Record<string, unknown>
+  const title = trimmedStr(r.title, 80)
+  if (!title) return null
+  const rawSteps = Array.isArray(r.steps) ? r.steps : []
+  const steps = rawSteps
+    .map((s) => trimmedStr(s, 180))
+    .filter(Boolean)
+    .slice(0, 8)
+  if (steps.length === 0) return null
+
+  return {
+    id: `ql-${idx}-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 24)}`,
+    title,
+    category: trimmedStr(r.category, 32, 'Quest'),
+    zone: trimmedStr(r.zone, 48, 'Various'),
+    why: trimmedStr(r.why, 200),
+    steps
+  }
+}
+
+/** Parse and validate an AI-authored custom Quest Log JSON block. */
+export function parseAndValidateQuestLogJson(rawText: string): ValidatedQuestLog {
+  const obj = parseJsonObject(rawText)
+  if (typeof obj === 'string') return { ok: false, error: obj }
+  const rawList = Array.isArray(obj.quests) ? obj.quests : Array.isArray(obj.entries) ? obj.entries : null
+  if (!rawList) return { ok: false, error: 'Quest Log JSON is missing a "quests" array.' }
+
+  const entries = rawList
+    .map((item, idx) => normalizeQuestEntry(item, idx))
+    .filter((e): e is GeneratedQuestEntry => e !== null)
+    .slice(0, 10)
+
+  if (entries.length === 0) {
+    return { ok: false, error: 'No valid quest entries (title + steps) were found in the JSON.' }
+  }
+  const headline =
+    typeof obj.headline === 'string' && obj.headline.trim()
+      ? obj.headline.trim().slice(0, 120)
+      : 'Personalized EverQuest Legends Quest Log'
+  return { ok: true, headline, entries }
 }

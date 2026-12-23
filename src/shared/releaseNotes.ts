@@ -136,6 +136,20 @@ export interface ReleaseNote {
  */
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    version: '2.3.0',
+    date: '2026-12-23',
+    entries: [
+      {
+        kind: 'new',
+        text: 'Added Ask EQL multi-turn chat and a personalized Quest Log generator inside the Coach tab, grounded in your achievements, held Epic/Key/Sky quest items, spells, and gear with interactive checklists saved per character.'
+      },
+      {
+        kind: 'new',
+        text: 'Added private Buddy Build support (.env.local, gitignored) so you can package a private zero-setup Gemini build for friends without ever storing an API key in a public repository.'
+      }
+    ]
+  },
+  {
     version: '2.2.0',
     date: '2026-12-23',
     entries: [

@@ -16,6 +16,35 @@ import {
 } from '../../shared/coach/types'
 import { settingsStore } from '../store'
 
+declare const __EQ_BUDDY_AI_PROVIDER__: string | undefined
+declare const __EQ_BUDDY_AI_MODEL__: string | undefined
+declare const __EQ_BUDDY_AI_BASE_URL__: string | undefined
+declare const __EQ_BUDDY_AI_KEY__: string | undefined
+
+interface BuddyBuildDefaults {
+  provider: CoachProvider
+  model: string
+  baseUrl: string
+  apiKey: string
+}
+
+function readBuddyDefaults(): BuddyBuildDefaults | null {
+  const rawProv = typeof __EQ_BUDDY_AI_PROVIDER__ === 'string' ? __EQ_BUDDY_AI_PROVIDER__.trim() : ''
+  if (!isCoachProvider(rawProv) || rawProv === 'none') return null
+  const meta = coachProviderMeta(rawProv)
+  const key = typeof __EQ_BUDDY_AI_KEY__ === 'string' ? __EQ_BUDDY_AI_KEY__.trim() : ''
+  if (meta.needsApiKey && !key) return null
+  const model =
+    typeof __EQ_BUDDY_AI_MODEL__ === 'string' && __EQ_BUDDY_AI_MODEL__.trim()
+      ? __EQ_BUDDY_AI_MODEL__.trim()
+      : meta.defaultModel
+  const baseUrl =
+    typeof __EQ_BUDDY_AI_BASE_URL__ === 'string' && __EQ_BUDDY_AI_BASE_URL__.trim()
+      ? __EQ_BUDDY_AI_BASE_URL__.trim()
+      : meta.defaultBaseUrl
+  return { provider: rawProv, model, baseUrl, apiKey: key }
+}
+
 export interface StoredCoachPrefs {
   provider: CoachProvider
   model: string
@@ -67,6 +96,18 @@ function readStored(): StoredCoachPrefs {
 
 export function getCoachPrefs(): CoachPrefs {
   const s = readStored()
+  if (s.provider === 'none') {
+    const buddy = readBuddyDefaults()
+    if (buddy) {
+      return {
+        provider: buddy.provider,
+        model: buddy.model,
+        baseUrl: buddy.baseUrl,
+        hasApiKey: Boolean(buddy.apiKey),
+        usingBuddyDefault: true
+      }
+    }
+  }
   return {
     provider: s.provider,
     model: s.model,
@@ -76,7 +117,11 @@ export function getCoachPrefs(): CoachPrefs {
 }
 
 export function getCoachApiKey(): string {
-  return decryptKey(readStored().apiKeyStored)
+  const s = readStored()
+  if (s.provider === 'none') {
+    return readBuddyDefaults()?.apiKey ?? ''
+  }
+  return decryptKey(s.apiKeyStored)
 }
 
 function resolveTextField(

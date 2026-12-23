@@ -24,6 +24,7 @@ import {
   type SpellLookupMeta
 } from './iniRead'
 import { buildLocalRecommendations } from './recommendations'
+import { findHeldQuestItems, loadAchievementsSummary } from './questIntel'
 
 const LOG_TAIL_BYTES = 2_500_000
 const FIGHT_GAP_MS = 25_000
@@ -326,12 +327,24 @@ function collectInventorySummary(
   name: string | undefined,
   server: string | undefined,
   itemsIdx: ReadonlyMap<string, ItemDbEntry>
-): { worn: WornSummaryItem[]; wornStats: { upgradedCount: number; avgTier: string }; clickies: DetectedClicky[]; inventoryAgeIso: string | null } {
+): {
+  worn: WornSummaryItem[]
+  wornStats: { upgradedCount: number; avgTier: string }
+  clickies: DetectedClicky[]
+  questItemsHeld: CoachSnapshot['questItemsHeld']
+  inventoryAgeIso: string | null
+} {
   const worn: WornSummaryItem[] = []
   const clickies: DetectedClicky[] = []
   const loaded = loadInventoryDump(name, server)
   if (!loaded) {
-    return { worn, wornStats: { upgradedCount: 0, avgTier: '0.0' }, clickies, inventoryAgeIso: null }
+    return {
+      worn,
+      wornStats: { upgradedCount: 0, avgTier: '0.0' },
+      clickies,
+      questItemsHeld: [],
+      inventoryAgeIso: null
+    }
   }
   for (const row of loaded.dump.items) {
     if (/bank|sharedbank|hoard|depot/i.test(row.location)) continue
@@ -344,7 +357,13 @@ function collectInventorySummary(
   const upgradedCount = worn.filter((w) => w.tier > 0).length
   const avgTier =
     worn.length > 0 ? (worn.reduce((acc, w) => acc + w.tier, 0) / worn.length).toFixed(1) : '0.0'
-  return { worn, wornStats: { upgradedCount, avgTier }, clickies, inventoryAgeIso: loaded.loadedAt }
+  return {
+    worn,
+    wornStats: { upgradedCount, avgTier },
+    clickies,
+    questItemsHeld: findHeldQuestItems(loaded.dump),
+    inventoryAgeIso: loaded.loadedAt
+  }
 }
 
 function loadIniData(
@@ -366,10 +385,13 @@ function loadIniData(
 /** Build the complete local CoachSnapshot for the active character. */
 export function buildCoachSnapshot(): CoachSnapshot {
   const active = getActiveCharacter()
+  const name = active?.name
+  const server = active?.server
   const eqRoot = effectiveEqRoot()
   const spellMeta = getSpellMetaIndex()
-  const inv = collectInventorySummary(active?.name, active?.server, getItemIndex())
-  const ini = loadIniData(eqRoot, active?.name, active?.server, spellMeta)
+  const inv = collectInventorySummary(name, server, getItemIndex())
+  const ini = loadIniData(eqRoot, name, server, spellMeta)
+  const achievements = loadAchievementsSummary(name, server)
   const { habits, recentFights } = mineLogLines(active?.logPath ? readLogTail(active.logPath) : [], spellMeta)
   const recommendations = buildLocalRecommendations({
     socials: ini.socials,
@@ -379,8 +401,8 @@ export function buildCoachSnapshot(): CoachSnapshot {
   })
 
   return {
-    characterName: active?.name ?? null,
-    server: active?.server ?? null,
+    characterName: name ?? null,
+    server: server ?? null,
     iniFile: ini.iniFile,
     inventoryAgeIso: inv.inventoryAgeIso,
     worn: inv.worn,
@@ -390,6 +412,8 @@ export function buildCoachSnapshot(): CoachSnapshot {
     loadouts: ini.loadouts,
     habits,
     recommendations,
-    recentFights
+    recentFights,
+    achievements,
+    questItemsHeld: inv.questItemsHeld
   }
 }

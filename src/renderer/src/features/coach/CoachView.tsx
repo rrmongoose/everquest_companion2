@@ -16,9 +16,11 @@ import RefreshIcon from '@mui/icons-material/Refresh'
 import SettingsIcon from '@mui/icons-material/Settings'
 import { coachProviderMeta, type CoachPrefs, type CoachSnapshot, type CoachTaskId } from '@shared/coach/types'
 import AlertBuilderPanel from './AlertBuilderPanel'
+import AskEqlPanel from './AskEqlPanel'
 import FightAutopsyPanel from './FightAutopsyPanel'
 import { BossPrepPanel, FarmAdvisorPanel } from './FarmAndBossPanels'
 import MacroPlaybookPanel from './MacroPlaybookPanel'
+import QuestLogPanel from './QuestLogPanel'
 
 function CoachTabBody({
   tab,
@@ -31,6 +33,8 @@ function CoachTabBody({
   prefs: CoachPrefs
   onOpenAiPrefs: () => void
 }): JSX.Element {
+  if (tab === 'chat') return <AskEqlPanel snapshot={snapshot} prefs={prefs} onOpenAiPrefs={onOpenAiPrefs} />
+  if (tab === 'quests') return <QuestLogPanel snapshot={snapshot} prefs={prefs} onOpenAiPrefs={onOpenAiPrefs} />
   if (tab === 'fight') return <FightAutopsyPanel snapshot={snapshot} prefs={prefs} onOpenAiPrefs={onOpenAiPrefs} />
   if (tab === 'farm') return <FarmAdvisorPanel snapshot={snapshot} prefs={prefs} onOpenAiPrefs={onOpenAiPrefs} />
   if (tab === 'alert') return <AlertBuilderPanel snapshot={snapshot} prefs={prefs} onOpenAiPrefs={onOpenAiPrefs} />
@@ -70,7 +74,11 @@ export default function CoachView({ onOpenAiPrefs }: { onOpenAiPrefs: () => void
   }
 
   const providerMeta = coachProviderMeta(prefs.provider)
-  const aiLabel = prefs.provider === 'none' ? 'Copy Prompt mode (Free)' : `AI: ${providerMeta.label}`
+  const aiLabel = prefs.usingBuddyDefault
+    ? `Built-in AI (${prefs.model})`
+    : prefs.provider === 'none'
+      ? 'Copy Prompt mode (Free)'
+      : `AI: ${providerMeta.label}`
 
   return (
     <Stack spacing={1.5} sx={{ height: '100%' }} data-testid="coach-view">
@@ -106,6 +114,8 @@ export default function CoachView({ onOpenAiPrefs }: { onOpenAiPrefs: () => void
         data-testid="coach-tabs"
       >
         <Tab value="macros" label={`Macros (${snapshot.recommendations.length})`} />
+        <Tab value="chat" label="Ask EQL" />
+        <Tab value="quests" label="Quest Log" />
         <Tab value="fight" label={`Fight Autopsy (${snapshot.recentFights.length})`} />
         <Tab value="farm" label="What to Farm" />
         <Tab value="alert" label="Alert Builder" />

@@ -72,6 +72,23 @@ function summarizeCharacterHeader(s: CoachSnapshot): string {
         s.worn.slice(0, 18).map((w) => `${w.slot}: ${w.name}`).join(', ')
     )
   }
+  if (s.achievements) {
+    lines.push(
+      `Achievements: ${s.achievements.completedCount}/${s.achievements.totalCount} complete` +
+        (s.achievements.unlockedClasses.length > 0
+          ? ` | Unlocked classes: ${s.achievements.unlockedClasses.join(', ')}`
+          : '')
+    )
+  }
+  if (s.questItemsHeld.length > 0) {
+    lines.push(
+      'Quest items currently held: ' +
+        s.questItemsHeld
+          .slice(0, 14)
+          .map((q) => `${q.item} (${q.quest} [${q.location}])`)
+          .join('; ')
+    )
+  }
   return lines.join('\n')
 }
 
@@ -179,6 +196,52 @@ function buildBossUserPrompt(snapshot: CoachSnapshot, req: CoachAskRequest, ask?
     .join('\n')
 }
 
+const QUEST_LOG_SYSTEM_PROMPT = [
+  'You are an EverQuest Legends (Rulers of Kunark era, 3-class multiclass server) Quest Log Planner.',
+  'Given the player character state (worn gear, held Epic/Key/Sky quest items, achievements, spell loadouts, and combat habits), generate a personalized, actionable Quest Log.',
+  'Return ONE valid JSON object inside a ```json fenced block with this exact shape:',
+  '{',
+  '  "headline": "Short title summarizing the plan",',
+  '  "quests": [',
+  '    {',
+  '      "title": "Quest or goal name",',
+  '      "category": "Turn In Soon" | "Epic / Key" | "Plane of Sky" | "Kunark Progression" | "Achievement" | "Gear Upgrade",',
+  '      "zone": "Primary zone(s)",',
+  '      "why": "One short sentence explaining why this matters for this character",',
+  '      "steps": ["Concrete step 1", "Concrete step 2", "Concrete step 3"]',
+  '    }',
+  '  ]',
+  '}',
+  'Include 4 to 7 prioritized quests, putting quests the player ALREADY holds items for or is nearly finished with FIRST.',
+  'You may add 1-2 short sentences of coaching outside the JSON block.'
+].join('\n')
+
+function buildQuestLogContext(s: CoachSnapshot): string {
+  const parts: string[] = [summarizeCharacterHeader(s)]
+  if (s.achievements?.inProgressClasses.length) {
+    parts.push(
+      'In-progress Plane of Sky class unlocks:\n' +
+        s.achievements.inProgressClasses
+          .slice(0, 8)
+          .map((c) => `- ${c.cls} (${c.done}/${c.total} done; missing: ${c.missing.slice(0, 4).join(', ')})`)
+          .join('\n')
+    )
+  }
+  if (s.achievements?.activeProgress.length) {
+    parts.push(
+      'Active achievements in progress:\n' +
+        s.achievements.activeProgress
+          .slice(0, 10)
+          .map((a) => `- [${a.category}] ${a.achievement}${a.progress ? ` (${a.progress})` : ''}`)
+          .join('\n')
+    )
+  }
+  if (s.loadouts.length > 0) {
+    parts.push('Saved spell loadouts: ' + s.loadouts.map((l) => l.name).join(', '))
+  }
+  return parts.join('\n\n')
+}
+
 export function buildCoachPrompt(snapshot: CoachSnapshot, req: CoachAskRequest): BuiltCoachPrompt {
   const ask = cleanAsk(req.question)
   if (req.task === 'alert') {
@@ -188,6 +251,26 @@ export function buildCoachPrompt(snapshot: CoachSnapshot, req: CoachAskRequest):
       `User alert request: ${ask ?? 'Warn me with voice when my charm breaks or my pet buff fades.'}`
     ].join('\n')
     return { system: ALERT_SYSTEM_PROMPT, user, fullCopyText: `${ALERT_SYSTEM_PROMPT}\n\n---\n${user}` }
+  }
+
+  if (req.task === 'quests') {
+    const focusLine = req.questFocus ? `Focus: ${req.questFocus}` : 'Focus: Balanced progression'
+    const user = [
+      buildQuestLogContext(snapshot),
+      '',
+      focusLine,
+      ask ?? 'Build my personalized EQ Legends Quest Log prioritized by what I already hold and what gives the biggest power jump.'
+    ].join('\n')
+    return { system: QUEST_LOG_SYSTEM_PROMPT, user, fullCopyText: `${QUEST_LOG_SYSTEM_PROMPT}\n\n---\n${user}` }
+  }
+
+  if (req.task === 'chat') {
+    const user = [
+      summarizeMacrosContext(snapshot, req.loadoutId),
+      '',
+      ask ?? 'Give me a quick overview of my character strengths, gaps, and what I should focus on next in Rulers of Kunark.'
+    ].join('\n')
+    return { system: EQL_BASE_RULES, user, fullCopyText: `${EQL_BASE_RULES}\n\n---\n${user}` }
   }
 
   let user: string

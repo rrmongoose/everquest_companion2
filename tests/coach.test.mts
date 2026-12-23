@@ -3,7 +3,8 @@ import assert from 'node:assert/strict'
 import {
   auditSocialLines,
   extractMacrosFromText,
-  parseAndValidateAlertJson
+  parseAndValidateAlertJson,
+  parseAndValidateQuestLogJson
 } from '../src/shared/coach/validate.ts'
 import { buildCoachPrompt } from '../src/shared/coach/prompts.ts'
 import { parseCharacterIniText } from '../src/main/coach/iniRead.ts'
@@ -63,6 +64,19 @@ describe('coach validators & parsers', () => {
       '{"name":"Bad","trigger":{"type":"raw","regex":"[unclosed"}}'
     )
     assert.equal(badRegex.ok, false)
+  })
+
+  it('parses and validates AI-authored custom Quest Log JSON blocks', () => {
+    const good = parseAndValidateQuestLogJson(
+      '```json\n{"headline":"Kunark Night Plan","quests":[{"title":"Old Sebilis Key","category":"Epic / Key","zone":"Trakanon\'s Teeth","why":"Unlocks Old Sebilis","steps":["Kill Froglok Forager","Kill Froglok Hunter","Turn in to Emperor Ganak"]}]}\n```'
+    )
+    assert.equal(good.ok, true)
+    if (good.ok) {
+      assert.equal(good.headline, 'Kunark Night Plan')
+      assert.equal(good.entries.length, 1)
+      assert.equal(good.entries[0].steps.length, 3)
+    }
+    assert.equal(parseAndValidateQuestLogJson('{"quests":[]}').ok, false)
   })
 
   it('parses [Socials] and [SpellLoadouts] read-only from character INI text', () => {
@@ -179,6 +193,16 @@ describe('coach validators & parsers', () => {
         invocationsUsed: []
       },
       recommendations: [],
+      achievements: {
+        completedCount: 120,
+        totalCount: 500,
+        unlockedClasses: ['Shadowknight', 'Shaman'],
+        inProgressClasses: [{ cls: 'Enchanter', done: 4, total: 6, missing: ['Amulet of Void'] }],
+        activeProgress: [{ category: 'Slayer: Classic', achievement: 'Gnolls', progress: '50/5000' }]
+      },
+      questItemsHeld: [
+        { item: 'Trakanon Idol', quest: 'Old Sebilis Key', kind: 'key', location: 'General1-Slot1' }
+      ],
       recentFights: [
         {
           id: 'f1',
@@ -196,8 +220,13 @@ describe('coach validators & parsers', () => {
       ]
     }
 
-    for (const task of ['macros', 'fight', 'farm', 'alert', 'boss'] as const) {
-      const built = buildCoachPrompt(snap, { task, bossName: 'Trakanon', bossZone: 'Old Sebilis' })
+    for (const task of ['chat', 'quests', 'macros', 'fight', 'farm', 'alert', 'boss'] as const) {
+      const built = buildCoachPrompt(snap, {
+        task,
+        bossName: 'Trakanon',
+        bossZone: 'Old Sebilis',
+        questFocus: 'Kunark Keys & Epics'
+      })
       assert.ok(built.system.length > 40)
       assert.ok(built.user.includes('Surgg@qeynos'))
       assert.ok(built.fullCopyText.includes(built.user))
