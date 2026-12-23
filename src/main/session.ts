@@ -61,6 +61,7 @@ import { timeSeam } from './perfAttribution'
 // returns. The whole argument — why a generation and not a queue or a mutex — is in that file.
 import { beginSwitch, type SwitchTurn } from './switchController'
 import { sendToMain } from './windows'
+import { startLiveLogTail, stopLiveLogTail } from './liveLogTail'
 import type { CharacterRef, EqConfig } from '../shared/types'
 
 let character: CharacterRef | null = null
@@ -191,6 +192,7 @@ export async function applyEqDirChange(): Promise<EqConfig> {
     if (!turn.owns()) return config
     // Nothing is attached, so there is no "our log went quiet" to ask about (JOS-432).
     stopWatchingForQuietSwitch()
+    stopLiveLogTail()
     inventoryWatch?.close()
     inventoryWatch = null
     achievementsWatch?.close()
@@ -409,6 +411,7 @@ export async function tailCharacter(ref: CharacterRef): Promise<boolean> {
   // that its feeder is now the engine's cursors rather than this process's tail lines
   // (`dataServer/serveDeltas.ts noteTailLine`).
   watchForQuietSwitch(ref)
+  startLiveLogTail(ref.logPath)
 
   // READ THE DUMP, THEN FOLLOW IT (JOS-253) — the same two-step the log itself gets. The watcher is
   // armed with `ignoreInitial: true` (outputs/watch.ts) and a file rewritten while the app was
@@ -632,6 +635,7 @@ export function stopSession(): void {
   achievementsWatch?.close()
   stopWatchingForFirstLog()
   stopWatchingForQuietSwitch()
+  stopLiveLogTail()
 }
 
 // `logTailIo` IS GONE (JOS-499). It printed what the live tail's file I/O cost — reopens, reads

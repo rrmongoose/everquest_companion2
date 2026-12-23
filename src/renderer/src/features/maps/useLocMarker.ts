@@ -1,8 +1,9 @@
 // THE REACT HALF of the typed-/loc marker (JOS-98) — the state, the persistence effect, and the
 // live `/loc` log listener + 3D breadcrumb trail.
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ZoneShort } from '@shared/maps'
+import { zoneShortName } from '@shared/zones'
 import { JUMP_ZOOM } from './MapBody'
 import { mapFromLoc, type EqLoc } from './mapGeometry'
 import { parseLiveLocLogLine } from './map3dMath'
@@ -71,14 +72,27 @@ export function useLocMarker(zone: ZoneShort | null, vp: MapViewport): LocMarker
     [zone, goTo]
   )
 
+  const placeRef = useRef(place)
+  placeRef.current = place
+
   // Live `/loc` watcher: if EQ writes `Your Location is <ns>, <ew>, <z>` to the log, auto-ping!
   useEffect(() => {
     if (zone == null) return
     return window.eq.onLine((line) => {
       const parsed = parseLiveLocLogLine(line.raw)
-      if (parsed) place(parsed)
+      if (parsed) placeRef.current(parsed)
     })
-  }, [zone, place])
+  }, [zone])
+
+  // Seed from the most recent `/loc` already written in the active zone's log before Maps opened.
+  useEffect(() => {
+    if (zone == null) return
+    void window.eq.mapsLatestLoc().then((latest) => {
+      if (!latest) return
+      if (latest.rawZone && zoneShortName(latest.rawZone) !== zone) return
+      placeRef.current({ ns: latest.ns, ew: latest.ew, z: latest.z })
+    })
+  }, [zone])
 
   const show = useCallback(() => {
     if (marker != null) {
