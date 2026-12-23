@@ -362,8 +362,8 @@ export const ZONES: readonly ZoneEntry[] = [
   { short: 'burningwood', name: 'The Burning Wood', aliases: ['Burning Woods'], era: 'kunark' }, // in default set
   { short: 'cabeast', name: 'Cabilis East', aliases: ['East Cabilis'], era: 'kunark' }, // in default set
   { short: 'cabwest', name: 'Cabilis West', aliases: ['West Cabilis'], era: 'kunark' }, // in default set
-  { short: 'chardok', name: 'Chardok', era: 'kunark' },
-  { short: 'charasis', name: 'Howling Stones', era: 'kunark' },
+  { short: 'chardok', name: 'Chardok', aliases: ['The Halls of Betrayal', 'Chardok, Halls of Betrayal'], era: 'kunark' },
+  { short: 'charasis', name: 'Howling Stones', aliases: ['Charasis'], era: 'kunark' },
   { short: 'citymist', name: 'City of Mist', era: 'kunark' },
   // Catalog says `Crypt of Dalnir` (26 rows) and a bare `Dalnir` (3 rows, the Diseased Wolf line);
   // the short form reaches the zone's own name through no fold, so it is stated here.
@@ -385,7 +385,13 @@ export const ZONES: readonly ZoneEntry[] = [
   { short: 'lakeofillomen', name: 'Lake of Ill Omen', era: 'kunark' },
   { short: 'nurga', name: 'Mines of Nurga', era: 'kunark' },
   { short: 'overthere', name: 'The Overthere', era: 'kunark' }, // in default set
-  { short: 'sebilis', name: 'Old Sebilis', era: 'kunark' },
+  {
+    short: 'sebilis',
+    name: 'The Ruins of Sebilis',
+    aliases: ['Old Sebilis'],
+    mobCatalogNames: ['Old Sebilis'],
+    era: 'kunark'
+  },
   { short: 'skyfire', name: 'Skyfire Mountains', era: 'kunark' },
   { short: 'swampofnohope', name: 'The Swamp of No Hope', era: 'kunark' }, // in default set
   { short: 'timorous', name: 'Timorous Deep', era: 'kunark' }, // in default set

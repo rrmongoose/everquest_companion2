@@ -260,6 +260,12 @@ test('aliases resolve to the same stem as the canonical name', () => {
   assert.equal(zoneShortName('East Karana'), 'eastkarana')
   assert.equal(zoneShortName('West Karana'), 'qey2hh1')
   assert.equal(zoneShortName('Crushbone'), 'crushbone')
+  assert.equal(zoneShortName('The Ruins of Sebilis'), 'sebilis')
+  assert.equal(zoneShortName('The Ruins of Sebilis 4 (Refined)'), 'sebilis')
+  assert.equal(zoneShortName('The Ruins of Sebilis - Solo 2 (Adaptive)'), 'sebilis')
+  assert.equal(zoneShortName('Old Sebilis'), 'sebilis')
+  assert.equal(zoneShortName('Charasis'), 'charasis')
+  assert.equal(zoneShortName('The Halls of Betrayal'), 'chardok')
   // The two Guk files are DIFFERENT zones, and the log names them apart — so they must never
   // collapse onto one stem.
   assert.notEqual(zoneShortName('The City of Guk'), zoneShortName('The Ruins of Old Guk'))
@@ -287,6 +293,7 @@ test('catalogZonesFor returns the catalog spellings the fold cannot reach', () =
   // stem per eqlwiki's own zone table.
   assert.ok(catalogZonesFor('The Lair of the Splitpaw').includes('Splitpaw Lair'))
   assert.deepEqual(catalogZonesFor('The Ruins of Old Paineel'), ['The Hole'])
+  assert.deepEqual(catalogZonesFor('The Ruins of Sebilis 4 (Refined)'), ['Old Sebilis'])
 })
 
 test('catalogZonesFor is empty when there is nothing to add, and never leaks the table', () => {
