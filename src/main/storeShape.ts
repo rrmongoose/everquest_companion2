@@ -21,6 +21,7 @@ import type { BuffAllowPrefs } from '../shared/buffAllow'
 import type { RespawnPrefs } from '../shared/respawn'
 import type { SoundPackPrefs } from '../shared/soundPacks'
 import type { WindowBounds } from './store'
+import type { StoredCoachPrefs } from './coach/store'
 
 /**
  * One character's tail position at the last clean shutdown (JOS-57 scope addition). `at` is a wall
@@ -294,4 +295,6 @@ export interface StoreShape {
    * importing a friend's answer to that is not a setting anyone wanted.
    */
   uiScale?: number
+  /** Optional AI Coach provider settings (API key encrypted via safeStorage). */
+  coach?: StoredCoachPrefs
 }

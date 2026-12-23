@@ -1039,6 +1039,13 @@ export const IPC = {
   // re-fire, no stacking and no re-show, so the renderer needs no rate limiting of its own.
   onLogSwitchNudge: 'log:switchNudge',
 
+  // ---- AI Coach & Macro Playbook ----
+  coachAnalyze: 'coach:analyze',
+  coachGetPrefs: 'coach:getPrefs',
+  coachSetPrefs: 'coach:setPrefs',
+  coachAsk: 'coach:ask',
+  coachTest: 'coach:test',
+
   // ---- error harness (renderer -> main, fire-and-forget) ----
   // window.onerror / onunhandledrejection / React ErrorBoundary report here so
   // renderer crashes land in errors.log + dev stdout and never leave a blank window.

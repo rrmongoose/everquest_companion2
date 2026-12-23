@@ -26,6 +26,7 @@ import { useAppRouting, usePrefsRouting, type AppRouting, type PrefsRouting } fr
 import { useBackFallback } from './appBack'
 import PoskyView from './features/posky/PoskyView'
 import EpicsView from './features/epics/EpicsView'
+import CoachView from './features/coach/CoachView'
 import LootView from './features/loot/LootView'
 import LevelingView from './features/leveling/LevelingView'
 import PlannerView from './features/planner/PlannerView'
@@ -169,6 +170,18 @@ function PlainView({
   )
 }
 
+function CoachBranch({
+  view,
+  viewKey,
+  onOpenAiPrefs
+}: {
+  view: View
+  viewKey: string
+  onOpenAiPrefs: () => void
+}): JSX.Element | null {
+  return view === 'coach' ? <CoachView key={viewKey} onOpenAiPrefs={onOpenAiPrefs} /> : null
+}
+
 /** Which feature view is on screen. Preferences renders even with zero characters — it's how
  *  a user fixes the install path, so the fresh-machine empty state must never hide it. */
 function ViewContent({
@@ -201,6 +214,7 @@ function ViewContent({
   const { openSection } = prefs
   const onOpenVoicePrefs = useCallback(() => openSection('voice'), [openSection])
   const onOpenOverlayPrefs = useCallback(() => openSection('overlays'), [openSection])
+  const onOpenCoachPrefs = useCallback(() => openSection('coach'), [openSection])
   if (view === 'preferences') {
     return (
       <PreferencesView key={prefs.section ?? 'prefs'} onSendFeedback={onSendFeedback} section={prefs.section} />
@@ -259,6 +273,7 @@ function ViewContent({
       {view === 'epics' && (
         <EpicsView key={viewKey} onOpenMob={routing.openMob} onOpenLoot={routing.openLoot} />
       )}
+      <CoachBranch view={view} viewKey={viewKey} onOpenAiPrefs={onOpenCoachPrefs} />
       {view === 'overview' && (
         <OverviewView
           key={viewKey}

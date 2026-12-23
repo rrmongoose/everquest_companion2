@@ -133,6 +133,7 @@ import { whatsNewSection } from '../whatsnew/WhatsNewPanel'
 // Same arrangement again (JOS-198): the credit for the bundled wiki art names its own section
 // beside the card that renders it. See ./ThanksSetting.tsx for why it is a section at all.
 import { thanksSection } from './ThanksSetting'
+import { coachSection } from './CoachSetting'
 // The section CARD and the arrival pulse live together in their own file — same ceiling, same
 // answer as PerfSetting's descriptor: split, don't widen the threshold.
 import PrefSectionBlock, { FILL_COLUMN_SX, FILL_ROOT_SX, FILL_ROW_SX, paneFills, useLandedSection } from './PrefSectionBlock'
@@ -391,6 +392,7 @@ function buildSections({ version, status, onSendFeedback, onWhatsNew }: SectionI
     // standing when they wonder what it changed (JOS-73).
     whatsNewSection(),
     analyticsSection(),
+    coachSection(),
     perfSection(),
     {
       id: 'feedback',

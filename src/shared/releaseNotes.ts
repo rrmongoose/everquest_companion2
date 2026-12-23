@@ -136,6 +136,20 @@ export interface ReleaseNote {
  */
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    version: '2.2.0',
+    date: '2026-12-23',
+    entries: [
+      {
+        kind: 'new',
+        text: 'Added the Coach tab with a local Macro Playbook that audits your existing EQ socials for bugs, builds 1-click buff chains from your saved spell loadouts, detects worn clickies, and suggests One-Key Multi-Bind layouts from your combat log.'
+      },
+      {
+        kind: 'new',
+        text: 'Added Fight Autopsy, What to Farm Next, Boss Prep Briefs, and a plain-English AI Alert Builder that validates and saves alerts in one click. Works free via Copy Prompt for ChatGPT, Claude, or Gemini, or in-app with local Ollama or your own API key.'
+      }
+    ]
+  },
+  {
     version: '2.1.0',
     date: '2026-12-23',
     entries: [

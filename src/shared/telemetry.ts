@@ -93,6 +93,7 @@ export const TELEMETRY_VIEWS = [
   'bosses',
   'posky',
   'epics',
+  'coach',
   'alerts',
   'leveling',
   'loot',

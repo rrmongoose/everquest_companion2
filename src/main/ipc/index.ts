@@ -21,6 +21,7 @@ import { registerRespawnIpc } from './respawn'
 import { registerCharacterIpc } from './character'
 import { registerCharacterSheetIpc } from './characterSheet'
 import { registerClipboardIpc } from './clipboard'
+import { registerCoachIpc } from './coach'
 import { registerComboIpc } from './combo'
 import { registerDevIpc } from './dev'
 import { registerFeedbackIpc } from './feedback'
@@ -97,6 +98,7 @@ export function registerIpc(): void {
   registerConCardIpc()
   registerTrayIpc()
   registerClipboardIpc()
+  registerCoachIpc()
   registerFeedbackIpc()
   registerTelemetryIpc()
   registerPerfIpc()
