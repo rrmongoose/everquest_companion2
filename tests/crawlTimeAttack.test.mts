@@ -20,8 +20,8 @@ import {
 } from '../src/renderer/src/features/maps/crawlTimeAttack'
 
 describe('Time Attack formatting & /way command', () => {
-  it('formats /way in NS EW Z order matching EQ Legends /loc', () => {
-    assert.equal(formatWayCommand({ ns: 120.4, ew: -45.7, z: 10.2 }), '/way 120 -46 10')
+  it('formats /way in NS, EW, Z order with commas matching EQ Legends /loc', () => {
+    assert.equal(formatWayCommand({ ns: 120.4, ew: -45.7, z: 10.2 }), '/way 120, -46, 10')
     assert.equal(formatRunClock(65_400), '1:05.4')
     assert.equal(formatRunClock(3_661_200), '1:01:01.2')
     assert.equal(formatSplitDelta(-14_200), '-0:14.2')

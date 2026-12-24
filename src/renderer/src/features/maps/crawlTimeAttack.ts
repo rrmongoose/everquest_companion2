@@ -68,9 +68,9 @@ export interface ZoneTimeAttackData {
 
 export const EMPTY_ZONE_TA: ZoneTimeAttackData = { route: [], runs: [] }
 
-/** Format the EQ Legends `/way` command matching `/loc` (`NS EW Z`) order. */
+/** Format the EQ Legends `/way` command with commas matching `/loc` (`NS, EW, Z`) order. */
 export function formatWayCommand(loc: { ns: number; ew: number; z: number }): string {
-  return `/way ${String(Math.round(loc.ns))} ${String(Math.round(loc.ew))} ${String(Math.round(loc.z))}`
+  return `/way ${String(Math.round(loc.ns))}, ${String(Math.round(loc.ew))}, ${String(Math.round(loc.z))}`
 }
 
 /** Format a run timer as `M:SS.d` (or `H:MM:SS.d`). */
