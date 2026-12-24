@@ -7,15 +7,50 @@ import {
   computeMobSpawnPct,
   formatRunClock,
   formatSplitDelta,
+  formatWayCommand,
   type CrawlRouteMob,
   type CrawlSplit
 } from '../features/maps/crawlTimeAttack'
 import type { CrawlTimeAttackHandle } from '../features/maps/useCrawlTimeAttack'
+import type { OverlayHeaderSelect } from './OverlayHeader'
 
 export interface Map3DTimeAttackBarProps {
   ta: CrawlTimeAttackHandle
   locked: boolean
   noDrag: CSSProperties
+}
+
+/** Build the locked-compatible OverlayHeader target dropdown for instant `/way` clipboard copy. */
+export function buildTargetCopySelect(
+  ta: CrawlTimeAttackHandle,
+  onCopied: (mobName: string) => void
+): OverlayHeaderSelect | undefined {
+  if (ta.data.route.length === 0) return undefined
+  const active = ta.isActiveHere ? ta.active : null
+  const killed = new Set(active?.killedIds ?? [])
+  const skipped = new Set(active?.skippedIds ?? [])
+  return {
+    accent: '#22d3ee',
+    value: ta.nextTarget?.id ?? ta.data.route[0].id,
+    rows: ta.data.route.map((mob, idx) => {
+      const tag = killed.has(mob.id) ? ' [OK]' : skipped.has(mob.id) ? ' [SKIP]' : ''
+      const pct = computeMobSpawnPct(mob, ta.data.runs.length)
+      const pctText = pct !== null ? `${String(pct)}% (${String(mob.timedKills)}/${String(ta.data.runs.length)})` : 'Click to copy /way'
+      return {
+        value: mob.id,
+        label: `#${String(idx + 1)} ${mob.name}${tag}`,
+        rate: formatWayCommand(mob),
+        timing: pctText,
+        live: ta.nextTarget?.id === mob.id
+      }
+    }),
+    onChange: (mobId) => {
+      const mob = ta.data.route.find((m) => m.id === mobId)
+      if (!mob) return
+      ta.copyWay(mob)
+      onCopied(mob.name)
+    }
+  }
 }
 
 function miniBtn(accent?: string): CSSProperties {
@@ -62,7 +97,7 @@ function OverlayRowActions({
     <>
       <button
         type="button"
-        title="Copy EQ Legends /way command to clipboard"
+        aria-label={`Copy /way for ${mob.name}`}
         style={miniBtn(copied ? '#4ade80' : '#22d3ee')}
         onClick={() => onCopy(mob)}
       >
@@ -120,7 +155,6 @@ function OverlayRouteRow({
   idx,
   totalRuns,
   ta,
-  locked,
   copiedId,
   onCopy
 }: {
@@ -128,7 +162,6 @@ function OverlayRouteRow({
   idx: number
   totalRuns: number
   ta: CrawlTimeAttackHandle
-  locked: boolean
   copiedId: string | null
   onCopy: (mob: CrawlRouteMob) => void
 }): JSX.Element {
@@ -182,7 +215,7 @@ function OverlayRouteRow({
         </span>
       )}
       {st.split && <OverlaySplitText split={st.split} />}
-      {!locked && !st.split && (
+      {!st.split && (
         <OverlayRowActions mob={mob} ta={ta} skipped={st.skipped} copied={copiedId === mob.id} onCopy={onCopy} />
       )}
     </div>
@@ -192,7 +225,7 @@ function OverlayRouteRow({
 function formatOverlayClock(ta: CrawlTimeAttackHandle): string {
   if (ta.isActiveHere && ta.active?.status === 'running') return `LIVE ${formatRunClock(ta.elapsedMs)}`
   if (ta.isActiveHere && ta.active?.status === 'armed') return 'ARMED (first hit)'
-  return `Route (${String(ta.data.route.length)})`
+  return `Targets (${String(ta.data.route.length)})`
 }
 
 export default function Map3DTimeAttackBar(p: Map3DTimeAttackBarProps): JSX.Element {
@@ -229,6 +262,18 @@ export default function Map3DTimeAttackBar(p: Map3DTimeAttackBarProps): JSX.Elem
           </span>
         )}
         <span style={{ flex: 1 }} />
+        {ta.nextTarget && (
+          <button
+            type="button"
+            aria-label={`Copy next /way for ${ta.nextTarget.name}`}
+            style={miniBtn(copiedId === ta.nextTarget.id ? '#4ade80' : '#22d3ee')}
+            onClick={() => {
+              if (ta.nextTarget) handleCopy(ta.nextTarget)
+            }}
+          >
+            {copiedId === ta.nextTarget.id ? 'Copied!' : 'Copy Next /way'}
+          </button>
+        )}
         {!locked && (
           <button
             type="button"
@@ -253,7 +298,6 @@ export default function Map3DTimeAttackBar(p: Map3DTimeAttackBarProps): JSX.Elem
               idx={idx}
               totalRuns={ta.data.runs.length}
               ta={ta}
-              locked={locked}
               copiedId={copiedId}
               onCopy={handleCopy}
             />

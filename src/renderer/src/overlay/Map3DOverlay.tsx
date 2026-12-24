@@ -21,7 +21,7 @@ import {
 } from '../features/maps/map3dWebgl'
 import Map3DOverlayControls from './Map3DOverlayControls'
 import Map3DOverlayViewport from './Map3DOverlayViewport'
-import Map3DTimeAttackBar from './Map3DTimeAttackBar'
+import Map3DTimeAttackBar, { buildTargetCopySelect } from './Map3DTimeAttackBar'
 import { OverlayHeader } from './OverlayHeader'
 import { useMap3DOverlayData, type Map3DOverlayData } from './useMap3DOverlayData'
 import { useOverlayChrome } from './useOverlayChrome'
@@ -257,7 +257,12 @@ function useOverlayRenderer(
   return { glCanvasRef, overlayCanvasRef, camRef, exploredPct, paintFrame }
 }
 
-function buildOverlayTail(data: Map3DOverlayData, exploredPct: number): string | undefined {
+function buildOverlayTail(
+  data: Map3DOverlayData,
+  exploredPct: number,
+  copiedLabel: string | null
+): string | undefined {
+  if (copiedLabel) return `Copied /way: ${copiedLabel}`
   const parts: string[] = []
   if (data.prefs.crawlMode) parts.push('CRAWL')
   if (data.prefs.fogEnabled) parts.push(`${String(exploredPct)}%`)
@@ -265,38 +270,69 @@ function buildOverlayTail(data: Map3DOverlayData, exploredPct: number): string |
   return parts.length > 0 ? parts.join(' · ') : undefined
 }
 
+function buildNextTargetAction(
+  ta: Map3DOverlayData['timeAttack'],
+  flashCopied: (name: string) => void
+): { label: string; glyph: string; onClick: () => void } | undefined {
+  const mob = ta.nextTarget
+  if (!mob) return undefined
+  return {
+    label: `Copy /way for ${mob.name}`,
+    glyph: '⌖',
+    onClick: () => {
+      ta.copyWay(mob)
+      flashCopied(mob.name)
+    }
+  }
+}
+
+function useOverlayCamActions(
+  data: Map3DOverlayData,
+  camRef: React.MutableRefObject<Camera3D | null>,
+  paintFrame: () => void
+): { onCenterOnMe: () => void; onToggleFollow: () => void; onResetNorth: () => void; onFit: () => void } {
+  const focusLoc = (): void => {
+    if (!camRef.current || !data.locMarker || !data.mapData) return
+    camRef.current = focusCamera3D(camRef.current, mapFromLoc(data.locMarker), data.mapData.bounds)
+    paintFrame()
+  }
+  return {
+    onCenterOnMe: () => { data.patchPrefs({ followLoc: true }); focusLoc() },
+    onToggleFollow: () => {
+      const next = !data.prefs.followLoc
+      data.patchPrefs({ followLoc: next })
+      if (next) focusLoc()
+    },
+    onResetNorth: () => {
+      if (!camRef.current) return
+      camRef.current = { ...camRef.current, yaw: 0, pitch: 0.78 }; paintFrame()
+    },
+    onFit: () => {
+      if (!data.mapData) return
+      data.patchPrefs({ followLoc: false }); camRef.current = fitCamera3D(data.mapData.bounds); paintFrame()
+    }
+  }
+}
+
 export default function Map3DOverlay(): JSX.Element {
   const data = useMap3DOverlayData()
   const { locked, bgAlpha, hovering, patch, toggleLock, capture, dragRegion, noDrag } =
     useOverlayChrome()
-  const [showRouteBar, setShowRouteBar] = useState(false)
-  const followLoc = data.prefs.followLoc
+  const [routeHidden, setRouteHidden] = useState(false)
+  const [copiedLabel, setCopiedLabel] = useState<string | null>(null)
   const hostRef = useRef<HTMLDivElement>(null)
   const size = useContainerSize(hostRef)
   const { glCanvasRef, overlayCanvasRef, camRef, exploredPct, paintFrame } = useOverlayRenderer(
     data,
-    followLoc,
+    data.prefs.followLoc,
     size
   )
-
-  const onCenterOnMe = (): void => {
-    data.patchPrefs({ followLoc: true })
-    if (camRef.current && data.locMarker && data.mapData) {
-      camRef.current = focusCamera3D(camRef.current, mapFromLoc(data.locMarker), data.mapData.bounds)
-      paintFrame()
-    }
+  const camActions = useOverlayCamActions(data, camRef, paintFrame)
+  const flashCopied = (mobName: string): void => {
+    setCopiedLabel(mobName)
+    setTimeout(() => setCopiedLabel((cur) => (cur === mobName ? null : cur)), 1500)
   }
-
-  const onToggleFollow = (): void => {
-    const next = !followLoc
-    data.patchPrefs({ followLoc: next })
-    if (next && camRef.current && data.locMarker && data.mapData) {
-      camRef.current = focusCamera3D(camRef.current, mapFromLoc(data.locMarker), data.mapData.bounds)
-      paintFrame()
-    }
-  }
-
-  const routeVisible = showRouteBar || data.timeAttack.isActiveHere
+  const routeVisible = !routeHidden && (data.timeAttack.data.route.length > 0 || data.timeAttack.isActiveHere)
 
   return (
     <div
@@ -313,8 +349,11 @@ export default function Map3DOverlay(): JSX.Element {
         tag="3D"
         title={data.zoneTitle}
         titleColor={ACCENT}
-        tail={buildOverlayTail(data, exploredPct)}
+        tail={buildOverlayTail(data, exploredPct, copiedLabel)}
+        tailColor={copiedLabel ? '#4ade80' : undefined}
         iconAccentBg={ACCENT_BG}
+        select={buildTargetCopySelect(data.timeAttack, flashCopied)}
+        action={buildNextTargetAction(data.timeAttack, flashCopied)}
         chrome={{ locked, hovering, dragRegion, noDrag, toggleLock, capture }}
       />
       <Map3DOverlayViewport
@@ -343,16 +382,10 @@ export default function Map3DOverlay(): JSX.Element {
           noDrag={noDrag}
           onPatchPrefs={data.patchPrefs}
           onToggleCrawlMode={() => data.setCrawlMode(!data.prefs.crawlMode)}
-          onToggleFollow={onToggleFollow}
-          onCenterOnMe={onCenterOnMe}
-          onResetNorth={() => {
-            if (!camRef.current) return
-            camRef.current = { ...camRef.current, yaw: 0, pitch: 0.78 }; paintFrame()
-          }}
-          onFit={() => {
-            if (!data.mapData) return
-            data.patchPrefs({ followLoc: false }); camRef.current = fitCamera3D(data.mapData.bounds); paintFrame()
-          }}
+          onToggleFollow={camActions.onToggleFollow}
+          onCenterOnMe={camActions.onCenterOnMe}
+          onResetNorth={camActions.onResetNorth}
+          onFit={camActions.onFit}
           onClearTrail={data.clearTrail}
           onResetFog={data.resetFog}
           killMarksCount={data.killMarks.length}
@@ -361,7 +394,7 @@ export default function Map3DOverlay(): JSX.Element {
           onClearAllKills={data.clearAllKills}
           routeBarOpen={routeVisible}
           routeCount={data.timeAttack.data.route.length}
-          onToggleRouteBar={() => setShowRouteBar((v) => !v)}
+          onToggleRouteBar={() => setRouteHidden((v) => !v)}
         />
       )}
     </div>
