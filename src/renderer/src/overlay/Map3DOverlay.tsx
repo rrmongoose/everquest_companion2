@@ -62,9 +62,25 @@ interface PaintArgs {
   size: { w: number; h: number }
 }
 
+function clearOverlayCanvases(
+  ctx: WebGl3DContext | null,
+  ovCanvas: HTMLCanvasElement | null,
+  sz: { w: number; h: number }
+): void {
+  if (ctx) {
+    ctx.gl.clearColor(0, 0, 0, 0)
+    ctx.gl.clear(ctx.gl.COLOR_BUFFER_BIT | ctx.gl.DEPTH_BUFFER_BIT)
+  }
+  const octx = ovCanvas?.getContext('2d')
+  if (octx) octx.clearRect(0, 0, sz.w, sz.h)
+}
+
 function paintOverlayFrame(a: PaintArgs): void {
   const { ctx, glCanvas, ovCanvas, cam, data: d, followLoc, size: sz } = a
-  if (!ctx || !glCanvas || !ovCanvas || !d.mapData || !cam) return
+  if (!ctx || !glCanvas || !ovCanvas || !d.mapData || !cam) {
+    clearOverlayCanvases(ctx, ovCanvas, sz)
+    return
+  }
 
   if (followLoc && d.locMarker) glideCameraTowardLoc(cam, d.locMarker)
 
@@ -211,9 +227,11 @@ function useOverlayRenderer(
   }, [])
 
   useEffect(() => {
-    paintFrame()
-    if (!data.locMarker) return
     let raf = 0
+    if (!data.locMarker) {
+      raf = requestAnimationFrame(() => paintFrame())
+      return () => cancelAnimationFrame(raf)
+    }
     const tick = (): void => {
       paintFrame()
       raf = requestAnimationFrame(tick)
@@ -278,17 +296,11 @@ export default function Map3DOverlay(): JSX.Element {
     <div
       data-testid="map3d-overlay"
       style={{
-        width: '100%',
-        height: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-        fontFamily: 'Inter, "Segoe UI", Roboto, system-ui, sans-serif',
-        color: '#f2f2f2',
+        width: '100%', height: '100%', display: 'flex', flexDirection: 'column',
+        fontFamily: 'Inter, "Segoe UI", Roboto, system-ui, sans-serif', color: '#f2f2f2',
         background: `rgba(10, 14, 22, ${bgAlpha})`,
         border: locked ? '1px solid rgba(255,255,255,0.05)' : `1px solid ${ACCENT}66`,
-        borderRadius: 8,
-        boxSizing: 'border-box',
-        overflow: 'hidden'
+        borderRadius: 8, boxSizing: 'border-box', overflow: 'hidden'
       }}
     >
       <OverlayHeader
@@ -313,6 +325,9 @@ export default function Map3DOverlay(): JSX.Element {
       {!locked && (
         <Map3DOverlayControls
           prefs={data.prefs}
+          manualZone={data.manualZone}
+          availableZones={data.availableZones}
+          onSelectZone={data.setManualZone}
           hasLoc={data.locMarker !== null}
           trailCount={data.locTrail.length}
           exploredPct={exploredPct}
@@ -324,15 +339,17 @@ export default function Map3DOverlay(): JSX.Element {
           onToggleFollow={onToggleFollow}
           onCenterOnMe={onCenterOnMe}
           onResetNorth={() => {
-            if (!camRef.current) return
-            camRef.current = { ...camRef.current, yaw: 0, pitch: 0.78 }
-            paintFrame()
+            if (camRef.current) {
+              camRef.current = { ...camRef.current, yaw: 0, pitch: 0.78 }
+              paintFrame()
+            }
           }}
           onFit={() => {
-            if (!data.mapData) return
-            data.patchPrefs({ followLoc: false })
-            camRef.current = fitCamera3D(data.mapData.bounds)
-            paintFrame()
+            if (data.mapData) {
+              data.patchPrefs({ followLoc: false })
+              camRef.current = fitCamera3D(data.mapData.bounds)
+              paintFrame()
+            }
           }}
           onClearTrail={data.clearTrail}
           onResetFog={data.resetFog}

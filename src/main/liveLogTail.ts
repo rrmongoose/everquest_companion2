@@ -94,10 +94,13 @@ export function stopLiveLogTail(): void {
 }
 
 export interface LatestZoneLoc {
+  hasLoc: boolean
   ns: number
   ew: number
   z: number
   rawZone: string | null
+  prevRawZone: string | null
+  whoZoneShort: string | null
   inDungeonCrawl: boolean
 }
 
@@ -106,6 +109,20 @@ const INSTANCE_AVAIL_RE = /^.+?\s+is now available to you\./i
 const SOLO_GROUP_RE = /\s-\s*(?:Solo|Group)\b/i
 const REMOVED_FROM_RE = /\bhas been removed from\s+.+?\./i
 const TIER_SUFFIX_RE = /\s+\d+\s*\([^)]+\)\s*$/
+const WHO_ZONE_SHORT_RE = /\bZONE:\s+.+?\(([a-z0-9_]+)\)\s*$/i
+
+function parseWhoShort(line: string): string | null {
+  const m = WHO_ZONE_SHORT_RE.exec(line)
+  return m ? m[1].trim().toLowerCase() : null
+}
+
+function findPreviousZone(lines: readonly string[], beforeIdx: number): string | null {
+  for (let i = beforeIdx - 1; i >= 0; i--) {
+    const z = parseEnteredZone(lines[i])
+    if (z) return z
+  }
+  return null
+}
 
 function detectCrawlForEntry(lines: readonly string[], enteredIdx: number, rawZone: string): boolean {
   if (SOLO_GROUP_RE.test(rawZone) || !TIER_SUFFIX_RE.test(rawZone)) return false
@@ -156,6 +173,25 @@ function readTailChunk(logPath: string): string | null {
   }
 }
 
+function makeLatestZoneLoc(opts: {
+  loc: { ns: number; ew: number; z: number } | null
+  rawZone: string | null
+  prevRawZone: string | null
+  whoZoneShort: string | null
+  inDungeonCrawl: boolean
+}): LatestZoneLoc {
+  return {
+    hasLoc: opts.loc !== null,
+    ns: opts.loc?.ns ?? 0,
+    ew: opts.loc?.ew ?? 0,
+    z: opts.loc?.z ?? 0,
+    rawZone: opts.rawZone,
+    prevRawZone: opts.prevRawZone,
+    whoZoneShort: opts.whoZoneShort,
+    inDungeonCrawl: opts.inDungeonCrawl
+  }
+}
+
 /**
  * Scan backwards from EOF for the latest `Your Location is ...` line in the
  * character's CURRENT zone (stops at the most recent `You have entered ...` line).
@@ -166,16 +202,24 @@ export function readLatestLocInCurrentZone(logPath: string | undefined): LatestZ
     const text = readTailChunk(logPath)
     if (!text) return null
     const lines = text.split(/\r?\n/)
-    let foundLoc: { ns: number; ew: number; z: number } | null = null
+    let loc: { ns: number; ew: number; z: number } | null = null
+    let whoZoneShort: string | null = null
     for (let i = lines.length - 1; i >= 0; i--) {
-      foundLoc ??= parseLocMatch(lines[i])
+      loc ??= parseLocMatch(lines[i])
+      whoZoneShort ??= parseWhoShort(lines[i])
       const entered = parseEnteredZone(lines[i])
       if (entered) {
-        const inDungeonCrawl = detectCrawlForEntry(lines, i, entered)
-        return foundLoc ? { ...foundLoc, rawZone: entered, inDungeonCrawl } : null
+        return makeLatestZoneLoc({
+          loc,
+          rawZone: entered,
+          prevRawZone: findPreviousZone(lines, i),
+          whoZoneShort,
+          inDungeonCrawl: detectCrawlForEntry(lines, i, entered)
+        })
       }
     }
-    return foundLoc ? { ...foundLoc, rawZone: null, inDungeonCrawl: false } : null
+    if (!loc && !whoZoneShort) return null
+    return makeLatestZoneLoc({ loc, rawZone: null, prevRawZone: null, whoZoneShort, inDungeonCrawl: false })
   } catch {
     return null
   }

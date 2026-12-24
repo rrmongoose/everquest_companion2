@@ -3,7 +3,7 @@
 // trail hook for the floating 3D Map Overlay.
 // ============================================================================
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { MapData, ZoneShort } from '@shared/maps'
 import type { CharacterSnap } from '@shared/types'
 import { zoneShortName } from '@shared/zones'
@@ -12,6 +12,12 @@ import { parseLiveLocLogLine } from '../features/maps/map3dMath'
 import { applyCrawlModePreset, loadMap3DPrefs, saveMap3DPrefs, type Map3DPrefs } from '../features/maps/map3dPrefs'
 import type { ExploredNode } from '../features/maps/mapCrawl'
 import type { KillMark } from '../features/maps/mapKillMarks'
+import {
+  formatZoneOptionLabel,
+  parseWhoZoneShort,
+  resolveZoneShort,
+  sortZoneOptions
+} from '../features/maps/mapZoneResolve'
 import { useAutoCrawl } from '../features/maps/useAutoCrawl'
 import { useZoneFog } from '../features/maps/useZoneFog'
 import { useZoneKillMarks } from '../features/maps/useZoneKillMarks'
@@ -45,6 +51,9 @@ function parseZoneEntered(raw: string): string | null {
 export interface Map3DOverlayData {
   zoneShort: ZoneShort | null
   zoneTitle: string
+  manualZone: ZoneShort | null
+  availableZones: readonly ZoneShort[]
+  setManualZone: (zone: ZoneShort | null) => void
   mapData: MapData | null
   loadError: string | null
   locMarker: EqLoc | null
@@ -89,6 +98,23 @@ function useOverlayMap3DPrefs(): {
   return { prefs, patchPrefs, setCrawlMode }
 }
 
+function useAvailableOverlayZones(): readonly ZoneShort[] {
+  const [zones, setZones] = useState<ZoneShort[]>([])
+  useEffect(() => {
+    let alive = true
+    void window.eqOverlay
+      .mapsListZones()
+      .then((list) => {
+        if (alive) setZones(sortZoneOptions(list))
+      })
+      .catch(() => undefined)
+    return () => {
+      alive = false
+    }
+  }, [])
+  return zones
+}
+
 function useZoneMapGeometry(
   zoneShort: ZoneShort | null,
   rawZone: string | undefined
@@ -99,7 +125,7 @@ function useZoneMapGeometry(
     let alive = true
     if (!zoneShort) {
       setMapData(null)
-      setLoadError(rawZone ? `No map file for ${rawZone}` : null)
+      setLoadError(rawZone ? `No map file for ${rawZone} (pick a map below or run /who)` : null)
       return () => {
         alive = false
       }
@@ -122,22 +148,144 @@ function useZoneMapGeometry(
   return { mapData, loadError }
 }
 
-export function useMap3DOverlayData(): Map3DOverlayData {
-  const charSnap = useOverlayModule<CharacterSnap>('character', EMPTY_CHAR)
+interface ZoneTrackingState {
+  liveZoneRaw: string | null
+  prevShort: ZoneShort | null
+  whoZoneShort: ZoneShort | null
+  manualZone: ZoneShort | null
+  setManualZone: (z: ZoneShort | null) => void
+  locMarker: EqLoc | null
+  locTrail: readonly EqLoc[]
+  pingTs: number
+  clearTrail: () => void
+}
+
+function useOverlayZoneAndLoc(
+  charZone: string | undefined,
+  setCrawlMode: (active: boolean) => void
+): ZoneTrackingState {
   const [liveZoneRaw, setLiveZoneRaw] = useState<string | null>(null)
+  const [prevShort, setPrevShort] = useState<ZoneShort | null>(null)
+  const [whoZoneShort, setWhoZoneShort] = useState<ZoneShort | null>(null)
+  const [manualZone, setManualZone] = useState<ZoneShort | null>(null)
   const [locMarker, setLocMarker] = useState<EqLoc | null>(null)
   const [locTrail, setLocTrail] = useState<EqLoc[]>([])
   const [pingTs, setPingTs] = useState<number>(() => Date.now())
-  const { prefs, patchPrefs, setCrawlMode } = useOverlayMap3DPrefs()
 
-  const rawZone = liveZoneRaw ?? charSnap.zone
-  const zoneShort = rawZone ? zoneShortName(rawZone) : null
-  const zoneTitle = rawZone ?? '3D Map'
+  const prevCharZoneRef = useRef<string | undefined>(undefined)
+  const resolvedRef = useRef<ZoneShort | null>(null)
+  const rawZone = liveZoneRaw ?? charZone
+  resolvedRef.current = resolveZoneShort({ rawZone, whoZoneShort, prevShort })
+
+  // Only adopt `charSnap.zone` when the engine itself transitions to a genuinely new zone.
+  useEffect(() => {
+    if (!charZone || charZone === prevCharZoneRef.current) return
+    prevCharZoneRef.current = charZone
+    setLiveZoneRaw((prev) => {
+      if (prev === charZone) return prev
+      if (resolvedRef.current) setPrevShort(resolvedRef.current)
+      setWhoZoneShort(null)
+      setManualZone(null)
+      setLocMarker(null)
+      setLocTrail([])
+      return charZone
+    })
+  }, [charZone])
+
+  // Seed zone, /who short name, previous zone, crawl state, and latest /loc from log tail on mount & character switch.
+  const seedFromLog = useCallback(() => {
+    void window.eqOverlay.mapsLatestLoc().then((latest) => {
+      if (!latest) return
+      if (latest.prevRawZone) {
+        const ps = zoneShortName(latest.prevRawZone)
+        if (ps) setPrevShort(ps)
+      }
+      if (latest.rawZone) setLiveZoneRaw((prev) => prev ?? latest.rawZone)
+      if (latest.whoZoneShort) setWhoZoneShort(latest.whoZoneShort)
+      if (latest.inDungeonCrawl) setCrawlMode(true)
+      if (latest.hasLoc) {
+        const seeded: EqLoc = { ns: latest.ns, ew: latest.ew, z: latest.z }
+        setLocMarker(seeded)
+        setLocTrail([seeded])
+        setPingTs(Date.now())
+      }
+    })
+  }, [setCrawlMode])
+
+  useEffect(() => {
+    seedFromLog()
+    return window.eqOverlay.onCharacter(() => {
+      setLiveZoneRaw(null)
+      setWhoZoneShort(null)
+      setManualZone(null)
+      setLocMarker(null)
+      setLocTrail([])
+      seedFromLog()
+    })
+  }, [seedFromLog])
+
+  // Live EOF log tail listener for instant zone transitions, /who short names, and /loc beacon.
+  useEffect(() => {
+    return window.eqOverlay.onLine((line) => {
+      const entered = parseZoneEntered(line.raw)
+      if (entered) {
+        if (resolvedRef.current) setPrevShort(resolvedRef.current)
+        setLiveZoneRaw(entered)
+        setWhoZoneShort(null)
+        setManualZone(null)
+        setLocMarker(null)
+        setLocTrail([])
+        return
+      }
+      const who = parseWhoZoneShort(line.raw)
+      if (who) {
+        setWhoZoneShort(who.short)
+        return
+      }
+      const loc = parseLiveLocLogLine(line.raw)
+      if (!loc) return
+      setLocMarker(loc)
+      setLocTrail((prev) => appendTrail(prev, loc))
+      setPingTs(Date.now())
+    })
+  }, [])
+
+  const clearTrail = useCallback(() => {
+    setLocTrail((prev) => (prev.length > 0 ? [prev[prev.length - 1]] : []))
+  }, [])
+
+  return {
+    liveZoneRaw,
+    prevShort,
+    whoZoneShort,
+    manualZone,
+    setManualZone,
+    locMarker,
+    locTrail,
+    pingTs,
+    clearTrail
+  }
+}
+
+export function useMap3DOverlayData(): Map3DOverlayData {
+  const charSnap = useOverlayModule<CharacterSnap>('character', EMPTY_CHAR)
+  const { prefs, patchPrefs, setCrawlMode } = useOverlayMap3DPrefs()
+  const availableZones = useAvailableOverlayZones()
+  const tracked = useOverlayZoneAndLoc(charSnap.zone, setCrawlMode)
+
+  const rawZone = tracked.liveZoneRaw ?? charSnap.zone
+  const autoZoneShort = resolveZoneShort({
+    rawZone,
+    whoZoneShort: tracked.whoZoneShort,
+    prevShort: tracked.prevShort
+  })
+  const zoneShort = tracked.manualZone ?? autoZoneShort
+  const zoneTitle = tracked.manualZone ? formatZoneOptionLabel(tracked.manualZone) : (rawZone ?? '3D Map')
   const { mapData, loadError } = useZoneMapGeometry(zoneShort, rawZone)
-  const zoneFog = useZoneFog(zoneShort, locMarker, locTrail)
+  const zoneFog = useZoneFog(zoneShort, tracked.locMarker, tracked.locTrail)
   const zoneKills = useZoneKillMarks({
     zoneKey: zoneShort,
-    locMarker,
+    locMarker: tracked.locMarker,
     mode: prefs.killMarksMode,
     inCrawl: prefs.crawlMode,
     onLine: window.eqOverlay.onLine
@@ -154,63 +302,21 @@ export function useMap3DOverlayData(): Map3DOverlayData {
     }
   })
 
-  useEffect(() => {
-    if (charSnap.zone) setLiveZoneRaw(charSnap.zone)
-  }, [charSnap.zone])
-
-  // Seed latest /loc (and zone fallback) on mount & zone change.
-  useEffect(() => {
-    let alive = true
-    setLocTrail([])
-    setLocMarker(null)
-    void window.eqOverlay.mapsLatestLoc().then((latest) => {
-      if (!alive || !latest) return
-      if (latest.rawZone && !rawZone) setLiveZoneRaw(latest.rawZone)
-      if (latest.inDungeonCrawl) setCrawlMode(true)
-      const latestShort = latest.rawZone ? zoneShortName(latest.rawZone) : null
-      if (zoneShort && latestShort && latestShort !== zoneShort) return
-      const seeded: EqLoc = { ns: latest.ns, ew: latest.ew, z: latest.z }
-      setLocMarker(seeded)
-      setLocTrail([seeded])
-      setPingTs(Date.now())
-    })
-    return () => {
-      alive = false
-    }
-  }, [zoneShort, rawZone, setCrawlMode])
-
-  // Live EOF log tail listener for instant /loc beacon & zone transitions.
-  useEffect(() => {
-    return window.eqOverlay.onLine((line) => {
-      const entered = parseZoneEntered(line.raw)
-      if (entered) {
-        setLiveZoneRaw(entered)
-        return
-      }
-      const loc = parseLiveLocLogLine(line.raw)
-      if (!loc) return
-      setLocMarker(loc)
-      setLocTrail((prev) => appendTrail(prev, loc))
-      setPingTs(Date.now())
-    })
-  }, [])
-
-  const clearTrail = useCallback(() => {
-    setLocTrail((prev) => (prev.length > 0 ? [prev[prev.length - 1]] : []))
-  }, [])
-
   return {
     zoneShort,
     zoneTitle,
+    manualZone: tracked.manualZone,
+    availableZones,
+    setManualZone: tracked.setManualZone,
     mapData,
     loadError,
-    locMarker,
-    locTrail,
-    pingTs,
+    locMarker: tracked.locMarker,
+    locTrail: tracked.locTrail,
+    pingTs: tracked.pingTs,
     prefs,
     patchPrefs,
     setCrawlMode,
-    clearTrail,
+    clearTrail: tracked.clearTrail,
     exploredNodes: zoneFog.nodes,
     resetFog: zoneFog.resetFog,
     killMarks: zoneKills.marks,

@@ -88,8 +88,9 @@ export function useLocMarker(zone: ZoneShort | null, vp: MapViewport): LocMarker
   useEffect(() => {
     if (zone == null) return
     void window.eq.mapsLatestLoc().then((latest) => {
-      if (!latest) return
-      if (latest.rawZone && zoneShortName(latest.rawZone) !== zone) return
+      if (!latest?.hasLoc) return
+      const resolved = latest.whoZoneShort ?? (latest.rawZone ? zoneShortName(latest.rawZone) : null)
+      if (resolved && resolved !== zone) return
       placeRef.current({ ns: latest.ns, ew: latest.ew, z: latest.z })
     })
   }, [zone])

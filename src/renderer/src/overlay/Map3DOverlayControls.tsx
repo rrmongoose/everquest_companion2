@@ -3,6 +3,7 @@
 // ============================================================================
 
 import type { CSSProperties, JSX } from 'react'
+import type { ZoneShort } from '@shared/maps'
 import {
   TRAIL_COLOR_PRESETS,
   TRAIL_SIZE_PRESETS,
@@ -11,6 +12,7 @@ import {
 } from '../features/maps/map3dPrefs'
 import { FOG_RADIUS_MAX, FOG_RADIUS_MIN, FOG_RADIUS_STEP } from '../features/maps/mapCrawl'
 import { nextKillMarksMode, type KillMarksMode } from '../features/maps/mapKillMarks'
+import { formatZoneOptionLabel } from '../features/maps/mapZoneResolve'
 import { BgAlphaSlider } from './BgAlphaSlider'
 import type { OverlayChrome } from './useOverlayChrome'
 
@@ -33,6 +35,9 @@ function pillStyle(active: boolean): CSSProperties {
 
 export interface Map3DOverlayControlsProps {
   prefs: Map3DPrefs
+  manualZone: ZoneShort | null
+  availableZones: readonly ZoneShort[]
+  onSelectZone: (zone: ZoneShort | null) => void
   hasLoc: boolean
   trailCount: number
   exploredPct: number
@@ -210,6 +215,39 @@ function TrailSwatches({
   )
 }
 
+function ZoneSelectPill({
+  manualZone,
+  availableZones,
+  onSelectZone
+}: {
+  manualZone: ZoneShort | null
+  availableZones: readonly ZoneShort[]
+  onSelectZone: (zone: ZoneShort | null) => void
+}): JSX.Element | null {
+  if (availableZones.length === 0) return null
+  return (
+    <select
+      aria-label="Select map zone"
+      title="Switch map manually (resets to Auto on next zone change)"
+      value={manualZone ?? ''}
+      onChange={(e) => onSelectZone(e.target.value ? e.target.value : null)}
+      style={{
+        ...pillStyle(manualZone !== null),
+        maxWidth: 132,
+        background: '#0f172a',
+        color: '#e2e8f0'
+      }}
+    >
+      <option value="">Auto zone</option>
+      {availableZones.map((z) => (
+        <option key={z} value={z}>
+          {formatZoneOptionLabel(z)}
+        </option>
+      ))}
+    </select>
+  )
+}
+
 export default function Map3DOverlayControls(p: Map3DOverlayControlsProps): JSX.Element {
   const { prefs, onPatchPrefs } = p
   const sizeSpec = TRAIL_SIZE_PRESETS.find((s) => s.id === prefs.trailSize) ?? TRAIL_SIZE_PRESETS[1]
@@ -217,19 +255,13 @@ export default function Map3DOverlayControls(p: Map3DOverlayControlsProps): JSX.
   return (
     <div
       style={{
-        ...p.noDrag,
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 4,
-        padding: '5px 8px',
-        borderTop: '1px solid rgba(255,255,255,0.08)',
-        background: 'rgba(8, 12, 18, 0.72)',
-        fontSize: 10,
-        color: '#cbd5e1',
-        userSelect: 'none'
+        ...p.noDrag, display: 'flex', flexDirection: 'column', gap: 4, padding: '5px 8px',
+        borderTop: '1px solid rgba(255,255,255,0.08)', background: 'rgba(8, 12, 18, 0.72)',
+        fontSize: 10, color: '#cbd5e1', userSelect: 'none'
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexWrap: 'wrap' }}>
+        <ZoneSelectPill manualZone={p.manualZone} availableZones={p.availableZones} onSelectZone={p.onSelectZone} />
         <button type="button" style={pillStyle(prefs.followLoc)} onClick={p.onToggleFollow}>
           {prefs.followLoc ? 'Follow: ON' : 'Follow: OFF'}
         </button>

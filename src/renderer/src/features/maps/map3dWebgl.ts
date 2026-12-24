@@ -79,7 +79,12 @@ function compileShader(gl: WebGLRenderingContext, type: number, src: string): We
 
 /** Initialize the WebGL program & dynamic line buffer on `canvas`. */
 export function initWebGl3D(canvas: HTMLCanvasElement, transparent = false): WebGl3DContext | null {
-  const gl = canvas.getContext('webgl', { antialias: true, alpha: true, premultipliedAlpha: false })
+  const gl = canvas.getContext('webgl', {
+    antialias: true,
+    alpha: true,
+    premultipliedAlpha: false,
+    preserveDrawingBuffer: transparent
+  })
   if (!gl) return null
   const vs = compileShader(gl, gl.VERTEX_SHADER, VERT_SRC)
   const fs = compileShader(gl, gl.FRAGMENT_SHADER, FRAG_SRC)

@@ -400,12 +400,17 @@ const overlayApi = {
   /** Fetch one zone's map geometry + labels (for the 3D Map overlay). */
   mapsGet: (zone: ZoneShort, prefs?: MapPackPrefs): Promise<MapGetResult> =>
     ipcRenderer.invoke(IPC.mapsGet, zone, prefs),
-  /** Read the character's latest /loc in the current zone (seeds 3D Map overlay beacon). */
+  /** List all installed map zone stems across packs (for the 3D Map overlay manual picker). */
+  mapsListZones: (): Promise<ZoneShort[]> => ipcRenderer.invoke(IPC.mapsListZones),
+  /** Read the character's latest /loc & zone state (seeds 3D Map overlay beacon + zone). */
   mapsLatestLoc: (): Promise<{
+    hasLoc: boolean
     ns: number
     ew: number
     z: number
     rawZone: string | null
+    prevRawZone: string | null
+    whoZoneShort: string | null
     inDungeonCrawl: boolean
   } | null> => ipcRenderer.invoke(IPC.mapsLatestLoc),
   /** Live EOF log lines pushed to the 3D Map overlay for real-time /loc tracking. */
