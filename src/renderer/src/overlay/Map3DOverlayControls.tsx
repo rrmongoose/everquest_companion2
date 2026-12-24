@@ -12,8 +12,8 @@ import {
 } from '../features/maps/map3dPrefs'
 import { FOG_RADIUS_MAX, FOG_RADIUS_MIN, FOG_RADIUS_STEP } from '../features/maps/mapCrawl'
 import { nextKillMarksMode, type KillMarksMode } from '../features/maps/mapKillMarks'
-import { formatZoneOptionLabel } from '../features/maps/mapZoneResolve'
 import { BgAlphaSlider } from './BgAlphaSlider'
+import OverlayZonePicker from './OverlayZonePicker'
 import type { OverlayChrome } from './useOverlayChrome'
 
 const ACCENT = '#22d3ee'
@@ -227,39 +227,6 @@ function TrailSwatches({
   )
 }
 
-function ZoneSelectPill({
-  manualZone,
-  availableZones,
-  onSelectZone
-}: {
-  manualZone: ZoneShort | null
-  availableZones: readonly ZoneShort[]
-  onSelectZone: (zone: ZoneShort | null) => void
-}): JSX.Element | null {
-  if (availableZones.length === 0) return null
-  return (
-    <select
-      aria-label="Select map zone"
-      title="Switch map manually (resets to Auto on next zone change)"
-      value={manualZone ?? ''}
-      onChange={(e) => onSelectZone(e.target.value ? e.target.value : null)}
-      style={{
-        ...pillStyle(manualZone !== null),
-        maxWidth: 132,
-        background: '#0f172a',
-        color: '#e2e8f0'
-      }}
-    >
-      <option value="">Auto zone</option>
-      {availableZones.map((z) => (
-        <option key={z} value={z}>
-          {formatZoneOptionLabel(z)}
-        </option>
-      ))}
-    </select>
-  )
-}
-
 export default function Map3DOverlayControls(p: Map3DOverlayControlsProps): JSX.Element {
   const { prefs, onPatchPrefs } = p
   const sizeSpec = TRAIL_SIZE_PRESETS.find((s) => s.id === prefs.trailSize) ?? TRAIL_SIZE_PRESETS[1]
@@ -273,7 +240,7 @@ export default function Map3DOverlayControls(p: Map3DOverlayControlsProps): JSX.
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexWrap: 'wrap' }}>
-        <ZoneSelectPill manualZone={p.manualZone} availableZones={p.availableZones} onSelectZone={p.onSelectZone} />
+        <OverlayZonePicker manualZone={p.manualZone} availableZones={p.availableZones} onSelectZone={p.onSelectZone} triggerStyle={pillStyle(p.manualZone !== null)} />
         <button type="button" style={pillStyle(prefs.followLoc)} onClick={p.onToggleFollow}>
           {prefs.followLoc ? 'Follow: ON' : 'Follow: OFF'}
         </button>

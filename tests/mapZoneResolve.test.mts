@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import {
+  filterOverlayZones,
   formatZoneOptionLabel,
   parseWhoZoneShort,
   resolveZoneShort,
@@ -38,10 +39,22 @@ describe('resolveZoneShort', () => {
   })
 })
 
-describe('formatZoneOptionLabel & sortZoneOptions', () => {
-  it('formats friendly names and sorts alphabetically', () => {
+describe('formatZoneOptionLabel, sortZoneOptions & filterOverlayZones', () => {
+  it('formats friendly names, puts known EQ Legends zones before raw stems, and fuzzy-searches aliases', () => {
     assert.equal(formatZoneOptionLabel('cabeast'), 'Cabilis East (cabeast)')
     assert.equal(formatZoneOptionLabel('sebilis'), 'The Ruins of Sebilis (sebilis)')
-    assert.deepEqual(sortZoneOptions(['sebilis', 'cabeast', 'cabwest']), ['cabeast', 'cabwest', 'sebilis'])
+    // Known EQ Legends zones sort alphabetically (ignoring leading "The ") ahead of unknown raw stems
+    assert.deepEqual(sortZoneOptions(['abysmal', 'sebilis', 'cabeast', 'acrylia', 'cabwest']), [
+      'cabeast',
+      'cabwest',
+      'sebilis',
+      'abysmal',
+      'acrylia'
+    ])
+    const corpus = ['abysmal', 'cabeast', 'cabwest', 'sebilis', 'gukbottom', 'charasis']
+    assert.equal(filterOverlayZones(corpus, 'old seb')[0], 'sebilis')
+    assert.equal(filterOverlayZones(corpus, 'east cab')[0], 'cabeast')
+    assert.equal(filterOverlayZones(corpus, 'lower guk')[0], 'gukbottom')
+    assert.equal(filterOverlayZones(corpus, 'howling')[0], 'charasis')
   })
 })

@@ -5,7 +5,8 @@
 // Pure, node-testable helpers shared by the 3D Map Overlay and live log seed.
 
 import type { ZoneShort } from '../../../../shared/maps'
-import { ZONES, zoneKey, zoneShortName } from '../../../../shared/zones'
+import { scoreQuery, tokenize } from '../../../../shared/fuzzy'
+import { ZONES, zoneKey, zoneShortName, type ZoneEntry } from '../../../../shared/zones'
 
 export interface ParsedWhoZone {
   longName: string
@@ -53,30 +54,76 @@ export function resolveZoneShort(opts: {
   return null
 }
 
-let SHORT_TO_NAME: Map<string, string> | null = null
+let SHORT_TO_ENTRY: Map<string, ZoneEntry> | null = null
 
-function shortNameMap(): Map<string, string> {
-  if (SHORT_TO_NAME) return SHORT_TO_NAME
-  const m = new Map<string, string>()
+function shortEntryMap(): Map<string, ZoneEntry> {
+  if (SHORT_TO_ENTRY) return SHORT_TO_ENTRY
+  const m = new Map<string, ZoneEntry>()
   for (const z of ZONES) {
-    if (!m.has(z.short)) m.set(z.short, z.name)
+    if (!m.has(z.short)) m.set(z.short, z)
   }
-  SHORT_TO_NAME = m
+  SHORT_TO_ENTRY = m
   return m
 }
 
-/** Friendly label for a map picker `<option>` (e.g. `Cabilis East (cabeast)`). */
-export function formatZoneOptionLabel(short: ZoneShort): string {
-  const name = shortNameMap().get(short.toLowerCase())
-  return name ? `${name} (${short})` : short
+/** Friendly display name for a zone stem (or the raw stem if not in the EQ Legends table). */
+export function friendlyZoneName(short: ZoneShort): string {
+  return shortEntryMap().get(short.toLowerCase())?.name ?? short
 }
 
-/** Sort installed map stems alphabetically by friendly display name. */
+/** Friendly label for a map picker (e.g. `Cabilis East (cabeast)`). */
+export function formatZoneOptionLabel(short: ZoneShort): string {
+  const entry = shortEntryMap().get(short.toLowerCase())
+  return entry ? `${entry.name} (${short})` : short
+}
+
+function sortKeyForZone(short: ZoneShort): string {
+  const name = friendlyZoneName(short)
+  return name.replace(/^the\s+/i, '').toLowerCase()
+}
+
+/** Sort known EQ Legends zones (friendly names) FIRST alphabetically, then unknown raw stems. */
 export function sortZoneOptions(zones: readonly ZoneShort[]): ZoneShort[] {
-  const names = shortNameMap()
+  const entries = shortEntryMap()
   return [...zones].sort((a, b) => {
-    const na = names.get(a.toLowerCase()) ?? a
-    const nb = names.get(b.toLowerCase()) ?? b
-    return na.localeCompare(nb)
+    const ka = entries.has(a.toLowerCase()) ? 0 : 1
+    const kb = entries.has(b.toLowerCase()) ? 0 : 1
+    if (ka !== kb) return ka - kb
+    return sortKeyForZone(a).localeCompare(sortKeyForZone(b))
   })
+}
+
+const SEARCH_TOKENS = new Map<string, string[]>()
+
+function tokensForZone(short: ZoneShort): string[] {
+  const key = short.toLowerCase()
+  const cached = SEARCH_TOKENS.get(key)
+  if (cached) return cached
+  const entry = shortEntryMap().get(key)
+  const parts = [short, entry?.name ?? '', ...(entry?.aliases ?? []), ...(entry?.mobCatalogNames ?? [])]
+  const built = tokenize(parts.join(' '))
+  SEARCH_TOKENS.set(key, built)
+  return built
+}
+
+/** Fuzzy-search zones by friendly name, alias (`Old Sebilis`, `East Cabilis`, `Lower Guk`), or stem. */
+export function filterOverlayZones(
+  zones: readonly ZoneShort[],
+  query: string,
+  limit = 60
+): ZoneShort[] {
+  const q = tokenize(query)
+  if (q.length === 0) return zones.slice(0, limit)
+  const entries = shortEntryMap()
+  const scored: { zone: ZoneShort; score: number; known: number }[] = []
+  for (const zone of zones) {
+    const score = scoreQuery([...q], tokensForZone(zone))
+    if (score !== null) {
+      scored.push({ zone, score, known: entries.has(zone.toLowerCase()) ? 1 : 0 })
+    }
+  }
+  scored.sort(
+    (a, b) => b.score - a.score || b.known - a.known || sortKeyForZone(a.zone).localeCompare(sortKeyForZone(b.zone))
+  )
+  return scored.slice(0, limit).map((s) => s.zone)
 }
