@@ -8,6 +8,7 @@ import type { EqLoc } from './mapGeometry'
 import { parseCrawlLogLine } from './mapCrawl'
 import {
   forgetZoneRareMob,
+  loadZoneKillMarks,
   loadZoneRareMobs,
   parseConLogLine,
   parseKillLogLine,
@@ -21,6 +22,7 @@ import {
   findPersonalBest,
   formatWayCommand,
   getNextTargetMob,
+  importRareKillMarksIntoRoute,
   parsePlayerCombatLine,
   recordRareSplitInRun,
   reorderRoute,
@@ -64,6 +66,8 @@ export interface CrawlTimeAttackHandle {
   removeRouteMob: (mobId: string) => void
   clearRoute: () => void
   deleteRun: (runId: string) => void
+  importSavedRares: () => void
+  importableRareCount: number
   copyWay: (mob: CrawlRouteMob) => void
 }
 
@@ -127,12 +131,38 @@ function handleKillLine(ctx: ProcessCtx, mobName: string): void {
   }
 }
 
+function loadOrSeedZoneTimeAttack(zoneKey: string): ZoneTimeAttackData {
+  const cur = loadZoneTimeAttack(zoneKey)
+  if (cur.route.length > 0 || cur.runs.length > 0) return cur
+  const seeded = importRareKillMarksIntoRoute([], loadZoneKillMarks(zoneKey))
+  if (seeded.length === 0) return cur
+  const next: ZoneTimeAttackData = { route: seeded, runs: [] }
+  saveZoneTimeAttack(zoneKey, next)
+  return next
+}
+
 function processLiveTimeAttackLine(ctx: ProcessCtx, line: LogLine): void {
   const con = parseConLogLine(line.raw)
   if (con) {
     ctx.recentCons.set(con.name.toLowerCase(), { rare: con.isRare, ts: ctx.nowMs })
-    if (con.isRare) rememberZoneRareMob(ctx.zoneKey, con.name)
-    else forgetZoneRareMob(ctx.zoneKey, con.name)
+    if (con.isRare) {
+      rememberZoneRareMob(ctx.zoneKey, con.name)
+      const zoneData = loadZoneTimeAttack(ctx.zoneKey)
+      const matchMark = loadZoneKillMarks(ctx.zoneKey).find(
+        (m) => m.name.toLowerCase() === con.name.toLowerCase()
+      )
+      if (matchMark) {
+        const nextRoute = upsertRouteRare(
+          zoneData.route,
+          matchMark.name,
+          { ns: matchMark.ns, ew: matchMark.ew, z: matchMark.z },
+          matchMark.lastTs
+        )
+        saveZoneTimeAttack(ctx.zoneKey, { ...zoneData, route: nextRoute })
+      }
+    } else {
+      forgetZoneRareMob(ctx.zoneKey, con.name)
+    }
     return
   }
   if (!claimTimeAttackLine(line.ts, line.raw)) return
@@ -163,7 +193,16 @@ function useTimeAttackActions(
   setActive: (a: ActiveTimeAttack | null) => void
 ): Pick<
   CrawlTimeAttackHandle,
-  'armRun' | 'cancelRun' | 'skipMob' | 'unskipMob' | 'reorder' | 'removeRouteMob' | 'clearRoute' | 'deleteRun' | 'copyWay'
+  | 'armRun'
+  | 'cancelRun'
+  | 'skipMob'
+  | 'unskipMob'
+  | 'reorder'
+  | 'removeRouteMob'
+  | 'clearRoute'
+  | 'deleteRun'
+  | 'importSavedRares'
+  | 'copyWay'
 > {
   const mutateData = useCallback(
     (fn: (prev: ZoneTimeAttackData) => ZoneTimeAttackData) => {
@@ -214,19 +253,24 @@ function useTimeAttackActions(
   const deleteRun = useCallback((runId: string) => {
     mutateData((prev) => ({ ...prev, runs: prev.runs.filter((r) => r.id !== runId) }))
   }, [mutateData])
+  const importSavedRares = useCallback(() => {
+    if (!zoneKey) return
+    const marks = loadZoneKillMarks(zoneKey)
+    mutateData((prev) => ({ ...prev, route: importRareKillMarksIntoRoute(prev.route, marks) }))
+  }, [zoneKey, mutateData])
   const copyWay = useCallback((mob: CrawlRouteMob) => {
     const cmd = formatWayCommand(mob)
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
       void navigator.clipboard.writeText(cmd).catch(() => undefined)
     }
   }, [])
-  return { armRun, cancelRun, skipMob, unskipMob, reorder, removeRouteMob, clearRoute, deleteRun, copyWay }
+  return { armRun, cancelRun, skipMob, unskipMob, reorder, removeRouteMob, clearRoute, deleteRun, importSavedRares, copyWay }
 }
 
 export function useCrawlTimeAttack(args: UseCrawlTimeAttackArgs): CrawlTimeAttackHandle {
   const { zoneKey, locMarker, characterName, classCombo, onLine } = args
   const [data, setData] = useState<ZoneTimeAttackData>(() =>
-    zoneKey ? loadZoneTimeAttack(zoneKey) : EMPTY_ZONE_TA
+    zoneKey ? loadOrSeedZoneTimeAttack(zoneKey) : EMPTY_ZONE_TA
   )
   const [active, setActive] = useState<ActiveTimeAttack | null>(loadActiveTimeAttack)
   const [nowTick, setNowTick] = useState<number>(() => Date.now())
@@ -237,7 +281,7 @@ export function useCrawlTimeAttack(args: UseCrawlTimeAttackArgs): CrawlTimeAttac
 
   useEffect(() => {
     recentConsRef.current.clear()
-    setData(zoneKey ? loadZoneTimeAttack(zoneKey) : EMPTY_ZONE_TA)
+    setData(zoneKey ? loadOrSeedZoneTimeAttack(zoneKey) : EMPTY_ZONE_TA)
   }, [zoneKey])
 
   useEffect(() => {
@@ -283,6 +327,11 @@ export function useCrawlTimeAttack(args: UseCrawlTimeAttackArgs): CrawlTimeAttac
     () => getNextTargetMob(data.route, isActiveHere ? active : null),
     [data.route, isActiveHere, active]
   )
+  const importableRareCount = useMemo(() => {
+    if (!zoneKey) return 0
+    const inRoute = new Set(data.route.map((m) => m.id))
+    return loadZoneKillMarks(zoneKey).filter((m) => m.isRare === true && !inRoute.has(m.name.toLowerCase())).length
+  }, [zoneKey, data.route])
   const actions = useTimeAttackActions(zoneKey, setData, setActive)
-  return { data, active, isActiveHere, elapsedMs, pb, nextTarget, ...actions }
+  return { data, active, isActiveHere, elapsedMs, pb, nextTarget, importableRareCount, ...actions }
 }

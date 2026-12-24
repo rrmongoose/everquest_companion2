@@ -154,6 +154,23 @@ export function upsertRouteRare(
   ]
 }
 
+/** Import confirmed Rare Creature kill marks not yet present in the zone's route. */
+export function importRareKillMarksIntoRoute(
+  route: readonly CrawlRouteMob[],
+  marks: readonly { name: string; ns: number; ew: number; z: number; isRare?: boolean; lastTs: number }[]
+): CrawlRouteMob[] {
+  const existing = new Set(route.map((m) => m.id))
+  let next = route as CrawlRouteMob[]
+  for (const m of marks) {
+    if (!m.isRare) continue
+    const id = m.name.trim().toLowerCase()
+    if (!id || existing.has(id)) continue
+    existing.add(id)
+    next = upsertRouteRare(next, m.name, { ns: m.ns, ew: m.ew, z: m.z }, m.lastTs)
+  }
+  return next
+}
+
 /** Reorder a planned route via drag-and-drop indices. */
 export function reorderRoute(
   route: readonly CrawlRouteMob[],

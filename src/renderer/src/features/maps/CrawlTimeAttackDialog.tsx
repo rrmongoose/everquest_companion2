@@ -316,6 +316,11 @@ export default function CrawlTimeAttackDialog(p: CrawlTimeAttackDialogProps): JS
         )}
       </DialogContent>
       <DialogActions sx={{ px: 2, py: 1 }}>
+        {ta.importableRareCount > 0 && (
+          <Button size="small" variant="outlined" color="warning" onClick={ta.importSavedRares}>
+            Import saved rares ({String(ta.importableRareCount)})
+          </Button>
+        )}
         <Button
           size="small"
           variant="text"

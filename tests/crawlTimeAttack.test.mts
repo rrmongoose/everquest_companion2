@@ -12,6 +12,7 @@ import {
   formatSplitDelta,
   formatWayCommand,
   getNextTargetMob,
+  importRareKillMarksIntoRoute,
   parsePlayerCombatLine,
   recordRareSplitInRun,
   reorderRoute,
@@ -67,6 +68,19 @@ describe('Route discovery, drag-and-drop reorder, and spawn statistics', () => {
     route = upsertRouteRare(route, 'a necrosis scarab', { ns: 10, ew: 5, z: -2 }, 4_000)
     assert.deepEqual(route.map((m) => m.name), ['Arch Duke Latol', 'a necrosis scarab', 'crypt caretaker'])
     assert.equal(route[1].ns, 10)
+
+    // Importing saved rare kill marks adds only missing confirmed rares (ignores trash & duplicates)
+    const imported = importRareKillMarksIntoRoute(route, [
+      { name: 'a necrosis scarab', ns: 10, ew: 5, z: -2, isRare: true, lastTs: 5_000 },
+      { name: 'froglok dar knight', ns: 20, ew: 20, z: 0, isRare: false, lastTs: 6_000 },
+      { name: 'Spectral turnkey', ns: 50, ew: -80, z: -10, isRare: true, lastTs: 7_000 }
+    ])
+    assert.deepEqual(imported.map((m) => m.name), [
+      'Arch Duke Latol',
+      'a necrosis scarab',
+      'crypt caretaker',
+      'Spectral turnkey'
+    ])
   })
 })
 
