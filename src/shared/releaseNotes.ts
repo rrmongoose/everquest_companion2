@@ -136,6 +136,24 @@ export interface ReleaseNote {
  */
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    version: '2.12.0',
+    date: '2026-12-23',
+    entries: [
+      {
+        kind: 'new',
+        text: 'Added Auto-reset fog on Dungeon Crawl victory and fresh crawl entry, with an Auto-reset ON/OFF toggle right beside the fog controls on both the 3D Map tab and 3D Map Overlay.'
+      },
+      {
+        kind: 'new',
+        text: 'Added a compact manual map selector (Auto zone) to the unlocked 3D Map Overlay footer and live /who plus zone-adjacency resolution so ambiguous zones like Cabilis automatically resolve to Cabilis East or West.'
+      },
+      {
+        kind: 'fixed',
+        text: 'Fixed the 3D Map Overlay staying frozen on the previous zone after zoning and fixed Reset fog re-revealing old breadcrumb trail points when staying in the same zone.'
+      }
+    ]
+  },
+  {
     version: '2.11.0',
     date: '2026-12-23',
     entries: [
