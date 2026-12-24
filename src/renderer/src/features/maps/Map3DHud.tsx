@@ -29,6 +29,8 @@ export interface Map3DHudProps {
   trailCount: number
   exploredPct: number
   killMarksCount: number
+  timeAttackLabel: string
+  timeAttackActive: boolean
   onPatchPrefs: (patch: Partial<Map3DPrefs>) => void
   onToggleCrawlMode: () => void
   onResetNorth: () => void
@@ -37,6 +39,7 @@ export interface Map3DHudProps {
   onClearTrail: () => void
   onResetFog: () => void
   onOpenCleanseKills: () => void
+  onOpenTimeAttack: () => void
 }
 
 function TrailControlsRow({
@@ -213,18 +216,24 @@ function CrawlControlsRow({
   prefs,
   exploredPct,
   killMarksCount,
+  timeAttackLabel,
+  timeAttackActive,
   onPatchPrefs,
   onToggleCrawlMode,
   onResetFog,
-  onOpenCleanseKills
+  onOpenCleanseKills,
+  onOpenTimeAttack
 }: {
   prefs: Map3DPrefs
   exploredPct: number
   killMarksCount: number
+  timeAttackLabel: string
+  timeAttackActive: boolean
   onPatchPrefs: (patch: Partial<Map3DPrefs>) => void
   onToggleCrawlMode: () => void
   onResetFog: () => void
   onOpenCleanseKills: () => void
+  onOpenTimeAttack: () => void
 }): JSX.Element {
   return (
     <Stack direction="row" spacing={0.75} alignItems="center" flexWrap="wrap" useFlexGap>
@@ -236,6 +245,15 @@ function CrawlControlsRow({
         variant={prefs.crawlMode ? 'filled' : 'outlined'}
         onClick={onToggleCrawlMode}
         sx={{ height: 22, fontSize: 11 }}
+      />
+      <Chip
+        size="small"
+        data-testid="map3d-time-attack"
+        label={timeAttackLabel}
+        color={timeAttackActive ? 'warning' : 'info'}
+        variant={timeAttackActive ? 'filled' : 'outlined'}
+        onClick={onOpenTimeAttack}
+        sx={{ height: 22, fontSize: 11, fontWeight: timeAttackActive ? 700 : 500 }}
       />
       <Chip
         size="small"
@@ -359,10 +377,13 @@ export default function Map3DHud(p: Map3DHudProps): JSX.Element {
           prefs={prefs}
           exploredPct={p.exploredPct}
           killMarksCount={p.killMarksCount}
+          timeAttackLabel={p.timeAttackLabel}
+          timeAttackActive={p.timeAttackActive}
           onPatchPrefs={onPatchPrefs}
           onToggleCrawlMode={p.onToggleCrawlMode}
           onResetFog={p.onResetFog}
           onOpenCleanseKills={p.onOpenCleanseKills}
+          onOpenTimeAttack={p.onOpenTimeAttack}
         />
 
         <Typography variant="caption" color="text.secondary" sx={{ fontSize: 11 }}>

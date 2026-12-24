@@ -21,6 +21,7 @@ import {
 } from '../features/maps/map3dWebgl'
 import Map3DOverlayControls from './Map3DOverlayControls'
 import Map3DOverlayViewport from './Map3DOverlayViewport'
+import Map3DTimeAttackBar from './Map3DTimeAttackBar'
 import { OverlayHeader } from './OverlayHeader'
 import { useMap3DOverlayData, type Map3DOverlayData } from './useMap3DOverlayData'
 import { useOverlayChrome } from './useOverlayChrome'
@@ -75,6 +76,19 @@ function clearOverlayCanvases(
   if (octx) octx.clearRect(0, 0, sz.w, sz.h)
 }
 
+function resolveRouteOverlayProps(d: Map3DOverlayData): {
+  routeMobs: Map3DOverlayData['timeAttack']['data']['route']
+  activeTargetId: string | null
+  completedTargetIds: readonly string[]
+} {
+  const ta = d.timeAttack
+  return {
+    routeMobs: ta.data.route,
+    activeTargetId: ta.nextTarget?.id ?? null,
+    completedTargetIds: ta.isActiveHere && ta.active ? ta.active.killedIds : []
+  }
+}
+
 function paintOverlayFrame(a: PaintArgs): void {
   const { ctx, glCanvas, ovCanvas, cam, data: d, followLoc, size: sz } = a
   if (!ctx || !glCanvas || !ovCanvas || !d.mapData || !cam) {
@@ -95,13 +109,7 @@ function paintOverlayFrame(a: PaintArgs): void {
       ? [d.locMarker.z - LOC_FLOOR_HALF_BAND, d.locMarker.z + LOC_FLOOR_HALF_BAND]
       : null
 
-  const mvp = buildMvp3D({
-    cam,
-    zScale: d.prefs.zScale,
-    width: sz.w,
-    height: sz.h,
-    bounds: d.mapData.bounds
-  })
+  const mvp = buildMvp3D({ cam, zScale: d.prefs.zScale, width: sz.w, height: sz.h, bounds: d.mapData.bounds })
   drawWebGl3D(ctx, mvp, d.prefs.zScale, zBand)
 
   const octx = ovCanvas.getContext('2d')
@@ -120,20 +128,13 @@ function paintOverlayFrame(a: PaintArgs): void {
     selectedPinId: null,
     locMarker: d.locMarker,
     locTrail: d.locTrail,
-    trailStyle: {
-      enabled: d.prefs.trailEnabled,
-      colorId: d.prefs.trailColorId,
-      size: d.prefs.trailSize
-    },
+    trailStyle: { enabled: d.prefs.trailEnabled, colorId: d.prefs.trailColorId, size: d.prefs.trailSize },
     pingAgeMs: Date.now() - d.pingTs,
     zBand,
     hideNameds: d.prefs.hideNameds,
-    fog: {
-      enabled: d.prefs.fogEnabled,
-      nodes: d.exploredNodes,
-      radius: d.prefs.fogRadius
-    },
-    killMarks: visibleKillMarks(d.killMarks, d.prefs.killMarksMode)
+    fog: { enabled: d.prefs.fogEnabled, nodes: d.exploredNodes, radius: d.prefs.fogRadius },
+    killMarks: visibleKillMarks(d.killMarks, d.prefs.killMarksMode),
+    ...resolveRouteOverlayProps(d)
   })
 }
 
@@ -244,6 +245,8 @@ function useOverlayRenderer(
     data.locTrail,
     data.exploredNodes,
     data.killMarks,
+    data.timeAttack.data.route,
+    data.timeAttack.active,
     data.prefs,
     data.pingTs,
     followLoc,
@@ -266,6 +269,7 @@ export default function Map3DOverlay(): JSX.Element {
   const data = useMap3DOverlayData()
   const { locked, bgAlpha, hovering, patch, toggleLock, capture, dragRegion, noDrag } =
     useOverlayChrome()
+  const [showRouteBar, setShowRouteBar] = useState(false)
   const followLoc = data.prefs.followLoc
   const hostRef = useRef<HTMLDivElement>(null)
   const size = useContainerSize(hostRef)
@@ -291,6 +295,8 @@ export default function Map3DOverlay(): JSX.Element {
       paintFrame()
     }
   }
+
+  const routeVisible = showRouteBar || data.timeAttack.isActiveHere
 
   return (
     <div
@@ -322,6 +328,7 @@ export default function Map3DOverlay(): JSX.Element {
         overlayCanvasRef={overlayCanvasRef}
         viewportH={size.h}
       />
+      {routeVisible && <Map3DTimeAttackBar ta={data.timeAttack} locked={locked} noDrag={noDrag} />}
       {!locked && (
         <Map3DOverlayControls
           prefs={data.prefs}
@@ -339,17 +346,12 @@ export default function Map3DOverlay(): JSX.Element {
           onToggleFollow={onToggleFollow}
           onCenterOnMe={onCenterOnMe}
           onResetNorth={() => {
-            if (camRef.current) {
-              camRef.current = { ...camRef.current, yaw: 0, pitch: 0.78 }
-              paintFrame()
-            }
+            if (!camRef.current) return
+            camRef.current = { ...camRef.current, yaw: 0, pitch: 0.78 }; paintFrame()
           }}
           onFit={() => {
-            if (data.mapData) {
-              data.patchPrefs({ followLoc: false })
-              camRef.current = fitCamera3D(data.mapData.bounds)
-              paintFrame()
-            }
+            if (!data.mapData) return
+            data.patchPrefs({ followLoc: false }); camRef.current = fitCamera3D(data.mapData.bounds); paintFrame()
           }}
           onClearTrail={data.clearTrail}
           onResetFog={data.resetFog}
@@ -357,6 +359,9 @@ export default function Map3DOverlay(): JSX.Element {
           hasTrashKills={data.killMarks.some((m) => !m.isNamed)}
           onClearTrashKills={data.clearTrashKills}
           onClearAllKills={data.clearAllKills}
+          routeBarOpen={routeVisible}
+          routeCount={data.timeAttack.data.route.length}
+          onToggleRouteBar={() => setShowRouteBar((v) => !v)}
         />
       )}
     </div>

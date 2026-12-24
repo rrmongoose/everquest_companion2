@@ -5,6 +5,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { MapData, ZoneShort } from '@shared/maps'
+import type { ComboSnap } from '@shared/classCombo'
 import type { CharacterSnap } from '@shared/types'
 import { zoneShortName } from '@shared/zones'
 import type { EqLoc } from '../features/maps/mapGeometry'
@@ -19,12 +20,14 @@ import {
   sortZoneOptions
 } from '../features/maps/mapZoneResolve'
 import { useAutoCrawl } from '../features/maps/useAutoCrawl'
+import { useCrawlTimeAttack, type CrawlTimeAttackHandle } from '../features/maps/useCrawlTimeAttack'
 import { useZoneFog } from '../features/maps/useZoneFog'
 import { useZoneKillMarks } from '../features/maps/useZoneKillMarks'
 import { loadPackPrefs } from '../features/maps/useMapData'
 import { useOverlayModule } from './useOverlayModule'
 
 const EMPTY_CHAR: CharacterSnap = { character: null }
+const EMPTY_COMBO: ComboSnap = { intervals: [], current: null, ready: false }
 
 const ENTERED_RE = /You have entered (.+?)\./
 const NON_ZONE_RE = /^(?:an area where|a pvp|a non-pvp|the arena|an? safe)/i
@@ -68,6 +71,7 @@ export interface Map3DOverlayData {
   killMarks: readonly KillMark[]
   clearTrashKills: () => void
   clearAllKills: () => void
+  timeAttack: CrawlTimeAttackHandle
 }
 
 function useOverlayMap3DPrefs(): {
@@ -269,6 +273,7 @@ function useOverlayZoneAndLoc(
 
 export function useMap3DOverlayData(): Map3DOverlayData {
   const charSnap = useOverlayModule<CharacterSnap>('character', EMPTY_CHAR)
+  const comboSnap = useOverlayModule<ComboSnap>('combo', EMPTY_COMBO)
   const { prefs, patchPrefs, setCrawlMode } = useOverlayMap3DPrefs()
   const availableZones = useAvailableOverlayZones()
   const tracked = useOverlayZoneAndLoc(charSnap.zone, setCrawlMode)
@@ -288,6 +293,16 @@ export function useMap3DOverlayData(): Map3DOverlayData {
     locMarker: tracked.locMarker,
     mode: prefs.killMarksMode,
     inCrawl: prefs.crawlMode,
+    onLine: window.eqOverlay.onLine
+  })
+  const slots = comboSnap.current?.slots ?? []
+  const classCombo =
+    slots.length > 0 ? slots.map((s) => (s.candidates.length === 1 ? s.candidates[0] : '?')).join('/') : 'Unknown'
+  const timeAttack = useCrawlTimeAttack({
+    zoneKey: zoneShort,
+    locMarker: tracked.locMarker,
+    characterName: charSnap.character?.name ?? 'Unknown',
+    classCombo,
     onLine: window.eqOverlay.onLine
   })
 
@@ -321,6 +336,7 @@ export function useMap3DOverlayData(): Map3DOverlayData {
     resetFog: zoneFog.resetFog,
     killMarks: zoneKills.marks,
     clearTrashKills: zoneKills.clearTrash,
-    clearAllKills: zoneKills.clearAll
+    clearAllKills: zoneKills.clearAll,
+    timeAttack
   }
 }

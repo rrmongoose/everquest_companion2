@@ -56,6 +56,9 @@ export interface Map3DOverlayControlsProps {
   hasTrashKills: boolean
   onClearTrashKills: () => void
   onClearAllKills: () => void
+  routeBarOpen: boolean
+  routeCount: number
+  onToggleRouteBar: () => void
 }
 
 function overlayKillsLabel(mode: KillMarksMode, count: number): string {
@@ -128,7 +131,10 @@ function CrawlRow({
   onToggleCrawlMode,
   onResetFog,
   onClearTrashKills,
-  onClearAllKills
+  onClearAllKills,
+  routeBarOpen,
+  routeCount,
+  onToggleRouteBar
 }: {
   prefs: Map3DPrefs
   exploredPct: number
@@ -139,11 +145,17 @@ function CrawlRow({
   onResetFog: () => void
   onClearTrashKills: () => void
   onClearAllKills: () => void
+  routeBarOpen: boolean
+  routeCount: number
+  onToggleRouteBar: () => void
 }): JSX.Element {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 4, flexWrap: 'wrap' }}>
       <button type="button" style={pillStyle(prefs.crawlMode)} onClick={onToggleCrawlMode}>
         {prefs.crawlMode ? 'Crawl: ON' : 'Crawl Mode'}
+      </button>
+      <button type="button" style={pillStyle(routeBarOpen)} onClick={onToggleRouteBar}>
+        {routeCount > 0 ? `Route (${String(routeCount)})` : 'Route'}
       </button>
       <button
         type="button"
@@ -335,8 +347,11 @@ export default function Map3DOverlayControls(p: Map3DOverlayControlsProps): JSX.
         exploredPct={p.exploredPct}
         killMarksCount={p.killMarksCount}
         hasTrashKills={p.hasTrashKills}
+        routeBarOpen={p.routeBarOpen}
+        routeCount={p.routeCount}
         onPatchPrefs={onPatchPrefs}
         onToggleCrawlMode={p.onToggleCrawlMode}
+        onToggleRouteBar={p.onToggleRouteBar}
         onResetFog={p.onResetFog}
         onClearTrashKills={p.onClearTrashKills}
         onClearAllKills={p.onClearAllKills}
