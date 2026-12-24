@@ -147,7 +147,10 @@ export function useMap3DOverlayData(): Map3DOverlayData {
     onLine: window.eqOverlay.onLine,
     onCrawlTransition: (inCrawl, isFresh) => {
       setCrawlMode(inCrawl)
-      if (inCrawl && isFresh) zoneFog.resetFog()
+      if (inCrawl && isFresh && prefs.autoResetFogOnCrawl) zoneFog.resetFog()
+    },
+    onCrawlVictory: () => {
+      if (prefs.autoResetFogOnCrawl) zoneFog.resetFog()
     }
   })
 

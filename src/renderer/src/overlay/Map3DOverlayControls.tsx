@@ -60,6 +60,60 @@ function overlayKillsLabel(mode: KillMarksMode, count: number): string {
   return `Kills: All (${String(count)})`
 }
 
+function OverlayFogControls({
+  prefs,
+  exploredPct,
+  onPatchPrefs,
+  onResetFog
+}: {
+  prefs: Map3DPrefs
+  exploredPct: number
+  onPatchPrefs: (patch: Partial<Map3DPrefs>) => void
+  onResetFog: () => void
+}): JSX.Element {
+  return (
+    <>
+      <button
+        type="button"
+        style={pillStyle(prefs.fogEnabled)}
+        onClick={() => onPatchPrefs({ fogEnabled: !prefs.fogEnabled })}
+      >
+        {prefs.fogEnabled ? `Fog: ${String(exploredPct)}%` : 'Fog: OFF'}
+      </button>
+      {prefs.fogEnabled && (
+        <>
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+            <input
+              type="range"
+              aria-label="Fog reveal radius"
+              min={FOG_RADIUS_MIN}
+              max={FOG_RADIUS_MAX}
+              step={FOG_RADIUS_STEP}
+              value={prefs.fogRadius}
+              onChange={(e) => onPatchPrefs({ fogRadius: Number(e.target.value) })}
+              style={{ width: 68, accentColor: ACCENT, height: 4 }}
+            />
+            <span style={{ fontVariantNumeric: 'tabular-nums', minWidth: 26 }}>
+              {String(prefs.fogRadius)}u
+            </span>
+          </span>
+          <button
+            type="button"
+            title="Automatically reset fog on Dungeon Crawl victory and fresh crawl entry"
+            style={pillStyle(prefs.autoResetFogOnCrawl)}
+            onClick={() => onPatchPrefs({ autoResetFogOnCrawl: !prefs.autoResetFogOnCrawl })}
+          >
+            {prefs.autoResetFogOnCrawl ? 'Auto-reset' : 'Auto-reset: OFF'}
+          </button>
+          <button type="button" style={pillStyle(false)} onClick={onResetFog}>
+            Reset fog
+          </button>
+        </>
+      )}
+    </>
+  )
+}
+
 function CrawlRow({
   prefs,
   exploredPct,
@@ -111,35 +165,7 @@ function CrawlRow({
           Clear kills
         </button>
       )}
-      <button
-        type="button"
-        style={pillStyle(prefs.fogEnabled)}
-        onClick={() => onPatchPrefs({ fogEnabled: !prefs.fogEnabled })}
-      >
-        {prefs.fogEnabled ? `Fog: ${String(exploredPct)}%` : 'Fog: OFF'}
-      </button>
-      {prefs.fogEnabled && (
-        <>
-          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
-            <input
-              type="range"
-              aria-label="Fog reveal radius"
-              min={FOG_RADIUS_MIN}
-              max={FOG_RADIUS_MAX}
-              step={FOG_RADIUS_STEP}
-              value={prefs.fogRadius}
-              onChange={(e) => onPatchPrefs({ fogRadius: Number(e.target.value) })}
-              style={{ width: 68, accentColor: ACCENT, height: 4 }}
-            />
-            <span style={{ fontVariantNumeric: 'tabular-nums', minWidth: 26 }}>
-              {String(prefs.fogRadius)}u
-            </span>
-          </span>
-          <button type="button" style={pillStyle(false)} onClick={onResetFog}>
-            Reset fog
-          </button>
-        </>
-      )}
+      <OverlayFogControls prefs={prefs} exploredPct={exploredPct} onPatchPrefs={onPatchPrefs} onResetFog={onResetFog} />
     </div>
   )
 }

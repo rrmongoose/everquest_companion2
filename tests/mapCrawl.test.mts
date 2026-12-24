@@ -8,6 +8,7 @@ import {
   exploredFromTrail,
   isNamedMobLabel,
   isPointExplored,
+  parseCrawlLogLine,
   resolveFogRadius
 } from '../src/renderer/src/features/maps/mapCrawl'
 import { mapFromLoc } from '../src/renderer/src/features/maps/mapGeometry'
@@ -115,5 +116,17 @@ describe('Dungeon Crawl auto-detection from real EQ Legends log patterns', () =>
       ]),
       false
     )
+  })
+
+  it('detects real EQ Legends Dungeon Crawl victory lines for auto-reset fog', () => {
+    assert.deepEqual(
+      parseCrawlLogLine('[Tue Dec 22 13:34:35 2026] You have completed the Dungeon Crawl and earned reward loot!'),
+      { kind: 'crawl-victory' }
+    )
+    assert.deepEqual(
+      parseCrawlLogLine('[Tue Dec 22 13:34:35 2026] You gained reward experience from the Dungeon Crawl!'),
+      { kind: 'crawl-victory' }
+    )
+    assert.equal(parseCrawlLogLine("[Tue Dec 22 13:34:36 2026] Webilo tells General:1, 'dungeon crawl'"), null)
   })
 })

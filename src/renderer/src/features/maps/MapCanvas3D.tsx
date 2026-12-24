@@ -237,14 +237,20 @@ function useSyncedMap3DPrefs(): {
 
 function useInitialCrawlSync(
   zone: string,
+  autoResetFog: boolean,
   setCrawlMode: (active: boolean) => void,
   resetFog: () => void
 ): void {
+  const autoResetRef = useRef(autoResetFog)
+  autoResetRef.current = autoResetFog
   useAutoCrawl({
     onLine: window.eq.onLine,
     onCrawlTransition: (inCrawl, isFresh) => {
       setCrawlMode(inCrawl)
-      if (inCrawl && isFresh) resetFog()
+      if (inCrawl && isFresh && autoResetRef.current) resetFog()
+    },
+    onCrawlVictory: () => {
+      if (autoResetRef.current) resetFog()
     }
   })
   useEffect(() => {
@@ -335,7 +341,7 @@ export default function MapCanvas3D(props: MapCanvas3DProps): JSX.Element {
   )
   const { glCtxRef, glFailed, exploredPct } = useMap3DWebGl({ glCanvasRef, data, layers, colorMode: prefs.colorMode, fog })
 
-  useInitialCrawlSync(data.zone, setCrawlMode, zoneFog.resetFog)
+  useInitialCrawlSync(data.zone, prefs.autoResetFogOnCrawl, setCrawlMode, zoneFog.resetFog)
   useMap3DCameraSync({ camRef, pingStartRef, data, locMarker, pingNonce, followLoc: prefs.followLoc, selectedAt })
   use3DRenderLoop({ glCanvasRef, overlayCanvasRef, glCtxRef, camRef, pingStartRef, size, prefs, fog, killMarks, props })
   const onPanStart = useCallback(() => patchPrefs({ followLoc: false }), [patchPrefs])

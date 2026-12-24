@@ -49,6 +49,7 @@ export interface Map3DPrefs {
   hideNameds: boolean
   fogEnabled: boolean
   fogRadius: number
+  autoResetFogOnCrawl: boolean
   followLoc: boolean
   killMarksMode: KillMarksMode
 }
@@ -66,6 +67,7 @@ export const DEFAULT_MAP3D_PREFS: Map3DPrefs = {
   hideNameds: false,
   fogEnabled: false,
   fogRadius: FOG_RADIUS_DEFAULT,
+  autoResetFogOnCrawl: true,
   followLoc: true,
   killMarksMode: 'off'
 }
@@ -113,6 +115,7 @@ export function loadMap3DPrefs(): Map3DPrefs {
       hideNameds: p.hideNameds === true,
       fogEnabled: p.fogEnabled === true,
       fogRadius: clampFogRadius(p.fogRadius),
+      autoResetFogOnCrawl: p.autoResetFogOnCrawl !== false,
       followLoc: p.followLoc !== false,
       killMarksMode: isValidKillMode(p.killMarksMode) ? p.killMarksMode : 'off'
     }

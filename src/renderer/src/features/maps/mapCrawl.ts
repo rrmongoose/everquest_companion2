@@ -50,12 +50,15 @@ const INSTANCE_CREATE_RE = /Player\s+\S+\s+creating instance\s+(.+?)\s+\d+\./i
 const INSTANCE_AVAIL_RE = /^.+?\s+is now available to you\./i
 const SOLO_GROUP_TAG_RE = /\s-\s*(?:Solo|Group)\b/i
 const REMOVED_FROM_RE = /\bhas been removed from\s+(.+?)\./i
+const CRAWL_VICTORY_RE =
+  /^(?:You have completed the Dungeon Crawl|You gained reward experience from the Dungeon Crawl)/i
 const ENTERED_ZONE_RE = /You have entered (.+?)\./
 const NON_ZONE_MSG_RE = /^(?:an area where|a pvp|a non-pvp|the arena|an? safe)/i
 
 export type CrawlLogSignal =
   | { kind: 'crawl-armed'; zone: string }
   | { kind: 'non-crawl-armed' }
+  | { kind: 'crawl-victory' }
   | { kind: 'entered'; zone: string; isSoloOrGroup: boolean; hasTier: boolean }
   | { kind: 'removed' }
 
@@ -63,6 +66,7 @@ export type CrawlLogSignal =
 export function parseCrawlLogLine(raw: string): CrawlLogSignal | null {
   const stripped = raw.replace(/^\[[^\]]+\]\s*/, '').trim()
   if (!stripped) return null
+  if (CRAWL_VICTORY_RE.test(stripped)) return { kind: 'crawl-victory' }
   const cm = INSTANCE_CREATE_RE.exec(stripped)
   if (cm) return { kind: 'crawl-armed', zone: cm[1].trim() }
   if (INSTANCE_AVAIL_RE.test(stripped)) {

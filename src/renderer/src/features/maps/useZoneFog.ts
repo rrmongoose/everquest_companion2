@@ -2,7 +2,7 @@
 // features/maps/useZoneFog.ts — shared per-zone 3D Fog of War state hook.
 // ============================================================================
 
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import type { EqLoc } from './mapGeometry'
 import {
   addExploredLoc,
@@ -18,16 +18,22 @@ export interface ZoneFogHandle {
   resetFog: () => void
 }
 
+function sameLoc(a: EqLoc | null, b: EqLoc | null): boolean {
+  return a !== null && b !== null && a.ns === b.ns && a.ew === b.ew && a.z === b.z
+}
+
 /** Tracks explored 3D nodes for `zoneKey`, persisted & synced across main/overlay windows. */
 export function useZoneFog(
   zoneKey: string | null,
   locMarker: EqLoc | null,
-  locTrail: readonly EqLoc[]
+  _locTrail: readonly EqLoc[]
 ): ZoneFogHandle {
   const [nodes, setNodes] = useState<ExploredNode[]>(() => (zoneKey ? loadZoneFog(zoneKey) : []))
+  const lastRecordedLocRef = useRef<EqLoc | null>(null)
 
   // Reload whenever active zone changes.
   useEffect(() => {
+    lastRecordedLocRef.current = null
     setNodes(zoneKey ? loadZoneFog(zoneKey) : [])
   }, [zoneKey])
 
@@ -37,29 +43,23 @@ export function useZoneFog(
     return subscribeZoneFog(() => setNodes(loadZoneFog(zoneKey)))
   }, [zoneKey])
 
-  // Record every incoming /loc or breadcrumb point into explored nodes.
+  // Record each new live /loc ping without replaying stale trail history after a reset.
   useEffect(() => {
-    if (!zoneKey) return
-    const pts = locTrail.length > 0 ? locTrail : locMarker ? [locMarker] : []
-    if (pts.length === 0) return
+    if (!zoneKey || !locMarker || sameLoc(lastRecordedLocRef.current, locMarker)) return
+    lastRecordedLocRef.current = locMarker
     setNodes((prev) => {
-      let next = prev
-      for (const p of pts) next = addExploredLoc(next, p)
+      const next = addExploredLoc(prev, locMarker)
       if (next !== prev) saveZoneFog(zoneKey, next)
       return next
     })
-  }, [zoneKey, locMarker, locTrail])
+  }, [zoneKey, locMarker])
 
   const resetFog = useCallback(() => {
     if (!zoneKey) return
+    // Remember current /loc so resetting stays at 0% until the player moves to a new /loc.
+    lastRecordedLocRef.current = locMarker
     clearZoneFog(zoneKey)
-    if (locMarker) {
-      const fresh = addExploredLoc([], locMarker)
-      saveZoneFog(zoneKey, fresh)
-      setNodes(fresh)
-    } else {
-      setNodes([])
-    }
+    setNodes([])
   }, [zoneKey, locMarker])
 
   return { nodes, resetFog }

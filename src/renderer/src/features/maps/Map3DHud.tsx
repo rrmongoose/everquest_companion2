@@ -148,6 +148,67 @@ function KillMarksControls({
   )
 }
 
+function FogControls({
+  prefs,
+  exploredPct,
+  onPatchPrefs,
+  onResetFog
+}: {
+  prefs: Map3DPrefs
+  exploredPct: number
+  onPatchPrefs: (patch: Partial<Map3DPrefs>) => void
+  onResetFog: () => void
+}): JSX.Element {
+  return (
+    <>
+      <Chip
+        size="small"
+        data-testid="map3d-fog-toggle"
+        label={prefs.fogEnabled ? `Fog: ON (${String(exploredPct)}%)` : 'Fog: OFF'}
+        color={prefs.fogEnabled ? 'secondary' : 'default'}
+        variant={prefs.fogEnabled ? 'filled' : 'outlined'}
+        onClick={() => onPatchPrefs({ fogEnabled: !prefs.fogEnabled })}
+        sx={{ height: 22, fontSize: 11 }}
+      />
+      {prefs.fogEnabled && (
+        <>
+          <Stack direction="row" spacing={0.75} alignItems="center" sx={{ minWidth: 145 }}>
+            <Box sx={{ width: 92, display: 'flex', alignItems: 'center' }}>
+              <Slider
+                size="small"
+                min={FOG_RADIUS_MIN}
+                max={FOG_RADIUS_MAX}
+                step={FOG_RADIUS_STEP}
+                value={prefs.fogRadius}
+                aria-label="Fog reveal radius"
+                onChange={(_e, v) => {
+                  if (typeof v === 'number') onPatchPrefs({ fogRadius: v })
+                }}
+              />
+            </Box>
+            <Typography variant="caption" color="text.secondary" sx={{ fontSize: 11, fontVariantNumeric: 'tabular-nums', minWidth: 34 }}>
+              {String(prefs.fogRadius)}u
+            </Typography>
+          </Stack>
+          <Chip
+            size="small"
+            data-testid="map3d-fog-auto-reset"
+            title="Automatically reset fog on Dungeon Crawl victory and fresh crawl entry"
+            label={prefs.autoResetFogOnCrawl ? 'Auto-reset: ON' : 'Auto-reset: OFF'}
+            color={prefs.autoResetFogOnCrawl ? 'info' : 'default'}
+            variant={prefs.autoResetFogOnCrawl ? 'filled' : 'outlined'}
+            onClick={() => onPatchPrefs({ autoResetFogOnCrawl: !prefs.autoResetFogOnCrawl })}
+            sx={{ height: 22, fontSize: 11 }}
+          />
+          <Button size="small" variant="text" color="warning" onClick={onResetFog} sx={{ py: 0.15, fontSize: 11 }}>
+            Reset fog
+          </Button>
+        </>
+      )}
+    </>
+  )
+}
+
 function CrawlControlsRow({
   prefs,
   exploredPct,
@@ -191,40 +252,7 @@ function CrawlControlsRow({
         onCycle={() => onPatchPrefs({ killMarksMode: nextKillMarksMode(prefs.killMarksMode) })}
         onOpenCleanse={onOpenCleanseKills}
       />
-      <Chip
-        size="small"
-        data-testid="map3d-fog-toggle"
-        label={prefs.fogEnabled ? `Fog: ON (${String(exploredPct)}%)` : 'Fog: OFF'}
-        color={prefs.fogEnabled ? 'secondary' : 'default'}
-        variant={prefs.fogEnabled ? 'filled' : 'outlined'}
-        onClick={() => onPatchPrefs({ fogEnabled: !prefs.fogEnabled })}
-        sx={{ height: 22, fontSize: 11 }}
-      />
-      {prefs.fogEnabled && (
-        <>
-          <Stack direction="row" spacing={0.75} alignItems="center" sx={{ minWidth: 145 }}>
-            <Box sx={{ width: 92, display: 'flex', alignItems: 'center' }}>
-              <Slider
-                size="small"
-                min={FOG_RADIUS_MIN}
-                max={FOG_RADIUS_MAX}
-                step={FOG_RADIUS_STEP}
-                value={prefs.fogRadius}
-                aria-label="Fog reveal radius"
-                onChange={(_e, v) => {
-                  if (typeof v === 'number') onPatchPrefs({ fogRadius: v })
-                }}
-              />
-            </Box>
-            <Typography variant="caption" color="text.secondary" sx={{ fontSize: 11, fontVariantNumeric: 'tabular-nums', minWidth: 34 }}>
-              {String(prefs.fogRadius)}u
-            </Typography>
-          </Stack>
-          <Button size="small" variant="text" color="warning" onClick={onResetFog} sx={{ py: 0.15, fontSize: 11 }}>
-            Reset fog
-          </Button>
-        </>
-      )}
+      <FogControls prefs={prefs} exploredPct={exploredPct} onPatchPrefs={onPatchPrefs} onResetFog={onResetFog} />
     </Stack>
   )
 }
