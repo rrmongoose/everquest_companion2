@@ -269,7 +269,7 @@ export default function CrawlTimeAttackDialog(p: CrawlTimeAttackDialogProps): JS
   }
 
   return (
-    <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth>
+    <Dialog open={open} onClose={onClose} maxWidth="md" fullWidth onPointerDown={(e) => e.stopPropagation()}>
       <DialogTitle sx={{ pb: 0.5 }}>
         Dungeon Crawl Time Attack ({zoneName})
       </DialogTitle>

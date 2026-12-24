@@ -144,6 +144,8 @@ function use3DInteractions(
   const dragRef = useRef<{ mode: 'orbit' | 'pan'; x: number; y: number } | null>(null)
   const onPointerDown = useCallback(
     (e: PointerEvent<HTMLDivElement>) => {
+      const tag = (e.target as HTMLElement | null)?.tagName
+      if (e.target !== e.currentTarget && tag !== 'CANVAS') return
       e.currentTarget.setPointerCapture(e.pointerId)
       const isPan = e.button === 2 || e.shiftKey
       if (isPan) onPanStart()
@@ -348,54 +350,56 @@ export default function MapCanvas3D(props: MapCanvas3DProps): JSX.Element {
   const handlers = use3DInteractions(camRef, data.bounds, size.h, onPanStart)
 
   return (
-    <Box
-      ref={hostRef}
-      data-testid="maps-surface-3d"
-      {...handlers}
-      onContextMenu={(e) => e.preventDefault()}
-      sx={{ position: 'relative', flexGrow: 1, minHeight: 0, overflow: 'hidden', borderRadius: 1, bgcolor: '#0e131d', touchAction: 'none', cursor: 'grab' }}
-    >
-      {glFailed ? (
-        <Box sx={{ p: 3 }}>
-          <Typography variant="body2" color="warning.main">
-            WebGL is unavailable on this display driver - switch back to 2D mode in the toolbar.
-          </Typography>
-        </Box>
-      ) : (
-        <>
-          <canvas ref={glCanvasRef} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} />
-          <canvas ref={overlayCanvasRef} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }} />
-          <Map3DHud
-            prefs={prefs}
-            hasLoc={locMarker !== null}
-            trailCount={locTrail.length}
-            exploredPct={exploredPct}
-            killMarksCount={zoneKills.marks.length}
-            timeAttackLabel={timeAttackChipLabel(ta)}
-            timeAttackActive={ta.isActiveHere}
-            onPatchPrefs={patchPrefs}
-            onToggleCrawlMode={() => setCrawlMode(!prefs.crawlMode)}
-            onResetNorth={() => { camRef.current = { ...camRef.current, yaw: 0 } }}
-            onFit={() => { patchPrefs({ followLoc: false }); camRef.current = fitCamera3D(data.bounds) }}
-            onCenterOnMe={() => {
-              if (!locMarker) return
-              patchPrefs({ followLoc: true })
-              pingStartRef.current = Date.now()
-              camRef.current = focusCamera3D(camRef.current, mapFromLoc(locMarker), data.bounds)
-            }}
-            onClearTrail={onClearTrail}
-            onResetFog={zoneFog.resetFog}
-            onOpenCleanseKills={() => setCleanseOpen(true)}
-            onOpenTimeAttack={() => setTaOpen(true)}
-          />
-          <KillMarksCleanseDialog
-            open={cleanseOpen} zoneName={data.zone} marks={zoneKills.marks} onClose={() => setCleanseOpen(false)}
-            onRemoveOne={zoneKills.removeOne} onClearTrash={zoneKills.clearTrash}
-            onClearNonRare={zoneKills.clearNonRare} onClearOlderThan={zoneKills.clearOlderThan} onClearAll={zoneKills.clearAll}
-          />
-          <CrawlTimeAttackDialog open={taOpen} zoneName={data.zone} ta={ta} onClose={() => setTaOpen(false)} />
-        </>
-      )}
-    </Box>
+    <>
+      <Box
+        ref={hostRef}
+        data-testid="maps-surface-3d"
+        {...handlers}
+        onContextMenu={(e) => e.preventDefault()}
+        sx={{ position: 'relative', flexGrow: 1, minHeight: 0, overflow: 'hidden', borderRadius: 1, bgcolor: '#0e131d', touchAction: 'none', cursor: 'grab' }}
+      >
+        {glFailed ? (
+          <Box sx={{ p: 3 }}>
+            <Typography variant="body2" color="warning.main">
+              WebGL is unavailable on this display driver - switch back to 2D mode in the toolbar.
+            </Typography>
+          </Box>
+        ) : (
+          <>
+            <canvas ref={glCanvasRef} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }} />
+            <canvas ref={overlayCanvasRef} style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', pointerEvents: 'none' }} />
+            <Map3DHud
+              prefs={prefs}
+              hasLoc={locMarker !== null}
+              trailCount={locTrail.length}
+              exploredPct={exploredPct}
+              killMarksCount={zoneKills.marks.length}
+              timeAttackLabel={timeAttackChipLabel(ta)}
+              timeAttackActive={ta.isActiveHere}
+              onPatchPrefs={patchPrefs}
+              onToggleCrawlMode={() => setCrawlMode(!prefs.crawlMode)}
+              onResetNorth={() => { camRef.current = { ...camRef.current, yaw: 0 } }}
+              onFit={() => { patchPrefs({ followLoc: false }); camRef.current = fitCamera3D(data.bounds) }}
+              onCenterOnMe={() => {
+                if (!locMarker) return
+                patchPrefs({ followLoc: true })
+                pingStartRef.current = Date.now()
+                camRef.current = focusCamera3D(camRef.current, mapFromLoc(locMarker), data.bounds)
+              }}
+              onClearTrail={onClearTrail}
+              onResetFog={zoneFog.resetFog}
+              onOpenCleanseKills={() => setCleanseOpen(true)}
+              onOpenTimeAttack={() => setTaOpen(true)}
+            />
+          </>
+        )}
+      </Box>
+      <KillMarksCleanseDialog
+        open={cleanseOpen} zoneName={data.zone} marks={zoneKills.marks} onClose={() => setCleanseOpen(false)}
+        onRemoveOne={zoneKills.removeOne} onClearTrash={zoneKills.clearTrash}
+        onClearNonRare={zoneKills.clearNonRare} onClearOlderThan={zoneKills.clearOlderThan} onClearAll={zoneKills.clearAll}
+      />
+      <CrawlTimeAttackDialog open={taOpen} zoneName={data.zone} ta={ta} onClose={() => setTaOpen(false)} />
+    </>
   )
 }

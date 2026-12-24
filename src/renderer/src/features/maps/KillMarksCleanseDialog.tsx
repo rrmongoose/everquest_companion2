@@ -116,7 +116,7 @@ export default function KillMarksCleanseDialog(p: KillMarksCleanseDialogProps): 
   const nonRareCount = marks.length - rareCount
 
   return (
-    <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth>
+    <Dialog open={open} onClose={onClose} maxWidth="sm" fullWidth onPointerDown={(e) => e.stopPropagation()}>
       <DialogTitle sx={{ pb: 1 }}>
         Cleanse Kill Marks ({zoneName})
       </DialogTitle>
