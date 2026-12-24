@@ -49,6 +49,7 @@ export interface UseCrawlTimeAttackArgs {
   characterName: string
   classCombo: string
   onLine: (cb: (line: LogLine) => void) => () => void
+  writeClipboard: (text: string) => Promise<boolean>
 }
 
 export interface CrawlTimeAttackHandle {
@@ -190,7 +191,8 @@ function processLiveTimeAttackLine(ctx: ProcessCtx, line: LogLine): void {
 function useTimeAttackActions(
   zoneKey: string | null,
   setData: (d: ZoneTimeAttackData) => void,
-  setActive: (a: ActiveTimeAttack | null) => void
+  setActive: (a: ActiveTimeAttack | null) => void,
+  writeClipboard: (text: string) => Promise<boolean>
 ): Pick<
   CrawlTimeAttackHandle,
   | 'armRun'
@@ -258,17 +260,17 @@ function useTimeAttackActions(
     const marks = loadZoneKillMarks(zoneKey)
     mutateData((prev) => ({ ...prev, route: importRareKillMarksIntoRoute(prev.route, marks) }))
   }, [zoneKey, mutateData])
-  const copyWay = useCallback((mob: CrawlRouteMob) => {
-    const cmd = formatWayCommand(mob)
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      void navigator.clipboard.writeText(cmd).catch(() => undefined)
-    }
-  }, [])
+  const copyWay = useCallback(
+    (mob: CrawlRouteMob) => {
+      void writeClipboard(formatWayCommand(mob)).catch(() => undefined)
+    },
+    [writeClipboard]
+  )
   return { armRun, cancelRun, skipMob, unskipMob, reorder, removeRouteMob, clearRoute, deleteRun, importSavedRares, copyWay }
 }
 
 export function useCrawlTimeAttack(args: UseCrawlTimeAttackArgs): CrawlTimeAttackHandle {
-  const { zoneKey, locMarker, characterName, classCombo, onLine } = args
+  const { zoneKey, locMarker, characterName, classCombo, onLine, writeClipboard } = args
   const [data, setData] = useState<ZoneTimeAttackData>(() =>
     zoneKey ? loadOrSeedZoneTimeAttack(zoneKey) : EMPTY_ZONE_TA
   )
@@ -332,6 +334,6 @@ export function useCrawlTimeAttack(args: UseCrawlTimeAttackArgs): CrawlTimeAttac
     const inRoute = new Set(data.route.map((m) => m.id))
     return loadZoneKillMarks(zoneKey).filter((m) => m.isRare === true && !inRoute.has(m.name.toLowerCase())).length
   }, [zoneKey, data.route])
-  const actions = useTimeAttackActions(zoneKey, setData, setActive)
+  const actions = useTimeAttackActions(zoneKey, setData, setActive, writeClipboard)
   return { data, active, isActiveHere, elapsedMs, pb, nextTarget, importableRareCount, ...actions }
 }

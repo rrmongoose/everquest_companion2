@@ -331,7 +331,14 @@ export default function MapCanvas3D(props: MapCanvas3DProps): JSX.Element {
   const { characterName, classCombo } = useMapCharacterIdentity()
   const zoneFog = useZoneFog(data.zone, locMarker, locTrail)
   const zoneKills = useZoneKillMarks({ zoneKey: data.zone, locMarker, mode: prefs.killMarksMode, inCrawl: prefs.crawlMode, onLine: window.eq.onLine })
-  const ta = useCrawlTimeAttack({ zoneKey: data.zone, locMarker, characterName, classCombo, onLine: window.eq.onLine })
+  const ta = useCrawlTimeAttack({
+    zoneKey: data.zone,
+    locMarker,
+    characterName,
+    classCombo,
+    onLine: window.eq.onLine,
+    writeClipboard: window.eq.writeClipboard
+  })
   const fog = useMemo<FogRenderState>(
     () => ({ enabled: prefs.fogEnabled, nodes: zoneFog.nodes, radius: prefs.fogRadius }),
     [prefs.fogEnabled, zoneFog.nodes, prefs.fogRadius]

@@ -303,7 +303,8 @@ export function useMap3DOverlayData(): Map3DOverlayData {
     locMarker: tracked.locMarker,
     characterName: charSnap.character?.name ?? 'Unknown',
     classCombo,
-    onLine: window.eqOverlay.onLine
+    onLine: window.eqOverlay.onLine,
+    writeClipboard: window.eqOverlay.writeClipboard
   })
 
   useAutoCrawl({

@@ -420,6 +420,9 @@ const overlayApi = {
     return () => ipcRenderer.removeListener(IPC.onLine, listener)
   },
 
+  /** Write plain text to the OS clipboard via main (navigator.clipboard is permission-denied). */
+  writeClipboard: (text: string): Promise<boolean> => ipcRenderer.invoke(IPC.clipboardWrite, text),
+
   /** Close this overlay from its own close button (interactive mode only). */
   close: (): void => ipcRenderer.send(IPC.overlayClose, KIND)
 }
