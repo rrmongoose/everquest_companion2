@@ -136,6 +136,28 @@ export interface ReleaseNote {
  */
 export const RELEASE_NOTES: readonly ReleaseNote[] = [
   {
+    version: '3.0.0',
+    date: '2026-12-23',
+    entries: [
+      {
+        kind: 'new',
+        text: 'Added Dungeon Crawl Time Attack mode with Mission Pre-Planning, drag-and-drop boss routing, live numbered 3D route polylines, and per-mob spawn rate statistics across completed timed crawls.'
+      },
+      {
+        kind: 'new',
+        text: 'Added first-attack-to-victory speedrun timing with Ghost PB split deltas, automatic DPS, class combo, and spell cast logging, and a per-crawl Leaderboard with expandable Ghost run breakdowns.'
+      },
+      {
+        kind: 'new',
+        text: 'Added one-click /way (NS, EW, Z) waypoint copying and Skip controls on both the Maps tab and 3D Map Overlay, including a locked-clickable title-bar target picker and auto-import of saved Rare Creature marks.'
+      },
+      {
+        kind: 'new',
+        text: 'Upgraded the 3D Map Overlay zone picker to a searchable dark popover that puts friendly EQ Legends zone names first and fuzzy-searches names, aliases, and map stems.'
+      }
+    ]
+  },
+  {
     version: '2.12.0',
     date: '2026-12-23',
     entries: [
